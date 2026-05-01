@@ -1,0 +1,6 @@
+{
+  "description": "Template for replaying the paper-specific manual adjustment on the flattened Order Management log.",
+  "source_csv": "data/interim/order_management/order_management_flattened_order.csv",
+  "output_csv": "data/processed/order_management/order_management_flattened_order_adjusted.csv",
+  "operations": []
+}

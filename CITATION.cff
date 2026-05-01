@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "ProVEx: Contrastive Process-Variant Explanations"
+message: "If you use ProVEx in academic work, please cite the associated paper and this software artifact."
+type: software
+repository-code: "https://github.com/sbarbonjr/provex"
+authors:
+  - name: "ProVEx contributors"
+date-released: "2026-05-01"
+version: "0.1.0"
