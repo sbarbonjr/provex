@@ -47,7 +47,7 @@ write_provex_artifacts(run, "examples/output/toy_pipeline", plot_view="figure")
 The notebook path for paper reproduction starts at:
 
 ```text
-experiments/EAAD_experiments.ipynb
+experiments/EAAI_experiments.ipynb
 ```
 
 It runs a self-contained toy experiment by default, then points to the larger
@@ -80,7 +80,7 @@ provex/
   scoring/          # frequency, TF-IDF, contrastive ranking
   visualization/    # Plotly and Matplotlib renderers
 experiments/
-  EAAD_experiments.ipynb
+  EAAI_experiments.ipynb
 examples/
 scripts/
 tests/

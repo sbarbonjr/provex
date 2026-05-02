@@ -3,7 +3,7 @@
 This directory contains the notebook entry point for reproducing the ProVEx
 paper experiments.
 
-- `EAAD_experiments.ipynb`: self-contained reproducibility notebook that runs
+- `EAAI_experiments.ipynb`: self-contained reproducibility notebook that runs
   the package API on `data/toy_rules.csv` and documents the larger benchmark
   commands.
 
