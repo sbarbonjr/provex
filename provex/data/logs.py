@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 import pandas as pd
 from pandas.api.types import is_numeric_dtype
@@ -30,21 +31,78 @@ def _first_present_column(
 
 
 def load_xes_event_log(path: str | Path) -> pd.DataFrame:
-    """Load an XES file into a flat event dataframe using pm4py."""
+    """Load an XES file into a flat event dataframe.
+
+    When available, ``pm4py`` is used for full XES support. A small built-in
+    parser handles simple flat XES files so tests and toy examples remain
+    runnable without optional dependencies.
+    """
 
     try:
         import pm4py  # type: ignore
-    except ImportError as exc:
-        raise ImportError(
-            "Loading XES files requires `pm4py`. Install it with "
-            "`python -m pip install pm4py`."
-        ) from exc
+    except ImportError:
+        return _load_simple_xes_event_log(path)
 
     event_log = pm4py.read_xes(str(path))
     df = pm4py.convert_to_dataframe(event_log)
     if not isinstance(df, pd.DataFrame):
         raise TypeError("pm4py.convert_to_dataframe did not return a pandas DataFrame.")
     return df
+
+
+def _strip_namespace(tag: str) -> str:
+    if "}" in tag:
+        return tag.rsplit("}", 1)[1]
+    return tag
+
+
+def _coerce_xes_value(element: ET.Element) -> object:
+    tag = _strip_namespace(element.tag)
+    value = element.attrib.get("value")
+
+    if value is None:
+        return None
+    if tag == "int":
+        return int(value)
+    if tag == "float":
+        return float(value)
+    if tag == "boolean":
+        return value.lower() == "true"
+    return value
+
+
+def _load_simple_xes_event_log(path: str | Path) -> pd.DataFrame:
+    """Parse simple flat XES files without requiring pm4py."""
+
+    tree = ET.parse(path)
+    root = tree.getroot()
+    rows: list[dict[str, object]] = []
+
+    for trace in root.iter():
+        if _strip_namespace(trace.tag) != "trace":
+            continue
+
+        trace_attributes: dict[str, object] = {}
+        for child in trace:
+            child_tag = _strip_namespace(child.tag)
+            if child_tag == "event":
+                continue
+            key = child.attrib.get("key")
+            if key:
+                trace_attributes[f"case:{key}"] = _coerce_xes_value(child)
+
+        for event in trace:
+            if _strip_namespace(event.tag) != "event":
+                continue
+
+            row = dict(trace_attributes)
+            for attribute in event:
+                key = attribute.attrib.get("key")
+                if key:
+                    row[key] = _coerce_xes_value(attribute)
+            rows.append(row)
+
+    return pd.DataFrame(rows)
 
 
 def build_trace_table(

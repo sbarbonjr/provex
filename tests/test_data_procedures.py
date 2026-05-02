@@ -19,7 +19,8 @@ class DataProcedureSmokeTests(unittest.TestCase):
             / "bpi_challenge_2020_request_for_payment"
             / "request_for_payment_events.csv"
         )
-        self.assertTrue(csv_path.exists(), f"Missing prepared file: {csv_path}")
+        if not csv_path.exists():
+            self.skipTest(f"Prepared external dataset not available: {csv_path}")
 
         with csv_path.open(newline="", encoding="utf-8") as handle:
             reader = csv.DictReader(handle)
@@ -42,7 +43,8 @@ class DataProcedureSmokeTests(unittest.TestCase):
             / "order_management"
             / "order_management_flattened_order.csv"
         )
-        self.assertTrue(csv_path.exists(), f"Missing prepared file: {csv_path}")
+        if not csv_path.exists():
+            self.skipTest(f"Prepared external dataset not available: {csv_path}")
 
         with csv_path.open(newline="", encoding="utf-8") as handle:
             reader = csv.DictReader(handle)
