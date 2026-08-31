@@ -8,6 +8,8 @@ import pandas as pd
 
 from provex.partitioning import Partition
 
+from provex.candidates.support import complete_candidate_supports
+
 
 SUPPORTED_TEMPORAL_TEMPLATES = (
     "Long Case Duration",
@@ -294,4 +296,13 @@ def mine_temporal_candidates(
         ascending=[True, False, True, True],
         kind="stable",
     ).reset_index(drop=True)
-    return candidates
+    return complete_candidate_supports(
+        candidates,
+        traces,
+        partition,
+        activities_col=activities_col,
+        case_id_col=case_id_col,
+        timestamp_sequence_col=timestamp_sequence_col,
+        min_pair_observations=min_pair_observations,
+        eligibility_threshold=min_support,
+    )

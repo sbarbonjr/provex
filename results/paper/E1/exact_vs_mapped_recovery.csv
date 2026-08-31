@@ -1,0 +1,11 @@
+dataset,configuration,exact_target_count,exact_top3_recall,mapped_precision,mapped_recall,mapped_mean_rank
+synthetic_log,contrastive,2,0.5,0.0833333333333333,0.25,12.66666666666667
+synthetic_log,frequency,2,0.0,0.0,0.0,15.833333333333334
+synthetic_log,mutual_information,2,0.5,0.0833333333333333,0.25,12.655555555555551
+synthetic_log,odds_ratio,2,0.5,0.0833333333333333,0.25,12.67777777777778
+synthetic_log,tfidf,2,0.5,0.0833333333333333,0.25,12.822222222222225
+temporal_synthetic_log,contrastive,0,,0.3333333333333334,0.5,31.111111111111104
+temporal_synthetic_log,frequency,0,,0.1666666666666666,0.25,30.66666666666666
+temporal_synthetic_log,mutual_information,0,,0.3333333333333334,0.5,11.77777777777778
+temporal_synthetic_log,odds_ratio,0,,0.3333333333333334,0.5,16.22222222222222
+temporal_synthetic_log,tfidf,0,,0.3333333333333334,0.5,11.555555555555552

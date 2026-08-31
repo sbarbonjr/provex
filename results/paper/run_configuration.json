@@ -1,0 +1,67 @@
+{
+  "protocol": {
+    "protocol_version": 1,
+    "master_seed": 20260821,
+    "synthetic": {
+      "repetitions": 30,
+      "unit": "independently generated event log",
+      "sampling": "dataset-specific seeds derived from the master seed"
+    },
+    "real_logs": {
+      "repetitions": 200,
+      "unit": "case/trace",
+      "sampling": "stratified bootstrap within each fixed process group",
+      "clustered_partition_policy": "fit the partition once, then resample within the resulting groups"
+    },
+    "pairing": "Every scorer and ablation receives the identical replicate dataset and partition.",
+    "inference": {
+      "confidence_level": 0.95,
+      "interval": "percentile interval across independent realizations or bootstrap replicates",
+      "paired_test": "two-sided Wilcoxon signed-rank",
+      "zero_method": "Pratt",
+      "effect_size": "matched-pairs rank-biserial correlation",
+      "multiple_comparison_correction": "Holm family-wise correction",
+      "alpha": 0.05
+    },
+    "metrics": [
+      "predictive completeness (macro-F1)",
+      "balanced accuracy",
+      "P@3",
+      "P@|P_k|",
+      "planted-pattern recall",
+      "mean planted-pattern rank",
+      "top-k Jaccard stability",
+      "explanation count",
+      "candidate count",
+      "ranking runtime",
+      "candidate-mining runtime"
+    ],
+    "parallelism": {
+      "policy": "two-level bounded process parallelism",
+      "outer_workers": 6,
+      "declare_workers_per_task": 3,
+      "maximum_active_workers": 18,
+      "blas_threads_per_process": 1,
+      "machine_basis": "18 physical cores, 36 hardware threads, 62 GiB RAM"
+    }
+  },
+  "datasets": [
+    "synthetic_log",
+    "temporal_synthetic_log",
+    "bpi_2017",
+    "road_fines",
+    "sepsis_clustered"
+  ],
+  "outer_workers": 18,
+  "inner_workers": 1,
+  "support_grid": [
+    0.5,
+    0.6,
+    0.7
+  ],
+  "top_k_grid": [
+    2,
+    3,
+    4
+  ]
+}

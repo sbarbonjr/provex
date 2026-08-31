@@ -7,6 +7,7 @@ from pathlib import Path
 import pandas as pd
 
 from provex.data.rules import load_rule_occurrences
+from provex.scoring.selection import select_redundancy_aware
 
 
 def ensure_rule_frame(rule_data: str | Path | pd.DataFrame) -> pd.DataFrame:
@@ -53,12 +54,16 @@ def rank_scored_rules(
     if score_column not in scored_counts.columns:
         raise ValueError(f"Missing score column: {score_column}")
 
-    return (
-        scored_counts.sort_values(
-            ["community_id", score_column, "count"],
-            ascending=[True, False, False],
-        )
-        .groupby("community_id")
-        .head(top_k)
-        .reset_index(drop=True)
+    if "support" in scored_counts.columns:
+        support_column = "support"
+    elif "tf" in scored_counts.columns:
+        support_column = "tf"
+    else:
+        support_column = "count"
+    return select_redundancy_aware(
+        scored_counts,
+        score_column,
+        top_k,
+        group_column="community_id",
+        support_column=support_column,
     )

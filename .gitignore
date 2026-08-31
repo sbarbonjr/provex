@@ -13,4 +13,6 @@ data/**
 !data/README.md
 !data/toy_rules.csv
 !data/order_management_manual_adjustment.example.json
+!data/synthetic/
+!data/synthetic/**
 examples/output/

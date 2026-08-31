@@ -132,7 +132,10 @@ class EvaluationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmpdir:
             metrics = run_scorer_benchmark(spec, output_root=Path(tmpdir))
 
-            self.assertEqual(set(metrics["scorer"]), {"contrastive", "frequency", "tfidf"})
+            self.assertEqual(
+                set(metrics["scorer"]),
+                {"contrastive", "frequency", "mutual_information", "odds_ratio", "tfidf"},
+            )
             self.assertTrue((Path(tmpdir) / "toy_eval" / "scorer_comparison.csv").exists())
 
     def test_run_scorer_benchmark_accepts_contrastive_mean(self) -> None:

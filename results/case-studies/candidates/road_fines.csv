@@ -1,0 +1,265 @@
+template,activities,candidate_family,mining_backend,group_id,group_label,satisfied_cases,total_cases,support,activity_arity,activity_signature,support_rank,eligible_for_group
+Attribute Equals,"('notificationType', 'P')",attributes,,0,appealed,3981,4152,0.9588150289017341,2,notificationType | P,1,True
+Attribute Equals,"('vehicleClass', 'A')",attributes,,0,appealed,3979,4152,0.9583333333333334,2,vehicleClass | A,2,True
+Chain Response,"('Create Fine', 'Send Fine')",declare,declare4py,0,appealed,4123,4152,0.9930154142581888,2,Create Fine | Send Fine,5,True
+Chain Response,"('Send Fine', 'Insert Fine Notification')",declare,declare4py,0,appealed,3973,4152,0.956888246628131,2,Send Fine | Insert Fine Notification,8,True
+Chain Response,"('Insert Fine Notification', 'Insert Date Appeal to Prefecture')",declare,declare4py,0,appealed,3271,4152,0.7878131021194605,2,Insert Fine Notification | Insert Date Appeal to Prefecture,17,True
+Chain Response,"('Insert Date Appeal to Prefecture', 'Add penalty')",declare,declare4py,0,appealed,3074,4152,0.7403660886319846,2,Insert Date Appeal to Prefecture | Add penalty,19,True
+Chain Response,"('Insert Fine Notification', 'Add penalty')",declare,declare4py,0,appealed,842,4152,0.20279383429672446,2,Insert Fine Notification | Add penalty,20,False
+Chain Response,"('Add penalty', 'Send for Credit Collection')",declare,declare4py,0,appealed,156,4152,0.03757225433526012,2,Add penalty | Send for Credit Collection,23,False
+Chain Response,"('Create Fine', 'Payment')",declare,declare4py,0,appealed,4,4152,0.0009633911368015414,2,Create Fine | Payment,25,False
+Directly Follows,"('Create Fine', 'Send Fine')",structural,,0,appealed,4123,4152,0.9930154142581888,2,Create Fine | Send Fine,1,True
+Directly Follows,"('Send Fine', 'Insert Fine Notification')",structural,,0,appealed,3973,4152,0.956888246628131,2,Send Fine | Insert Fine Notification,2,True
+Directly Follows,"('Insert Fine Notification', 'Insert Date Appeal to Prefecture')",structural,,0,appealed,3115,4152,0.7502408477842004,2,Insert Fine Notification | Insert Date Appeal to Prefecture,3,True
+Directly Follows,"('Insert Date Appeal to Prefecture', 'Add penalty')",structural,,0,appealed,2828,4152,0.6811175337186898,2,Insert Date Appeal to Prefecture | Add penalty,4,True
+Directly Follows,"('Add penalty', 'Send Appeal to Prefecture')",structural,,0,appealed,2819,4152,0.6789499036608864,2,Add penalty | Send Appeal to Prefecture,5,True
+Directly Follows,"('Insert Fine Notification', 'Add penalty')",structural,,0,appealed,686,4152,0.16522157996146436,2,Insert Fine Notification | Add penalty,6,False
+Directly Follows,"('Create Fine', 'Payment')",structural,,0,appealed,4,4152,0.0009633911368015414,2,Create Fine | Payment,7,False
+Directly Follows,"('Add penalty', 'Send for Credit Collection')",structural,,0,appealed,0,4152,0.0,2,Add penalty | Send for Credit Collection,8,False
+End,"('Send Appeal to Prefecture',)",declare,declare4py,0,appealed,3128,4152,0.7533718689788054,1,Send Appeal to Prefecture,18,True
+End,"('Payment',)",declare,declare4py,0,appealed,744,4152,0.1791907514450867,1,Payment,22,False
+End,"('Send Fine',)",declare,declare4py,0,appealed,7,4152,0.0016859344894026974,1,Send Fine,24,False
+End,"('Send for Credit Collection',)",declare,declare4py,0,appealed,0,4152,0.0,1,Send for Credit Collection,26,False
+Existence,"('Create Fine',)",declare,declare4py,0,appealed,4152,4152,1.0,1,Create Fine,1,True
+Existence,"('Send Fine',)",declare,declare4py,0,appealed,4152,4152,1.0,1,Send Fine,1,True
+Existence,"('Add penalty',)",declare,declare4py,0,appealed,3996,4152,0.9624277456647399,1,Add penalty,7,True
+Existence,"('Insert Fine Notification',)",declare,declare4py,0,appealed,3996,4152,0.9624277456647399,1,Insert Fine Notification,7,True
+Existence,"('Insert Date Appeal to Prefecture',)",declare,declare4py,0,appealed,3906,4152,0.9407514450867052,1,Insert Date Appeal to Prefecture,10,True
+Existence,"('Send Appeal to Prefecture',)",declare,declare4py,0,appealed,3859,4152,0.9294315992292871,1,Send Appeal to Prefecture,13,True
+Existence,"('Payment',)",declare,declare4py,0,appealed,769,4152,0.18521194605009633,1,Payment,21,False
+Existence,"('Send for Credit Collection',)",declare,declare4py,0,appealed,0,4152,0.0,1,Send for Credit Collection,26,False
+Init,"('Create Fine',)",declare,declare4py,0,appealed,4152,4152,1.0,1,Create Fine,1,True
+Precedence,"('Add penalty', 'Send for Credit Collection')",declare,declare4py,0,appealed,4152,4152,1.0,2,Add penalty | Send for Credit Collection,1,True
+Precedence,"('Create Fine', 'Add penalty')",declare,declare4py,0,appealed,4152,4152,1.0,2,Create Fine | Add penalty,1,True
+Precedence,"('Create Fine', 'Insert Date Appeal to Prefecture')",declare,declare4py,0,appealed,4152,4152,1.0,2,Create Fine | Insert Date Appeal to Prefecture,1,True
+Precedence,"('Create Fine', 'Insert Fine Notification')",declare,declare4py,0,appealed,4152,4152,1.0,2,Create Fine | Insert Fine Notification,1,True
+Precedence,"('Create Fine', 'Payment')",declare,declare4py,0,appealed,4152,4152,1.0,2,Create Fine | Payment,1,True
+Precedence,"('Create Fine', 'Send Appeal to Prefecture')",declare,declare4py,0,appealed,4152,4152,1.0,2,Create Fine | Send Appeal to Prefecture,1,True
+Precedence,"('Create Fine', 'Send Fine')",declare,declare4py,0,appealed,4152,4152,1.0,2,Create Fine | Send Fine,1,True
+Precedence,"('Create Fine', 'Send for Credit Collection')",declare,declare4py,0,appealed,4152,4152,1.0,2,Create Fine | Send for Credit Collection,1,True
+Precedence,"('Insert Fine Notification', 'Add penalty')",declare,declare4py,0,appealed,4152,4152,1.0,2,Insert Fine Notification | Add penalty,1,True
+Precedence,"('Insert Fine Notification', 'Send for Credit Collection')",declare,declare4py,0,appealed,4152,4152,1.0,2,Insert Fine Notification | Send for Credit Collection,1,True
+Precedence,"('Send Fine', 'Add penalty')",declare,declare4py,0,appealed,4152,4152,1.0,2,Send Fine | Add penalty,1,True
+Precedence,"('Send Fine', 'Insert Fine Notification')",declare,declare4py,0,appealed,4152,4152,1.0,2,Send Fine | Insert Fine Notification,1,True
+Precedence,"('Send Fine', 'Send for Credit Collection')",declare,declare4py,0,appealed,4152,4152,1.0,2,Send Fine | Send for Credit Collection,1,True
+Precedence,"('Insert Date Appeal to Prefecture', 'Send Appeal to Prefecture')",declare,declare4py,0,appealed,4148,4152,0.9990366088631984,2,Insert Date Appeal to Prefecture | Send Appeal to Prefecture,2,True
+Precedence,"('Send Fine', 'Send Appeal to Prefecture')",declare,declare4py,0,appealed,4145,4152,0.9983140655105973,2,Send Fine | Send Appeal to Prefecture,3,True
+Precedence,"('Send Fine', 'Insert Date Appeal to Prefecture')",declare,declare4py,0,appealed,4131,4152,0.994942196531792,2,Send Fine | Insert Date Appeal to Prefecture,4,True
+Precedence,"('Insert Fine Notification', 'Insert Date Appeal to Prefecture')",declare,declare4py,0,appealed,3972,4152,0.9566473988439307,2,Insert Fine Notification | Insert Date Appeal to Prefecture,9,True
+Precedence,"('Insert Date Appeal to Prefecture', 'Add penalty')",declare,declare4py,0,appealed,3321,4152,0.7998554913294798,2,Insert Date Appeal to Prefecture | Add penalty,16,True
+Response,"('Create Fine', 'Send Fine')",declare,declare4py,0,appealed,4152,4152,1.0,2,Create Fine | Send Fine,1,True
+Response,"('Insert Fine Notification', 'Add penalty')",declare,declare4py,0,appealed,4152,4152,1.0,2,Insert Fine Notification | Add penalty,1,True
+Response,"('Insert Date Appeal to Prefecture', 'Send Appeal to Prefecture')",declare,declare4py,0,appealed,4101,4152,0.9877167630057804,2,Insert Date Appeal to Prefecture | Send Appeal to Prefecture,6,True
+Response,"('Create Fine', 'Add penalty')",declare,declare4py,0,appealed,3996,4152,0.9624277456647399,2,Create Fine | Add penalty,7,True
+Response,"('Create Fine', 'Insert Fine Notification')",declare,declare4py,0,appealed,3996,4152,0.9624277456647399,2,Create Fine | Insert Fine Notification,7,True
+Response,"('Send Fine', 'Add penalty')",declare,declare4py,0,appealed,3996,4152,0.9624277456647399,2,Send Fine | Add penalty,7,True
+Response,"('Send Fine', 'Insert Fine Notification')",declare,declare4py,0,appealed,3996,4152,0.9624277456647399,2,Send Fine | Insert Fine Notification,7,True
+Response,"('Create Fine', 'Insert Date Appeal to Prefecture')",declare,declare4py,0,appealed,3906,4152,0.9407514450867052,2,Create Fine | Insert Date Appeal to Prefecture,10,True
+Response,"('Send Fine', 'Insert Date Appeal to Prefecture')",declare,declare4py,0,appealed,3885,4152,0.9356936416184971,2,Send Fine | Insert Date Appeal to Prefecture,11,True
+Response,"('Insert Fine Notification', 'Insert Date Appeal to Prefecture')",declare,declare4py,0,appealed,3882,4152,0.934971098265896,2,Insert Fine Notification | Insert Date Appeal to Prefecture,12,True
+Response,"('Create Fine', 'Send Appeal to Prefecture')",declare,declare4py,0,appealed,3859,4152,0.9294315992292871,2,Create Fine | Send Appeal to Prefecture,13,True
+Response,"('Send Fine', 'Send Appeal to Prefecture')",declare,declare4py,0,appealed,3852,4152,0.9277456647398844,2,Send Fine | Send Appeal to Prefecture,14,True
+Response,"('Insert Date Appeal to Prefecture', 'Add penalty')",declare,declare4py,0,appealed,3411,4152,0.8215317919075145,2,Insert Date Appeal to Prefecture | Add penalty,15,True
+Response,"('Create Fine', 'Payment')",declare,declare4py,0,appealed,769,4152,0.18521194605009633,2,Create Fine | Payment,21,False
+Response,"('Add penalty', 'Send for Credit Collection')",declare,declare4py,0,appealed,156,4152,0.03757225433526012,2,Add penalty | Send for Credit Collection,23,False
+Response,"('Insert Fine Notification', 'Send for Credit Collection')",declare,declare4py,0,appealed,156,4152,0.03757225433526012,2,Insert Fine Notification | Send for Credit Collection,23,False
+Response,"('Create Fine', 'Send for Credit Collection')",declare,declare4py,0,appealed,0,4152,0.0,2,Create Fine | Send for Credit Collection,26,False
+Response,"('Send Fine', 'Send for Credit Collection')",declare,declare4py,0,appealed,0,4152,0.0,2,Send Fine | Send for Credit Collection,26,False
+Attribute Equals,"('vehicleClass', 'A')",attributes,,1,closed,19989,20385,0.9805739514348786,2,vehicleClass | A,1,True
+Attribute Equals,"('notificationType', 'P')",attributes,,1,closed,0,20385,0.0,2,notificationType | P,2,False
+Chain Response,"('Add penalty', 'Send for Credit Collection')",declare,declare4py,1,closed,20385,20385,1.0,2,Add penalty | Send for Credit Collection,1,True
+Chain Response,"('Create Fine', 'Send Fine')",declare,declare4py,1,closed,20385,20385,1.0,2,Create Fine | Send Fine,1,True
+Chain Response,"('Insert Date Appeal to Prefecture', 'Add penalty')",declare,declare4py,1,closed,20385,20385,1.0,2,Insert Date Appeal to Prefecture | Add penalty,1,True
+Chain Response,"('Insert Fine Notification', 'Add penalty')",declare,declare4py,1,closed,20385,20385,1.0,2,Insert Fine Notification | Add penalty,1,True
+Chain Response,"('Insert Fine Notification', 'Insert Date Appeal to Prefecture')",declare,declare4py,1,closed,20385,20385,1.0,2,Insert Fine Notification | Insert Date Appeal to Prefecture,1,True
+Chain Response,"('Create Fine', 'Payment')",declare,declare4py,1,closed,0,20385,0.0,2,Create Fine | Payment,2,False
+Chain Response,"('Send Fine', 'Insert Fine Notification')",declare,declare4py,1,closed,0,20385,0.0,2,Send Fine | Insert Fine Notification,2,False
+Directly Follows,"('Create Fine', 'Send Fine')",structural,,1,closed,20385,20385,1.0,2,Create Fine | Send Fine,1,True
+Directly Follows,"('Add penalty', 'Send Appeal to Prefecture')",structural,,1,closed,0,20385,0.0,2,Add penalty | Send Appeal to Prefecture,2,False
+Directly Follows,"('Add penalty', 'Send for Credit Collection')",structural,,1,closed,0,20385,0.0,2,Add penalty | Send for Credit Collection,2,False
+Directly Follows,"('Create Fine', 'Payment')",structural,,1,closed,0,20385,0.0,2,Create Fine | Payment,2,False
+Directly Follows,"('Insert Date Appeal to Prefecture', 'Add penalty')",structural,,1,closed,0,20385,0.0,2,Insert Date Appeal to Prefecture | Add penalty,2,False
+Directly Follows,"('Insert Fine Notification', 'Add penalty')",structural,,1,closed,0,20385,0.0,2,Insert Fine Notification | Add penalty,2,False
+Directly Follows,"('Insert Fine Notification', 'Insert Date Appeal to Prefecture')",structural,,1,closed,0,20385,0.0,2,Insert Fine Notification | Insert Date Appeal to Prefecture,2,False
+Directly Follows,"('Send Fine', 'Insert Fine Notification')",structural,,1,closed,0,20385,0.0,2,Send Fine | Insert Fine Notification,2,False
+End,"('Send Fine',)",declare,declare4py,1,closed,20385,20385,1.0,1,Send Fine,1,True
+End,"('Payment',)",declare,declare4py,1,closed,0,20385,0.0,1,Payment,2,False
+End,"('Send Appeal to Prefecture',)",declare,declare4py,1,closed,0,20385,0.0,1,Send Appeal to Prefecture,2,False
+End,"('Send for Credit Collection',)",declare,declare4py,1,closed,0,20385,0.0,1,Send for Credit Collection,2,False
+Existence,"('Create Fine',)",declare,declare4py,1,closed,20385,20385,1.0,1,Create Fine,1,True
+Existence,"('Send Fine',)",declare,declare4py,1,closed,20385,20385,1.0,1,Send Fine,1,True
+Existence,"('Add penalty',)",declare,declare4py,1,closed,0,20385,0.0,1,Add penalty,2,False
+Existence,"('Insert Date Appeal to Prefecture',)",declare,declare4py,1,closed,0,20385,0.0,1,Insert Date Appeal to Prefecture,2,False
+Existence,"('Insert Fine Notification',)",declare,declare4py,1,closed,0,20385,0.0,1,Insert Fine Notification,2,False
+Existence,"('Payment',)",declare,declare4py,1,closed,0,20385,0.0,1,Payment,2,False
+Existence,"('Send Appeal to Prefecture',)",declare,declare4py,1,closed,0,20385,0.0,1,Send Appeal to Prefecture,2,False
+Existence,"('Send for Credit Collection',)",declare,declare4py,1,closed,0,20385,0.0,1,Send for Credit Collection,2,False
+Init,"('Create Fine',)",declare,declare4py,1,closed,20385,20385,1.0,1,Create Fine,1,True
+Precedence,"('Add penalty', 'Send for Credit Collection')",declare,declare4py,1,closed,20385,20385,1.0,2,Add penalty | Send for Credit Collection,1,True
+Precedence,"('Create Fine', 'Add penalty')",declare,declare4py,1,closed,20385,20385,1.0,2,Create Fine | Add penalty,1,True
+Precedence,"('Create Fine', 'Insert Date Appeal to Prefecture')",declare,declare4py,1,closed,20385,20385,1.0,2,Create Fine | Insert Date Appeal to Prefecture,1,True
+Precedence,"('Create Fine', 'Insert Fine Notification')",declare,declare4py,1,closed,20385,20385,1.0,2,Create Fine | Insert Fine Notification,1,True
+Precedence,"('Create Fine', 'Payment')",declare,declare4py,1,closed,20385,20385,1.0,2,Create Fine | Payment,1,True
+Precedence,"('Create Fine', 'Send Appeal to Prefecture')",declare,declare4py,1,closed,20385,20385,1.0,2,Create Fine | Send Appeal to Prefecture,1,True
+Precedence,"('Create Fine', 'Send Fine')",declare,declare4py,1,closed,20385,20385,1.0,2,Create Fine | Send Fine,1,True
+Precedence,"('Create Fine', 'Send for Credit Collection')",declare,declare4py,1,closed,20385,20385,1.0,2,Create Fine | Send for Credit Collection,1,True
+Precedence,"('Insert Date Appeal to Prefecture', 'Add penalty')",declare,declare4py,1,closed,20385,20385,1.0,2,Insert Date Appeal to Prefecture | Add penalty,1,True
+Precedence,"('Insert Date Appeal to Prefecture', 'Send Appeal to Prefecture')",declare,declare4py,1,closed,20385,20385,1.0,2,Insert Date Appeal to Prefecture | Send Appeal to Prefecture,1,True
+Precedence,"('Insert Fine Notification', 'Add penalty')",declare,declare4py,1,closed,20385,20385,1.0,2,Insert Fine Notification | Add penalty,1,True
+Precedence,"('Insert Fine Notification', 'Insert Date Appeal to Prefecture')",declare,declare4py,1,closed,20385,20385,1.0,2,Insert Fine Notification | Insert Date Appeal to Prefecture,1,True
+Precedence,"('Insert Fine Notification', 'Send for Credit Collection')",declare,declare4py,1,closed,20385,20385,1.0,2,Insert Fine Notification | Send for Credit Collection,1,True
+Precedence,"('Send Fine', 'Add penalty')",declare,declare4py,1,closed,20385,20385,1.0,2,Send Fine | Add penalty,1,True
+Precedence,"('Send Fine', 'Insert Date Appeal to Prefecture')",declare,declare4py,1,closed,20385,20385,1.0,2,Send Fine | Insert Date Appeal to Prefecture,1,True
+Precedence,"('Send Fine', 'Insert Fine Notification')",declare,declare4py,1,closed,20385,20385,1.0,2,Send Fine | Insert Fine Notification,1,True
+Precedence,"('Send Fine', 'Send Appeal to Prefecture')",declare,declare4py,1,closed,20385,20385,1.0,2,Send Fine | Send Appeal to Prefecture,1,True
+Precedence,"('Send Fine', 'Send for Credit Collection')",declare,declare4py,1,closed,20385,20385,1.0,2,Send Fine | Send for Credit Collection,1,True
+Response,"('Add penalty', 'Send for Credit Collection')",declare,declare4py,1,closed,20385,20385,1.0,2,Add penalty | Send for Credit Collection,1,True
+Response,"('Create Fine', 'Send Fine')",declare,declare4py,1,closed,20385,20385,1.0,2,Create Fine | Send Fine,1,True
+Response,"('Insert Date Appeal to Prefecture', 'Add penalty')",declare,declare4py,1,closed,20385,20385,1.0,2,Insert Date Appeal to Prefecture | Add penalty,1,True
+Response,"('Insert Date Appeal to Prefecture', 'Send Appeal to Prefecture')",declare,declare4py,1,closed,20385,20385,1.0,2,Insert Date Appeal to Prefecture | Send Appeal to Prefecture,1,True
+Response,"('Insert Fine Notification', 'Add penalty')",declare,declare4py,1,closed,20385,20385,1.0,2,Insert Fine Notification | Add penalty,1,True
+Response,"('Insert Fine Notification', 'Insert Date Appeal to Prefecture')",declare,declare4py,1,closed,20385,20385,1.0,2,Insert Fine Notification | Insert Date Appeal to Prefecture,1,True
+Response,"('Insert Fine Notification', 'Send for Credit Collection')",declare,declare4py,1,closed,20385,20385,1.0,2,Insert Fine Notification | Send for Credit Collection,1,True
+Response,"('Create Fine', 'Add penalty')",declare,declare4py,1,closed,0,20385,0.0,2,Create Fine | Add penalty,2,False
+Response,"('Create Fine', 'Insert Date Appeal to Prefecture')",declare,declare4py,1,closed,0,20385,0.0,2,Create Fine | Insert Date Appeal to Prefecture,2,False
+Response,"('Create Fine', 'Insert Fine Notification')",declare,declare4py,1,closed,0,20385,0.0,2,Create Fine | Insert Fine Notification,2,False
+Response,"('Create Fine', 'Payment')",declare,declare4py,1,closed,0,20385,0.0,2,Create Fine | Payment,2,False
+Response,"('Create Fine', 'Send Appeal to Prefecture')",declare,declare4py,1,closed,0,20385,0.0,2,Create Fine | Send Appeal to Prefecture,2,False
+Response,"('Create Fine', 'Send for Credit Collection')",declare,declare4py,1,closed,0,20385,0.0,2,Create Fine | Send for Credit Collection,2,False
+Response,"('Send Fine', 'Add penalty')",declare,declare4py,1,closed,0,20385,0.0,2,Send Fine | Add penalty,2,False
+Response,"('Send Fine', 'Insert Date Appeal to Prefecture')",declare,declare4py,1,closed,0,20385,0.0,2,Send Fine | Insert Date Appeal to Prefecture,2,False
+Response,"('Send Fine', 'Insert Fine Notification')",declare,declare4py,1,closed,0,20385,0.0,2,Send Fine | Insert Fine Notification,2,False
+Response,"('Send Fine', 'Send Appeal to Prefecture')",declare,declare4py,1,closed,0,20385,0.0,2,Send Fine | Send Appeal to Prefecture,2,False
+Response,"('Send Fine', 'Send for Credit Collection')",declare,declare4py,1,closed,0,20385,0.0,2,Send Fine | Send for Credit Collection,2,False
+Attribute Equals,"('vehicleClass', 'A')",attributes,,2,paid,65603,66820,0.9817868901526489,2,vehicleClass | A,1,True
+Attribute Equals,"('notificationType', 'P')",attributes,,2,paid,16739,66820,0.25050882969170907,2,notificationType | P,2,False
+Chain Response,"('Insert Date Appeal to Prefecture', 'Add penalty')",declare,declare4py,2,paid,66820,66820,1.0,2,Insert Date Appeal to Prefecture | Add penalty,1,True
+Chain Response,"('Insert Fine Notification', 'Add penalty')",declare,declare4py,2,paid,63468,66820,0.9498353786291529,2,Insert Fine Notification | Add penalty,3,True
+Chain Response,"('Send Fine', 'Insert Fine Notification')",declare,declare4py,2,paid,63174,66820,0.9454354983537863,2,Send Fine | Insert Fine Notification,5,True
+Chain Response,"('Add penalty', 'Send for Credit Collection')",declare,declare4py,2,paid,49969,66820,0.7478150254414846,2,Add penalty | Send for Credit Collection,6,True
+Chain Response,"('Insert Fine Notification', 'Insert Date Appeal to Prefecture')",declare,declare4py,2,paid,49969,66820,0.7478150254414846,2,Insert Fine Notification | Insert Date Appeal to Prefecture,6,True
+Chain Response,"('Create Fine', 'Payment')",declare,declare4py,2,paid,46901,66820,0.701900628554325,2,Create Fine | Payment,7,True
+Chain Response,"('Create Fine', 'Send Fine')",declare,declare4py,2,paid,19919,66820,0.29809937144567494,2,Create Fine | Send Fine,10,False
+Directly Follows,"('Create Fine', 'Payment')",structural,,2,paid,46901,66820,0.701900628554325,2,Create Fine | Payment,1,True
+Directly Follows,"('Create Fine', 'Send Fine')",structural,,2,paid,19919,66820,0.29809937144567494,2,Create Fine | Send Fine,2,False
+Directly Follows,"('Send Fine', 'Insert Fine Notification')",structural,,2,paid,16791,66820,0.2512870398084406,2,Send Fine | Insert Fine Notification,3,False
+Directly Follows,"('Insert Fine Notification', 'Add penalty')",structural,,2,paid,13499,66820,0.20202035318766837,2,Insert Fine Notification | Add penalty,4,False
+Directly Follows,"('Add penalty', 'Send Appeal to Prefecture')",structural,,2,paid,0,66820,0.0,2,Add penalty | Send Appeal to Prefecture,5,False
+Directly Follows,"('Add penalty', 'Send for Credit Collection')",structural,,2,paid,0,66820,0.0,2,Add penalty | Send for Credit Collection,5,False
+Directly Follows,"('Insert Date Appeal to Prefecture', 'Add penalty')",structural,,2,paid,0,66820,0.0,2,Insert Date Appeal to Prefecture | Add penalty,5,False
+Directly Follows,"('Insert Fine Notification', 'Insert Date Appeal to Prefecture')",structural,,2,paid,0,66820,0.0,2,Insert Fine Notification | Insert Date Appeal to Prefecture,5,False
+End,"('Payment',)",declare,declare4py,2,paid,66457,66820,0.9945674947620473,1,Payment,2,True
+End,"('Send Fine',)",declare,declare4py,2,paid,363,66820,0.0054325052379527086,1,Send Fine,12,False
+End,"('Send Appeal to Prefecture',)",declare,declare4py,2,paid,0,66820,0.0,1,Send Appeal to Prefecture,13,False
+End,"('Send for Credit Collection',)",declare,declare4py,2,paid,0,66820,0.0,1,Send for Credit Collection,13,False
+Existence,"('Create Fine',)",declare,declare4py,2,paid,66820,66820,1.0,1,Create Fine,1,True
+Existence,"('Payment',)",declare,declare4py,2,paid,66820,66820,1.0,1,Payment,1,True
+Existence,"('Send Fine',)",declare,declare4py,2,paid,20437,66820,0.3058515414546543,1,Send Fine,9,False
+Existence,"('Add penalty',)",declare,declare4py,2,paid,16851,66820,0.2521849745585154,1,Add penalty,11,False
+Existence,"('Insert Fine Notification',)",declare,declare4py,2,paid,16851,66820,0.2521849745585154,1,Insert Fine Notification,11,False
+Existence,"('Insert Date Appeal to Prefecture',)",declare,declare4py,2,paid,0,66820,0.0,1,Insert Date Appeal to Prefecture,13,False
+Existence,"('Send Appeal to Prefecture',)",declare,declare4py,2,paid,0,66820,0.0,1,Send Appeal to Prefecture,13,False
+Existence,"('Send for Credit Collection',)",declare,declare4py,2,paid,0,66820,0.0,1,Send for Credit Collection,13,False
+Init,"('Create Fine',)",declare,declare4py,2,paid,66820,66820,1.0,1,Create Fine,1,True
+Precedence,"('Add penalty', 'Send for Credit Collection')",declare,declare4py,2,paid,66820,66820,1.0,2,Add penalty | Send for Credit Collection,1,True
+Precedence,"('Create Fine', 'Add penalty')",declare,declare4py,2,paid,66820,66820,1.0,2,Create Fine | Add penalty,1,True
+Precedence,"('Create Fine', 'Insert Date Appeal to Prefecture')",declare,declare4py,2,paid,66820,66820,1.0,2,Create Fine | Insert Date Appeal to Prefecture,1,True
+Precedence,"('Create Fine', 'Insert Fine Notification')",declare,declare4py,2,paid,66820,66820,1.0,2,Create Fine | Insert Fine Notification,1,True
+Precedence,"('Create Fine', 'Payment')",declare,declare4py,2,paid,66820,66820,1.0,2,Create Fine | Payment,1,True
+Precedence,"('Create Fine', 'Send Appeal to Prefecture')",declare,declare4py,2,paid,66820,66820,1.0,2,Create Fine | Send Appeal to Prefecture,1,True
+Precedence,"('Create Fine', 'Send Fine')",declare,declare4py,2,paid,66820,66820,1.0,2,Create Fine | Send Fine,1,True
+Precedence,"('Create Fine', 'Send for Credit Collection')",declare,declare4py,2,paid,66820,66820,1.0,2,Create Fine | Send for Credit Collection,1,True
+Precedence,"('Insert Date Appeal to Prefecture', 'Send Appeal to Prefecture')",declare,declare4py,2,paid,66820,66820,1.0,2,Insert Date Appeal to Prefecture | Send Appeal to Prefecture,1,True
+Precedence,"('Insert Fine Notification', 'Add penalty')",declare,declare4py,2,paid,66820,66820,1.0,2,Insert Fine Notification | Add penalty,1,True
+Precedence,"('Insert Fine Notification', 'Insert Date Appeal to Prefecture')",declare,declare4py,2,paid,66820,66820,1.0,2,Insert Fine Notification | Insert Date Appeal to Prefecture,1,True
+Precedence,"('Insert Fine Notification', 'Send for Credit Collection')",declare,declare4py,2,paid,66820,66820,1.0,2,Insert Fine Notification | Send for Credit Collection,1,True
+Precedence,"('Send Fine', 'Add penalty')",declare,declare4py,2,paid,66820,66820,1.0,2,Send Fine | Add penalty,1,True
+Precedence,"('Send Fine', 'Insert Date Appeal to Prefecture')",declare,declare4py,2,paid,66820,66820,1.0,2,Send Fine | Insert Date Appeal to Prefecture,1,True
+Precedence,"('Send Fine', 'Insert Fine Notification')",declare,declare4py,2,paid,66820,66820,1.0,2,Send Fine | Insert Fine Notification,1,True
+Precedence,"('Send Fine', 'Send Appeal to Prefecture')",declare,declare4py,2,paid,66820,66820,1.0,2,Send Fine | Send Appeal to Prefecture,1,True
+Precedence,"('Send Fine', 'Send for Credit Collection')",declare,declare4py,2,paid,66820,66820,1.0,2,Send Fine | Send for Credit Collection,1,True
+Precedence,"('Insert Date Appeal to Prefecture', 'Add penalty')",declare,declare4py,2,paid,49969,66820,0.7478150254414846,2,Insert Date Appeal to Prefecture | Add penalty,6,True
+Response,"('Create Fine', 'Payment')",declare,declare4py,2,paid,66820,66820,1.0,2,Create Fine | Payment,1,True
+Response,"('Insert Date Appeal to Prefecture', 'Add penalty')",declare,declare4py,2,paid,66820,66820,1.0,2,Insert Date Appeal to Prefecture | Add penalty,1,True
+Response,"('Insert Date Appeal to Prefecture', 'Send Appeal to Prefecture')",declare,declare4py,2,paid,66820,66820,1.0,2,Insert Date Appeal to Prefecture | Send Appeal to Prefecture,1,True
+Response,"('Insert Fine Notification', 'Add penalty')",declare,declare4py,2,paid,66820,66820,1.0,2,Insert Fine Notification | Add penalty,1,True
+Response,"('Send Fine', 'Add penalty')",declare,declare4py,2,paid,63234,66820,0.9463334331038611,2,Send Fine | Add penalty,4,True
+Response,"('Send Fine', 'Insert Fine Notification')",declare,declare4py,2,paid,63234,66820,0.9463334331038611,2,Send Fine | Insert Fine Notification,4,True
+Response,"('Add penalty', 'Send for Credit Collection')",declare,declare4py,2,paid,49969,66820,0.7478150254414846,2,Add penalty | Send for Credit Collection,6,True
+Response,"('Insert Fine Notification', 'Insert Date Appeal to Prefecture')",declare,declare4py,2,paid,49969,66820,0.7478150254414846,2,Insert Fine Notification | Insert Date Appeal to Prefecture,6,True
+Response,"('Insert Fine Notification', 'Send for Credit Collection')",declare,declare4py,2,paid,49969,66820,0.7478150254414846,2,Insert Fine Notification | Send for Credit Collection,6,True
+Response,"('Send Fine', 'Insert Date Appeal to Prefecture')",declare,declare4py,2,paid,46383,66820,0.6941484585453457,2,Send Fine | Insert Date Appeal to Prefecture,8,True
+Response,"('Send Fine', 'Send Appeal to Prefecture')",declare,declare4py,2,paid,46383,66820,0.6941484585453457,2,Send Fine | Send Appeal to Prefecture,8,True
+Response,"('Send Fine', 'Send for Credit Collection')",declare,declare4py,2,paid,46383,66820,0.6941484585453457,2,Send Fine | Send for Credit Collection,8,True
+Response,"('Create Fine', 'Send Fine')",declare,declare4py,2,paid,20437,66820,0.3058515414546543,2,Create Fine | Send Fine,9,False
+Response,"('Create Fine', 'Add penalty')",declare,declare4py,2,paid,16851,66820,0.2521849745585154,2,Create Fine | Add penalty,11,False
+Response,"('Create Fine', 'Insert Fine Notification')",declare,declare4py,2,paid,16851,66820,0.2521849745585154,2,Create Fine | Insert Fine Notification,11,False
+Response,"('Create Fine', 'Insert Date Appeal to Prefecture')",declare,declare4py,2,paid,0,66820,0.0,2,Create Fine | Insert Date Appeal to Prefecture,13,False
+Response,"('Create Fine', 'Send Appeal to Prefecture')",declare,declare4py,2,paid,0,66820,0.0,2,Create Fine | Send Appeal to Prefecture,13,False
+Response,"('Create Fine', 'Send for Credit Collection')",declare,declare4py,2,paid,0,66820,0.0,2,Create Fine | Send for Credit Collection,13,False
+Attribute Equals,"('notificationType', 'P')",attributes,,3,sent_for_credit,59006,59013,0.9998813820683579,2,notificationType | P,1,True
+Attribute Equals,"('vehicleClass', 'A')",attributes,,3,sent_for_credit,57141,59013,0.9682781759951197,2,vehicleClass | A,2,True
+Chain Response,"('Send Fine', 'Insert Fine Notification')",declare,declare4py,3,sent_for_credit,58993,59013,0.9996610916238795,2,Send Fine | Insert Fine Notification,5,True
+Chain Response,"('Create Fine', 'Send Fine')",declare,declare4py,3,sent_for_credit,58965,59013,0.9991866198973107,2,Create Fine | Send Fine,6,True
+Chain Response,"('Insert Date Appeal to Prefecture', 'Add penalty')",declare,declare4py,3,sent_for_credit,58836,59013,0.9970006608713334,2,Insert Date Appeal to Prefecture | Add penalty,8,True
+Chain Response,"('Insert Fine Notification', 'Add penalty')",declare,declare4py,3,sent_for_credit,58149,59013,0.9853591581515937,2,Insert Fine Notification | Add penalty,9,True
+Chain Response,"('Add penalty', 'Send for Credit Collection')",declare,declare4py,3,sent_for_credit,57182,59013,0.9689729381661668,2,Add penalty | Send for Credit Collection,10,True
+Chain Response,"('Insert Fine Notification', 'Insert Date Appeal to Prefecture')",declare,declare4py,3,sent_for_credit,212,59013,0.0035924287868774676,2,Insert Fine Notification | Insert Date Appeal to Prefecture,16,False
+Chain Response,"('Create Fine', 'Payment')",declare,declare4py,3,sent_for_credit,47,59013,0.0007964346838832122,2,Create Fine | Payment,17,False
+Directly Follows,"('Send Fine', 'Insert Fine Notification')",structural,,3,sent_for_credit,58993,59013,0.9996610916238795,2,Send Fine | Insert Fine Notification,1,True
+Directly Follows,"('Create Fine', 'Send Fine')",structural,,3,sent_for_credit,58965,59013,0.9991866198973107,2,Create Fine | Send Fine,2,True
+Directly Follows,"('Insert Fine Notification', 'Add penalty')",structural,,3,sent_for_credit,58149,59013,0.9853591581515937,2,Insert Fine Notification | Add penalty,3,True
+Directly Follows,"('Add penalty', 'Send for Credit Collection')",structural,,3,sent_for_credit,57182,59013,0.9689729381661668,2,Add penalty | Send for Credit Collection,4,True
+Directly Follows,"('Insert Fine Notification', 'Insert Date Appeal to Prefecture')",structural,,3,sent_for_credit,212,59013,0.0035924287868774676,2,Insert Fine Notification | Insert Date Appeal to Prefecture,5,False
+Directly Follows,"('Insert Date Appeal to Prefecture', 'Add penalty')",structural,,3,sent_for_credit,105,59013,0.001779268974632708,2,Insert Date Appeal to Prefecture | Add penalty,6,False
+Directly Follows,"('Add penalty', 'Send Appeal to Prefecture')",structural,,3,sent_for_credit,96,59013,0.0016267602053784758,2,Add penalty | Send Appeal to Prefecture,7,False
+Directly Follows,"('Create Fine', 'Payment')",structural,,3,sent_for_credit,47,59013,0.0007964346838832122,2,Create Fine | Payment,8,False
+End,"('Send for Credit Collection',)",declare,declare4py,3,sent_for_credit,58997,59013,0.9997288732991035,1,Send for Credit Collection,4,True
+End,"('Send Appeal to Prefecture',)",declare,declare4py,3,sent_for_credit,16,59013,0.00027112670089641264,1,Send Appeal to Prefecture,18,False
+End,"('Payment',)",declare,declare4py,3,sent_for_credit,0,59013,0.0,1,Payment,19,False
+End,"('Send Fine',)",declare,declare4py,3,sent_for_credit,0,59013,0.0,1,Send Fine,19,False
+Existence,"('Add penalty',)",declare,declare4py,3,sent_for_credit,59013,59013,1.0,1,Add penalty,1,True
+Existence,"('Create Fine',)",declare,declare4py,3,sent_for_credit,59013,59013,1.0,1,Create Fine,1,True
+Existence,"('Insert Fine Notification',)",declare,declare4py,3,sent_for_credit,59013,59013,1.0,1,Insert Fine Notification,1,True
+Existence,"('Send Fine',)",declare,declare4py,3,sent_for_credit,59013,59013,1.0,1,Send Fine,1,True
+Existence,"('Send for Credit Collection',)",declare,declare4py,3,sent_for_credit,59013,59013,1.0,1,Send for Credit Collection,1,True
+Existence,"('Payment',)",declare,declare4py,3,sent_for_credit,2126,59013,0.03602596038161083,1,Payment,11,False
+Existence,"('Insert Date Appeal to Prefecture',)",declare,declare4py,3,sent_for_credit,282,59013,0.004778608103299273,1,Insert Date Appeal to Prefecture,12,False
+Existence,"('Send Appeal to Prefecture',)",declare,declare4py,3,sent_for_credit,282,59013,0.004778608103299273,1,Send Appeal to Prefecture,12,False
+Init,"('Create Fine',)",declare,declare4py,3,sent_for_credit,59013,59013,1.0,1,Create Fine,1,True
+Precedence,"('Add penalty', 'Send for Credit Collection')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Add penalty | Send for Credit Collection,1,True
+Precedence,"('Create Fine', 'Add penalty')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Create Fine | Add penalty,1,True
+Precedence,"('Create Fine', 'Insert Date Appeal to Prefecture')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Create Fine | Insert Date Appeal to Prefecture,1,True
+Precedence,"('Create Fine', 'Insert Fine Notification')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Create Fine | Insert Fine Notification,1,True
+Precedence,"('Create Fine', 'Payment')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Create Fine | Payment,1,True
+Precedence,"('Create Fine', 'Send Appeal to Prefecture')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Create Fine | Send Appeal to Prefecture,1,True
+Precedence,"('Create Fine', 'Send Fine')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Create Fine | Send Fine,1,True
+Precedence,"('Create Fine', 'Send for Credit Collection')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Create Fine | Send for Credit Collection,1,True
+Precedence,"('Insert Date Appeal to Prefecture', 'Send Appeal to Prefecture')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Insert Date Appeal to Prefecture | Send Appeal to Prefecture,1,True
+Precedence,"('Insert Fine Notification', 'Add penalty')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Insert Fine Notification | Add penalty,1,True
+Precedence,"('Insert Fine Notification', 'Send for Credit Collection')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Insert Fine Notification | Send for Credit Collection,1,True
+Precedence,"('Send Fine', 'Add penalty')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Send Fine | Add penalty,1,True
+Precedence,"('Send Fine', 'Insert Fine Notification')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Send Fine | Insert Fine Notification,1,True
+Precedence,"('Send Fine', 'Send Appeal to Prefecture')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Send Fine | Send Appeal to Prefecture,1,True
+Precedence,"('Send Fine', 'Send for Credit Collection')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Send Fine | Send for Credit Collection,1,True
+Precedence,"('Send Fine', 'Insert Date Appeal to Prefecture')",declare,declare4py,3,sent_for_credit,59012,59013,0.999983054581194,2,Send Fine | Insert Date Appeal to Prefecture,2,True
+Precedence,"('Insert Fine Notification', 'Insert Date Appeal to Prefecture')",declare,declare4py,3,sent_for_credit,59006,59013,0.9998813820683579,2,Insert Fine Notification | Insert Date Appeal to Prefecture,3,True
+Precedence,"('Insert Date Appeal to Prefecture', 'Add penalty')",declare,declare4py,3,sent_for_credit,219,59013,0.0037110467185196483,2,Insert Date Appeal to Prefecture | Add penalty,15,False
+Response,"('Add penalty', 'Send for Credit Collection')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Add penalty | Send for Credit Collection,1,True
+Response,"('Create Fine', 'Add penalty')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Create Fine | Add penalty,1,True
+Response,"('Create Fine', 'Insert Fine Notification')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Create Fine | Insert Fine Notification,1,True
+Response,"('Create Fine', 'Send Fine')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Create Fine | Send Fine,1,True
+Response,"('Create Fine', 'Send for Credit Collection')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Create Fine | Send for Credit Collection,1,True
+Response,"('Insert Date Appeal to Prefecture', 'Send Appeal to Prefecture')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Insert Date Appeal to Prefecture | Send Appeal to Prefecture,1,True
+Response,"('Insert Fine Notification', 'Add penalty')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Insert Fine Notification | Add penalty,1,True
+Response,"('Insert Fine Notification', 'Send for Credit Collection')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Insert Fine Notification | Send for Credit Collection,1,True
+Response,"('Send Fine', 'Add penalty')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Send Fine | Add penalty,1,True
+Response,"('Send Fine', 'Insert Fine Notification')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Send Fine | Insert Fine Notification,1,True
+Response,"('Send Fine', 'Send for Credit Collection')",declare,declare4py,3,sent_for_credit,59013,59013,1.0,2,Send Fine | Send for Credit Collection,1,True
+Response,"('Insert Date Appeal to Prefecture', 'Add penalty')",declare,declare4py,3,sent_for_credit,58950,59013,0.9989324386152204,2,Insert Date Appeal to Prefecture | Add penalty,7,True
+Response,"('Create Fine', 'Payment')",declare,declare4py,3,sent_for_credit,2126,59013,0.03602596038161083,2,Create Fine | Payment,11,False
+Response,"('Create Fine', 'Insert Date Appeal to Prefecture')",declare,declare4py,3,sent_for_credit,282,59013,0.004778608103299273,2,Create Fine | Insert Date Appeal to Prefecture,12,False
+Response,"('Create Fine', 'Send Appeal to Prefecture')",declare,declare4py,3,sent_for_credit,282,59013,0.004778608103299273,2,Create Fine | Send Appeal to Prefecture,12,False
+Response,"('Send Fine', 'Send Appeal to Prefecture')",declare,declare4py,3,sent_for_credit,282,59013,0.004778608103299273,2,Send Fine | Send Appeal to Prefecture,12,False
+Response,"('Send Fine', 'Insert Date Appeal to Prefecture')",declare,declare4py,3,sent_for_credit,281,59013,0.0047616626844932475,2,Send Fine | Insert Date Appeal to Prefecture,13,False
+Response,"('Insert Fine Notification', 'Insert Date Appeal to Prefecture')",declare,declare4py,3,sent_for_credit,275,59013,0.004659990171657092,2,Insert Fine Notification | Insert Date Appeal to Prefecture,14,False

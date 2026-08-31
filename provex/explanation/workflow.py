@@ -20,6 +20,10 @@ from provex.partitioning import Partition
 from provex.reporting.summaries import summarize_explanations_markdown
 from provex.reporting.tables import export_ranked_explanations_csv
 from provex.scoring.contrastive import explain_variants_contrastively
+from provex.scoring.association import (
+    explain_variants_by_mutual_information,
+    explain_variants_by_odds_ratio,
+)
 from provex.scoring.rules import score_and_explain_variants
 from provex.visualization.matplotlib_graph import (
     plot_provex_swimlane,
@@ -87,6 +91,7 @@ def build_provex_run(
 
     source_path = Path(input_path)
     explanations = score_and_explain_variants(source_path, top_k=top_k, scorer=scorer)
+    explanations = _normalize_ranked_explanations(explanations)
     graph_data = build_graph_data_from_explanations(explanations)
     graph = build_nx_from_graph_data(graph_data, list_constraints=constraints)
     activity_frequency_by_variant = compute_activity_frequency_by_variant(explanations)
@@ -119,13 +124,18 @@ def build_provex_run_from_candidates(
             top_k=top_k,
             comparison_aggregation="mean",
         )
+    elif scorer == "mutual_information":
+        ranked = explain_variants_by_mutual_information(candidate_data, top_k=top_k)
+    elif scorer == "odds_ratio":
+        ranked = explain_variants_by_odds_ratio(candidate_data, top_k=top_k)
     elif scorer in {"tfidf", "frequency"}:
         rule_occurrences = candidates_to_rule_occurrences(candidate_data)
         ranked = score_and_explain_variants(rule_occurrences, top_k=top_k, scorer=scorer)
     else:
         raise ValueError(
             "Unknown scorer "
-            f"'{scorer}'. Available scorers: ['contrastive', 'contrastive_mean', 'frequency', 'tfidf']"
+            f"'{scorer}'. Available scorers: ['contrastive', 'contrastive_mean', "
+            "'frequency', 'mutual_information', 'odds_ratio', 'tfidf']"
         )
 
     explanations = _normalize_ranked_explanations(ranked)

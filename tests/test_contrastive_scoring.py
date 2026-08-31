@@ -109,6 +109,33 @@ class ContrastiveScoringTests(unittest.TestCase):
         self.assertEqual(rule_max["comparison_aggregation"], "max")
         self.assertEqual(rule_mean["comparison_aggregation"], "mean")
 
+    def test_incomplete_candidate_matrix_is_rejected(self) -> None:
+        incomplete = pd.DataFrame(
+            [
+                {
+                    "group_id": 0,
+                    "group_label": "g0",
+                    "template": "End",
+                    "activities": ("A",),
+                    "support": 1.0,
+                    "satisfied_cases": 2,
+                    "total_cases": 2,
+                },
+                {
+                    "group_id": 1,
+                    "group_label": "g1",
+                    "template": "End",
+                    "activities": ("B",),
+                    "support": 1.0,
+                    "satisfied_cases": 2,
+                    "total_cases": 2,
+                },
+            ]
+        )
+
+        with self.assertRaisesRegex(ValueError, "one support row"):
+            score_candidates_contrastively(incomplete)
+
 
 if __name__ == "__main__":
     unittest.main()

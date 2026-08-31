@@ -43,6 +43,23 @@ class StructuralCandidateTests(unittest.TestCase):
         ]
         self.assertEqual(len(directly_follows), 1)
 
+    def test_retained_candidate_has_measured_support_in_every_group(self) -> None:
+        candidates = mine_structural_candidates(
+            self.traces,
+            self.partition,
+            templates=["Directly Follows"],
+            min_support=0.75,
+        )
+
+        a_to_b = candidates[
+            (candidates["template"] == "Directly Follows")
+            & (candidates["activities"] == ("A", "B"))
+        ].sort_values("group_label")
+        self.assertEqual(list(a_to_b["group_label"]), ["g1", "g2"])
+        self.assertEqual(list(a_to_b["satisfied_cases"]), [2, 0])
+        self.assertEqual(list(a_to_b["support"]), [1.0, 0.0])
+        self.assertEqual(list(a_to_b["eligible_for_group"]), [True, False])
+
     def test_mine_candidates_can_combine_families_and_cache_results(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             first = mine_candidates(

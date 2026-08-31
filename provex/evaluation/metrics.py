@@ -163,6 +163,102 @@ def _evaluate_rule_on_trace(template: str, activities: tuple[str, ...], trace: t
     return 0
 
 
+def _temporal_thresholds(traces: pd.DataFrame) -> dict[str, object]:
+    """Recreate the global thresholds used by temporal candidate mining."""
+
+    thresholds: dict[str, object] = {}
+    for column, prefix in (
+        ("case_duration_seconds", "duration"),
+        ("mean_inter_event_seconds", "mean_gap"),
+    ):
+        if column not in traces.columns:
+            continue
+        values = pd.to_numeric(traces[column], errors="coerce").dropna()
+        if not values.empty:
+            thresholds[f"{prefix}_low"] = float(values.quantile(0.25))
+            thresholds[f"{prefix}_high"] = float(values.quantile(0.75))
+
+    pair_observations: dict[tuple[str, str], list[float]] = {}
+    if "event_timestamps" in traces.columns:
+        for row in traces[["activities", "event_timestamps"]].itertuples(index=False):
+            trace = tuple(row.activities)
+            timestamps = tuple(row.event_timestamps)
+            if len(trace) < 2 or len(trace) != len(timestamps):
+                continue
+            per_trace: dict[tuple[str, str], list[float]] = {}
+            for index in range(len(trace) - 1):
+                left_time, right_time = timestamps[index], timestamps[index + 1]
+                if pd.isna(left_time) or pd.isna(right_time):
+                    continue
+                if hasattr(right_time, "to_pydatetime") or hasattr(left_time, "to_pydatetime"):
+                    delay = float((right_time - left_time).total_seconds())
+                else:
+                    delay = float(right_time - left_time)
+                per_trace.setdefault((trace[index], trace[index + 1]), []).append(delay)
+            for pair, delays in per_trace.items():
+                pair_observations.setdefault(pair, []).append(float(np.mean(delays)))
+
+    pair_thresholds: dict[tuple[str, str], tuple[float, float]] = {}
+    for pair, observations in pair_observations.items():
+        if len(observations) < 5:
+            continue
+        values = pd.Series(observations, dtype=float)
+        low, high = float(values.quantile(0.25)), float(values.quantile(0.75))
+        if low != high:
+            pair_thresholds[pair] = (low, high)
+    thresholds["pair_thresholds"] = pair_thresholds
+    return thresholds
+
+
+def _evaluate_temporal_rule_on_trace(
+    template: str,
+    activities: tuple[str, ...],
+    trace_row: object,
+    thresholds: dict[str, object],
+) -> int:
+    if template == "Long Case Duration":
+        value = getattr(trace_row, "case_duration_seconds", None)
+        threshold = thresholds.get("duration_high")
+        return int(threshold is not None and pd.notna(value) and float(value) >= float(threshold))
+    if template == "Short Case Duration":
+        value = getattr(trace_row, "case_duration_seconds", None)
+        threshold = thresholds.get("duration_low")
+        return int(threshold is not None and pd.notna(value) and float(value) <= float(threshold))
+    if template == "Long Mean Inter-Event Time":
+        value = getattr(trace_row, "mean_inter_event_seconds", None)
+        threshold = thresholds.get("mean_gap_high")
+        return int(threshold is not None and pd.notna(value) and float(value) >= float(threshold))
+    if template == "Short Mean Inter-Event Time":
+        value = getattr(trace_row, "mean_inter_event_seconds", None)
+        threshold = thresholds.get("mean_gap_low")
+        return int(threshold is not None and pd.notna(value) and float(value) <= float(threshold))
+    if template not in {"Long Directly-Follows Delay", "Short Directly-Follows Delay"}:
+        return 0
+
+    pair = tuple(activities[:2])
+    pair_thresholds = thresholds.get("pair_thresholds", {})
+    if pair not in pair_thresholds:
+        return 0
+    trace = tuple(getattr(trace_row, "activities"))
+    timestamps = tuple(getattr(trace_row, "event_timestamps", ()))
+    delays: list[float] = []
+    for index in range(len(trace) - 1):
+        if (trace[index], trace[index + 1]) != pair or len(timestamps) != len(trace):
+            continue
+        left_time, right_time = timestamps[index], timestamps[index + 1]
+        if pd.isna(left_time) or pd.isna(right_time):
+            continue
+        if hasattr(right_time, "to_pydatetime") or hasattr(left_time, "to_pydatetime"):
+            delays.append(float((right_time - left_time).total_seconds()))
+        else:
+            delays.append(float(right_time - left_time))
+    if not delays:
+        return 0
+    low, high = pair_thresholds[pair]
+    mean_delay = float(np.mean(delays))
+    return int(mean_delay >= high) if template.startswith("Long") else int(mean_delay <= low)
+
+
 def _build_trace_feature_matrix(
     traces: pd.DataFrame,
     partition: pd.DataFrame,
@@ -173,16 +269,53 @@ def _build_trace_feature_matrix(
     scored["template"] = scored["parsed"].apply(lambda item: item[0])
     scored["activities"] = scored["parsed"].apply(lambda item: item[1])
 
-    merged = partition.merge(traces[["case_id", "activities"]], on="case_id", how="inner")
+    trace_columns = [
+        column
+        for column in [
+            "case_id",
+            "activities",
+            "event_timestamps",
+            "case_duration_seconds",
+            "mean_inter_event_seconds",
+        ]
+        if column in traces.columns
+    ]
+    merged = partition.merge(traces[trace_columns], on="case_id", how="inner")
+    temporal_templates = {
+        "Long Case Duration",
+        "Short Case Duration",
+        "Long Mean Inter-Event Time",
+        "Short Mean Inter-Event Time",
+        "Long Directly-Follows Delay",
+        "Short Directly-Follows Delay",
+    }
+    selected_has_temporal = any(template in temporal_templates for template in scored["template"])
+    if selected_has_temporal:
+        temporal_thresholds = traces.attrs.get("_provex_temporal_thresholds")
+        if temporal_thresholds is None:
+            temporal_thresholds = _temporal_thresholds(traces)
+            traces.attrs["_provex_temporal_thresholds"] = temporal_thresholds
+    else:
+        temporal_thresholds = {}
+    feature_cache = traces.attrs.setdefault("_provex_rule_feature_cache", {})
     feature_columns: dict[str, list[int]] = {}
     for row in scored.itertuples(index=False):
         rule_id = getattr(row, "rule")
         template = getattr(row, "template")
         activities = getattr(row, "activities")
-        feature_columns[rule_id] = [
-            _evaluate_rule_on_trace(template, activities, tuple(trace))
-            for trace in merged["activities"]
-        ]
+        if rule_id in feature_cache:
+            feature_columns[rule_id] = feature_cache[rule_id]
+        elif template in temporal_templates:
+            feature_columns[rule_id] = [
+                _evaluate_temporal_rule_on_trace(template, activities, trace_row, temporal_thresholds)
+                for trace_row in merged.itertuples(index=False)
+            ]
+        else:
+            feature_columns[rule_id] = [
+                _evaluate_rule_on_trace(template, activities, tuple(trace))
+                for trace in merged["activities"]
+            ]
+        feature_cache[rule_id] = feature_columns[rule_id]
 
     X = pd.DataFrame(feature_columns)
     y = merged["group_label"].astype(str)
@@ -407,7 +540,14 @@ def _conceptual_ground_truth_matches(
 
 
 def _score_column_for_frame(scored: pd.DataFrame) -> str:
-    for candidate in ("contrastive_score", "tfidf_score", "frequency_score", "support"):
+    for candidate in (
+        "contrastive_score",
+        "mutual_information_score",
+        "odds_ratio_score",
+        "tfidf_score",
+        "frequency_score",
+        "support",
+    ):
         if candidate in scored.columns:
             return candidate
     raise ValueError(f"Unable to determine score column from {list(scored.columns)}")

@@ -30,12 +30,25 @@ from provex.explanation.workflow import (
 from provex.partitioning import Partition
 from provex.reporting.tables import export_ranked_explanations_csv
 from provex.scoring.base import rank_scored_rules
+from provex.scoring.association import (
+    score_by_mutual_information,
+    score_by_odds_ratio,
+)
 from provex.scoring.contrastive import score_candidates_contrastively, score_rules_contrastively
 from provex.scoring.frequency import score_by_frequency
 from provex.scoring.tfidf import score_by_tfidf
 
 
-SCORERS = ("frequency", "tfidf", "contrastive")
+SCORERS = ("frequency", "tfidf", "contrastive", "mutual_information", "odds_ratio")
+
+SCORE_COLUMNS = {
+    "frequency": "frequency_score",
+    "tfidf": "tfidf_score",
+    "contrastive": "contrastive_score",
+    "contrastive_mean": "contrastive_score",
+    "mutual_information": "mutual_information_score",
+    "odds_ratio": "odds_ratio_score",
+}
 
 
 @dataclass(frozen=True)
@@ -266,9 +279,24 @@ def _full_scored_for_scorer(context: BenchmarkContext, scorer: str) -> pd.DataFr
         scored = score_by_tfidf(context.rule_occurrences)
     elif scorer == "frequency":
         scored = score_by_frequency(context.rule_occurrences)
+    elif scorer == "mutual_information":
+        source = context.candidates if context.spec.kind == "event" else context.rule_occurrences
+        scored = score_by_mutual_information(source)
+    elif scorer == "odds_ratio":
+        source = context.candidates if context.spec.kind == "event" else context.rule_occurrences
+        scored = score_by_odds_ratio(source)
     else:
         raise ValueError(f"Unknown scorer '{scorer}'.")
 
+    if "community_id" not in scored.columns and "group_id" in scored.columns:
+        scored["community_id"] = scored["group_id"].astype(int)
+    if "rule" not in scored.columns and {"template", "activities"}.issubset(scored.columns):
+        scored["rule"] = scored.apply(
+            lambda row: f"{row['template']} | {list(row['activities'])!r}",
+            axis=1,
+        )
+    if "count" not in scored.columns and "satisfied_cases" in scored.columns:
+        scored["count"] = scored["satisfied_cases"].astype(float)
     if "group_label" not in scored.columns and "group_label" in context.reference_frame.columns:
         scored = scored.merge(
             context.reference_frame[["community_id", "group_label"]].drop_duplicates(),
@@ -282,21 +310,10 @@ def _build_run_for_scorer(context: BenchmarkContext, scorer: str) -> ProvexRunRe
     spec = context.spec
     if spec.kind == "rules":
         return build_provex_run(spec.source_path, top_k=spec.top_k, scorer=scorer)
-    return build_provex_run_from_traces(
-        context.traces,
-        context.partition,
+    return build_provex_run_from_candidates(
+        context.candidates,
         top_k=spec.top_k,
         scorer=scorer,
-        templates=list(spec.templates) or None,
-        structural_templates=list(spec.structural_templates) or None,
-        temporal_templates=list(spec.temporal_templates) or None,
-        attribute_templates=list(spec.attribute_templates) or None,
-        attribute_columns=list(spec.attribute_columns) or None,
-        min_support=spec.min_support,
-        candidate_families=spec.candidate_families,
-        candidate_backend=spec.candidate_backend,
-        candidate_cache_dir=spec.candidate_cache_dir,
-        declare_backend_kwargs=spec.declare_backend_kwargs,
         source_path=spec.source_path,
     )
 
@@ -318,12 +335,11 @@ def run_scorer_benchmark(
         run = _build_run_for_scorer(context, scorer)
         reference_frame = _reference_frame_for_scorer(context, scorer)
         full_scored = _full_scored_for_scorer(context, scorer)
-        if scorer not in {"contrastive", "contrastive_mean"}:
-            full_scored = rank_scored_rules(
-                full_scored,
-                "tfidf_score" if scorer == "tfidf" else "frequency_score",
-                top_k=len(full_scored),
-            )
+        full_scored = rank_scored_rules(
+            full_scored,
+            SCORE_COLUMNS[scorer],
+            top_k=len(full_scored),
+        )
         enriched = enrich_explanations_with_reference(run.explanations, reference_frame)
 
         scorer_dir = dataset_root / scorer
@@ -377,13 +393,7 @@ def run_scorer_benchmark(
         if spec.stability_resamples > 1 and context.traces is not None and context.partition is not None:
             selected_runs = [enriched[["community_id", "rule"]].copy()]
             scored_runs = [full_scored.copy()]
-            score_column = (
-                "contrastive_score"
-                if scorer in {"contrastive", "contrastive_mean"}
-                else "tfidf_score"
-                if scorer == "tfidf"
-                else "frequency_score"
-            )
+            score_column = SCORE_COLUMNS[scorer]
             for resample_index in range(spec.stability_resamples):
                 sampled_traces, sampled_partition = _resample_partitioned_traces(
                     context.traces,
@@ -427,12 +437,11 @@ def run_scorer_benchmark(
                     candidates=sampled_candidates,
                 )
                 sampled_full_scored = _full_scored_for_scorer(sampled_context, scorer)
-                if scorer not in {"contrastive", "contrastive_mean"}:
-                    sampled_full_scored = rank_scored_rules(
-                        sampled_full_scored,
-                        "tfidf_score" if scorer == "tfidf" else "frequency_score",
-                        top_k=len(sampled_full_scored),
-                    )
+                sampled_full_scored = rank_scored_rules(
+                    sampled_full_scored,
+                    SCORE_COLUMNS[scorer],
+                    top_k=len(sampled_full_scored),
+                )
                 selected_runs.append(sampled_run.explanations[["community_id", "rule"]].copy())
                 scored_runs.append(sampled_full_scored)
             metrics.update(

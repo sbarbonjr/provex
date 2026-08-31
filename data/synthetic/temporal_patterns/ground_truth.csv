@@ -1,0 +1,9 @@
+group_id,group_label,pattern_family,template,activities,benchmark_template,benchmark_activities,exclusive,notes
+A,fast_processing,temporal,Duration Tight,"['Request Received', 'Case Closed']",Short Case Duration,['case_duration_seconds'],true,Total duration < 2 hours; exclusive to fast-track group.
+A,fast_processing,temporal,ChainResponse,"['Initial Assessment', 'Documentation Collected']",Chain Response,"['Initial Assessment', 'Documentation Collected']",true,Immediate sequencing with <30 min delays.
+B,standard_processing,temporal,Duration Medium,"['Request Received', 'Case Closed']",Chain Response,"['Review Completed', 'Decision Made']",true,Total duration 18–24 hours; single review cycle.
+B,standard_processing,structural,Existence,['Review Initiated'],Chain Response,"['Documentation Collected', 'Review Initiated']",false,Review step present (also in C).
+C,slow_multi_review,temporal,Duration Long,"['Request Received', 'Case Closed']",Long Case Duration,['case_duration_seconds'],true,Total duration 2–4 days; multiple review cycles.
+C,slow_multi_review,structural,Loop,"['Review Initiated', 'Review Completed']",Directly Follows,"['Review Initiated', 'Review Completed']",true,Loop on review steps; exclusive to slow path.
+D,escalated_handling,temporal,Initial Delay,"['Request Received', 'Initial Assessment']",Chain Response,"['Initial Assessment', 'Escalated']",true,Long initial delay (4–6 days in queue); exclusive to escalated.
+D,escalated_handling,structural,Existence,['Escalated'],Chain Response,"['Escalated', 'Urgent Review']",true,Escalation event present only in group D.

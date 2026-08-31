@@ -1,0 +1,10 @@
+community_id,rule,count
+0,"Directly Follows | ['Leucocytes', 'Leucocytes']",170
+0,"Directly Follows | ['CRP', 'Leucocytes']",253
+0,Repeated Activity | ['Leucocytes'],262
+1,"Response | ['Leucocytes', 'Release A']",471
+1,"Response | ['CRP', 'Release A']",471
+1,Existence | ['Release A'],471
+2,Short Case Duration | ['case_duration_seconds'],223
+2,Short Mean Inter-Event Time | ['mean_inter_event_seconds'],220
+2,"Precedence | ['CRP', 'LacticAcid']",186

@@ -7,7 +7,9 @@ from pathlib import Path
 import pandas as pd
 
 from provex.candidates.base import ensure_candidate_frame
+from provex.candidates.support import has_complete_support_matrix
 from provex.scoring.base import prepare_rule_counts, rank_scored_rules
+from provex.scoring.selection import select_redundancy_aware
 
 
 EPSILON = 1e-9
@@ -98,7 +100,11 @@ def _contrastive_score_from_frame(
     comparison_aggregation: str = "max",
 ) -> pd.DataFrame:
     scored = frame.copy()
-    total_population = float(scored["total_cases"].sum())
+    total_population = float(
+        scored[["group_id", "total_cases"]]
+        .drop_duplicates("group_id")["total_cases"]
+        .sum()
+    )
     aggregation = _validate_comparison_aggregation(comparison_aggregation)
 
     candidate_totals = (
@@ -144,6 +150,11 @@ def score_candidates_contrastively(
     """Score mined explanation candidates with a group-vs-rest contrastive model."""
 
     prepared = _prepare_candidate_contrastive_frame(candidate_data)
+    if not has_complete_support_matrix(prepared):
+        raise ValueError(
+            "Contrastive candidate scoring requires one support row per retained "
+            "candidate and group. Complete the matrix during candidate mining."
+        )
     return _contrastive_score_from_frame(
         prepared,
         comparison_aggregation=comparison_aggregation,
@@ -211,14 +222,11 @@ def explain_variants_contrastively(
     if "community_id" in scored.columns:
         return rank_scored_rules(scored, "contrastive_score", top_k)
 
-    ranked = (
-        scored.sort_values(
-            ["group_id", "contrastive_score", "support", "satisfied_cases"],
-            ascending=[True, False, False, False],
-            kind="stable",
-        )
-        .groupby("group_id")
-        .head(top_k)
-        .reset_index(drop=True)
+    ranked = select_redundancy_aware(
+        scored,
+        "contrastive_score",
+        top_k,
+        group_column="group_id",
+        support_column="support",
     )
     return ranked

@@ -23,8 +23,9 @@ ring, matching the ProVEx formal definition.
 from __future__ import annotations
 
 import math
+import textwrap
 from collections import defaultdict
-from typing import Collection, Dict, List, Optional, Tuple
+from typing import Collection, Dict, List, Mapping, Optional, Tuple
 
 import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
@@ -46,8 +47,8 @@ _BAND_BOTTOM = 0.06         # bottom of constraint band (normalised)
 _ACT_RADIUS_MIN = 14.0      # pts  — radius of least-frequent activity
 _ACT_RADIUS_MAX = 30.0      # pts  — radius of most-frequent activity
 
-_CON_RADIUS_MIN = 8.0       # pts  — half-side of lowest-score constraint
-_CON_RADIUS_MAX = 20.0      # pts  — half-side of highest-score constraint
+_CON_RADIUS_MIN = 13.0      # pts  — half-side of lowest-score constraint
+_CON_RADIUS_MAX = 25.0      # pts  — half-side of highest-score constraint
 
 # Activity nodes: neutral slate so they read as "infrastructure", not data
 _ACTIVITY_COLOUR = "#E2E8F0"        # cool light gray fill
@@ -338,20 +339,36 @@ def _compute_layout(
     # When constraints remain tightly packed after the horizontal dodge,
     # apply a small vertical micro-offset inside the variant lane.
     lane_height = (_BAND_TOP - _BAND_BOTTOM) / max(1, n_v - 1) if n_v > 1 else (_BAND_TOP - _BAND_BOTTOM)
-    vertical_step = min(0.035, lane_height * 0.16)
-    max_vertical_drift = min(0.075, lane_height * 0.32)
-    crowd_groups: dict[tuple[int, float], list[dict]] = defaultdict(list)
-    for constraint in constraints:
-        crowd_groups[(constraint["community"], round(constraint["x"], 1))].append(constraint)
+    vertical_step = min(0.055, lane_height * 0.35)
+    max_vertical_drift = min(0.09, lane_height * 0.42)
+    crowd_groups: list[list[dict]] = []
+    for community in variants:
+        lane_constraints = sorted(
+            (item for item in constraints if item["community"] == community),
+            key=lambda item: item["x"],
+        )
+        current_group: list[dict] = []
+        for constraint in lane_constraints:
+            if current_group and constraint["x"] - current_group[-1]["x"] > dodge_step * 1.8:
+                crowd_groups.append(current_group)
+                current_group = []
+            current_group.append(constraint)
+        if current_group:
+            crowd_groups.append(current_group)
 
-    for grouped_constraints in crowd_groups.values():
+    for grouped_constraints in crowd_groups:
         if len(grouped_constraints) <= 1:
             continue
         grouped_constraints.sort(key=lambda item: (item["score"], item["template"], item["name"]))
-        midpoint = (len(grouped_constraints) - 1) / 2.0
         base_y = grouped_constraints[0]["lane_y"]
         for index, constraint in enumerate(grouped_constraints):
-            offset = (index - midpoint) * vertical_step
+            if math.isclose(base_y, _BAND_BOTTOM):
+                offset = index * vertical_step
+            elif math.isclose(base_y, _BAND_TOP):
+                offset = -index * vertical_step
+            else:
+                midpoint = (len(grouped_constraints) - 1) / 2.0
+                offset = (index - midpoint) * vertical_step
             offset = max(-max_vertical_drift, min(max_vertical_drift, offset))
             constraint["y"] = base_y + offset
 
@@ -404,7 +421,7 @@ def _draw_constraints(ax, con_lookup: dict) -> None:
             _abbrev(c["template"]),
             xy=(c["x"], c["y"]),
             ha="center", va="center",
-            fontsize=5.5,
+            fontsize=12.5,
             fontweight="semibold",
             color=label_colour,
             zorder=4,
@@ -417,7 +434,7 @@ def _draw_activities(
     start_activities: set,
     end_activities: set,
 ) -> None:
-    for a in act_lookup.values():
+    for activity_index, a in enumerate(act_lookup.values()):
         x, y = a["x"], a["y"]
         s = a["scatter_s"]
         r = a["radius_pts"]
@@ -454,14 +471,23 @@ def _draw_activities(
             marker="o",
         )
 
-        # Activity name label, below the circle
+        # Wrap long names and place them above the circle so they do not run
+        # into the constraint lanes when the figure is reduced to page width.
+        activity_label = "\n".join(
+            textwrap.wrap(
+                a["name"].replace("_", "_ "),
+                width=13,
+                break_long_words=False,
+                break_on_hyphens=False,
+            )
+        ).replace("_ ", "_")
         ax.annotate(
-            a["name"],
+            activity_label,
             xy=(x, y),
-            xytext=(0, -(r + 6)),
+            xytext=(0, r + 5 + (activity_index % 2) * 24),
             textcoords="offset points",
-            ha="center", va="top",
-            fontsize=7.0,
+            ha="center", va="bottom",
+            fontsize=14.5,
             color="#2D3748",
             fontweight="medium",
             zorder=6,
@@ -477,6 +503,7 @@ def _build_legend(
     con_lookup: dict,
     start_activities: set,
     end_activities: set,
+    group_labels: Mapping[int, str],
 ) -> None:
     variants = sorted({c["community"] for c in con_lookup.values()})
     handles: list = []
@@ -512,20 +539,21 @@ def _build_legend(
             facecolor=colour,
             edgecolor="#2D3748",
             linewidth=0.6,
-            label=f"Variant {v + 1}  ({n_rules} rules)",
+            label=f"{group_labels.get(v, f'Variant {v + 1}')}  ({n_rules} rules)",
         ))
 
     ax.legend(
         handles=handles,
-        loc="upper left",
-        bbox_to_anchor=(1.01, 1.0),
-        borderaxespad=0,
-        fontsize=8,
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.01),
+        ncol=min(5, len(handles)),
+        columnspacing=1.4,
+        handletextpad=0.6,
+        borderaxespad=0.2,
+        fontsize=14,
         framealpha=0.95,
         edgecolor=_SPINE_COLOUR,
         facecolor="white",
-        title="Legend",
-        title_fontsize=8.5,
     )
 
 
@@ -540,6 +568,7 @@ def plot_provex_swimlane(
     end_activities: Optional[Collection[str]] = None,
     title: str = "ProVEx",
     figsize: Optional[Tuple[float, float]] = None,
+    group_labels: Optional[Mapping[int, str]] = None,
 ) -> Figure:
     """Return a Matplotlib figure with the ProVEx swimlane layout.
 
@@ -558,6 +587,8 @@ def plot_provex_swimlane(
     figsize:
         Optional Matplotlib figure size in inches ``(width, height)``.
         When omitted, the width is adapted to the number of activities.
+    group_labels:
+        Optional display labels keyed by numeric group/community identifier.
 
     Returns
     -------
@@ -567,6 +598,7 @@ def plot_provex_swimlane(
     """
     start_acts: set[str] = set(start_activities or [])
     end_acts: set[str] = set(end_activities or [])
+    display_group_labels = dict(group_labels or {})
 
     global_freq = aggregate_activity_frequency(activity_freq)
     act_lookup, con_lookup = _compute_layout(graph, global_freq)
@@ -582,7 +614,7 @@ def plot_provex_swimlane(
                 ),
             )
             auto_width = min(24.0, max(11.0, 8.5 + activity_count * 0.75))
-            figsize = (auto_width, 6.0)
+            figsize = (auto_width, 7.2)
 
         fig, ax = plt.subplots(figsize=figsize)
 
@@ -625,11 +657,11 @@ def plot_provex_swimlane(
         ax.set_xticks(tick_positions)
         ax.set_xticklabels(
             [f"{a['freq']:.0f}" for a in acts_sorted],
-            fontsize=8,
+            fontsize=14,
         )
         ax.set_xlabel(
             "Activity Frequency  (left → right = least → most frequent)",
-            fontsize=8.5,
+            fontsize=14.5,
             labelpad=7,
             color="#4A5568",
         )
@@ -642,8 +674,9 @@ def plot_provex_swimlane(
         ]
         ax.set_yticks([_ACTIVITY_Y] + variant_y_vals)
         ax.set_yticklabels(
-            ["Activities"] + [f"Variant {v + 1}" for v in variants_sorted],
-            fontsize=8,
+            ["Activities"]
+            + [display_group_labels.get(v, f"Variant {v + 1}") for v in variants_sorted],
+            fontsize=14,
         )
         ax.tick_params(axis="y", length=0, pad=5)
         ax.tick_params(axis="x", length=3, color=_SPINE_COLOUR)
@@ -654,17 +687,17 @@ def plot_provex_swimlane(
         ax.spines["bottom"].set_color(_SPINE_COLOUR)
 
         # ---- legend and title ----
-        _build_legend(ax, con_lookup, start_acts, end_acts)
+        _build_legend(ax, con_lookup, start_acts, end_acts, display_group_labels)
         ax.set_title(
             title,
-            fontsize=12,
+            fontsize=18,
             fontweight="semibold",
             color="#1A202C",
-            pad=12,
+            pad=74,
             loc="left",
         )
 
-        fig.tight_layout(rect=[0, 0, 0.82, 1])
+        fig.tight_layout()
     return fig
 
 

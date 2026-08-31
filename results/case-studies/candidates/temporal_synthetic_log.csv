@@ -1,0 +1,509 @@
+template,activities,candidate_family,mining_backend,group_id,group_label,satisfied_cases,total_cases,support,activity_arity,activity_signature,support_rank,eligible_for_group
+Chain Response,"('Decision Made', 'Notification Sent')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Decision Made | Notification Sent,1,True
+Chain Response,"('Documentation Collected', 'Decision Made')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Documentation Collected | Decision Made,1,True
+Chain Response,"('Documentation Collected', 'Review Initiated')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Documentation Collected | Review Initiated,1,True
+Chain Response,"('Escalated', 'Urgent Review')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Escalated | Urgent Review,1,True
+Chain Response,"('Initial Assessment', 'Escalated')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Initial Assessment | Escalated,1,True
+Chain Response,"('Notification Sent', 'Case Closed')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Notification Sent | Case Closed,1,True
+Chain Response,"('Request Received', 'Initial Assessment')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Request Received | Initial Assessment,1,True
+Chain Response,"('Review Completed', 'Decision Made')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Review Completed | Decision Made,1,True
+Chain Response,"('Review Initiated', 'Review Completed')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Review Initiated | Review Completed,1,True
+Chain Response,"('Urgent Review', 'Decision Made')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Urgent Review | Decision Made,1,True
+Chain Response,"('Initial Assessment', 'Documentation Collected')",declare,declare4py,0,escalated_handling,0,200,0.0,2,Initial Assessment | Documentation Collected,2,False
+Directly Follows,"('Decision Made', 'Notification Sent')",structural,,0,escalated_handling,200,200,1.0,2,Decision Made | Notification Sent,1,True
+Directly Follows,"('Escalated', 'Urgent Review')",structural,,0,escalated_handling,200,200,1.0,2,Escalated | Urgent Review,1,True
+Directly Follows,"('Initial Assessment', 'Escalated')",structural,,0,escalated_handling,200,200,1.0,2,Initial Assessment | Escalated,1,True
+Directly Follows,"('Notification Sent', 'Case Closed')",structural,,0,escalated_handling,200,200,1.0,2,Notification Sent | Case Closed,1,True
+Directly Follows,"('Request Received', 'Initial Assessment')",structural,,0,escalated_handling,200,200,1.0,2,Request Received | Initial Assessment,1,True
+Directly Follows,"('Urgent Review', 'Decision Made')",structural,,0,escalated_handling,200,200,1.0,2,Urgent Review | Decision Made,1,True
+Directly Follows,"('Documentation Collected', 'Decision Made')",structural,,0,escalated_handling,0,200,0.0,2,Documentation Collected | Decision Made,2,False
+Directly Follows,"('Documentation Collected', 'Review Initiated')",structural,,0,escalated_handling,0,200,0.0,2,Documentation Collected | Review Initiated,2,False
+Directly Follows,"('Initial Assessment', 'Documentation Collected')",structural,,0,escalated_handling,0,200,0.0,2,Initial Assessment | Documentation Collected,2,False
+Directly Follows,"('Review Completed', 'Decision Made')",structural,,0,escalated_handling,0,200,0.0,2,Review Completed | Decision Made,2,False
+Directly Follows,"('Review Completed', 'Review Initiated')",structural,,0,escalated_handling,0,200,0.0,2,Review Completed | Review Initiated,2,False
+Directly Follows,"('Review Initiated', 'Review Completed')",structural,,0,escalated_handling,0,200,0.0,2,Review Initiated | Review Completed,2,False
+End,"('Case Closed',)",declare,declare4py,0,escalated_handling,200,200,1.0,1,Case Closed,1,True
+Existence,"('Case Closed',)",declare,declare4py,0,escalated_handling,200,200,1.0,1,Case Closed,1,True
+Existence,"('Decision Made',)",declare,declare4py,0,escalated_handling,200,200,1.0,1,Decision Made,1,True
+Existence,"('Escalated',)",declare,declare4py,0,escalated_handling,200,200,1.0,1,Escalated,1,True
+Existence,"('Initial Assessment',)",declare,declare4py,0,escalated_handling,200,200,1.0,1,Initial Assessment,1,True
+Existence,"('Notification Sent',)",declare,declare4py,0,escalated_handling,200,200,1.0,1,Notification Sent,1,True
+Existence,"('Request Received',)",declare,declare4py,0,escalated_handling,200,200,1.0,1,Request Received,1,True
+Existence,"('Urgent Review',)",declare,declare4py,0,escalated_handling,200,200,1.0,1,Urgent Review,1,True
+Existence,"('Documentation Collected',)",declare,declare4py,0,escalated_handling,0,200,0.0,1,Documentation Collected,2,False
+Existence,"('Review Completed',)",declare,declare4py,0,escalated_handling,0,200,0.0,1,Review Completed,2,False
+Existence,"('Review Initiated',)",declare,declare4py,0,escalated_handling,0,200,0.0,1,Review Initiated,2,False
+Init,"('Request Received',)",declare,declare4py,0,escalated_handling,200,200,1.0,1,Request Received,1,True
+Long Case Duration,"('case_duration_seconds',)",temporal,,0,escalated_handling,0,200,0.0,1,case_duration_seconds,2,False
+Long Directly-Follows Delay,"('Request Received', 'Initial Assessment')",temporal,,0,escalated_handling,200,200,1.0,2,Request Received | Initial Assessment,1,True
+Long Directly-Follows Delay,"('Decision Made', 'Notification Sent')",temporal,,0,escalated_handling,0,200,0.0,2,Decision Made | Notification Sent,2,False
+Long Directly-Follows Delay,"('Initial Assessment', 'Documentation Collected')",temporal,,0,escalated_handling,0,200,0.0,2,Initial Assessment | Documentation Collected,2,False
+Long Directly-Follows Delay,"('Notification Sent', 'Case Closed')",temporal,,0,escalated_handling,0,200,0.0,2,Notification Sent | Case Closed,2,False
+Long Mean Inter-Event Time,"('mean_inter_event_seconds',)",temporal,,0,escalated_handling,200,200,1.0,1,mean_inter_event_seconds,1,True
+Precedence,"('Decision Made', 'Case Closed')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Decision Made | Case Closed,1,True
+Precedence,"('Decision Made', 'Notification Sent')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Decision Made | Notification Sent,1,True
+Precedence,"('Documentation Collected', 'Review Completed')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Documentation Collected | Review Completed,1,True
+Precedence,"('Documentation Collected', 'Review Initiated')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Documentation Collected | Review Initiated,1,True
+Precedence,"('Escalated', 'Case Closed')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Escalated | Case Closed,1,True
+Precedence,"('Escalated', 'Decision Made')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Escalated | Decision Made,1,True
+Precedence,"('Escalated', 'Notification Sent')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Escalated | Notification Sent,1,True
+Precedence,"('Escalated', 'Urgent Review')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Escalated | Urgent Review,1,True
+Precedence,"('Initial Assessment', 'Case Closed')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Initial Assessment | Case Closed,1,True
+Precedence,"('Initial Assessment', 'Decision Made')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Initial Assessment | Decision Made,1,True
+Precedence,"('Initial Assessment', 'Documentation Collected')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Initial Assessment | Documentation Collected,1,True
+Precedence,"('Initial Assessment', 'Escalated')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Initial Assessment | Escalated,1,True
+Precedence,"('Initial Assessment', 'Notification Sent')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Initial Assessment | Notification Sent,1,True
+Precedence,"('Initial Assessment', 'Review Completed')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Initial Assessment | Review Completed,1,True
+Precedence,"('Initial Assessment', 'Review Initiated')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Initial Assessment | Review Initiated,1,True
+Precedence,"('Initial Assessment', 'Urgent Review')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Initial Assessment | Urgent Review,1,True
+Precedence,"('Notification Sent', 'Case Closed')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Notification Sent | Case Closed,1,True
+Precedence,"('Request Received', 'Case Closed')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Request Received | Case Closed,1,True
+Precedence,"('Request Received', 'Decision Made')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Request Received | Decision Made,1,True
+Precedence,"('Request Received', 'Documentation Collected')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Request Received | Documentation Collected,1,True
+Precedence,"('Request Received', 'Escalated')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Request Received | Escalated,1,True
+Precedence,"('Request Received', 'Initial Assessment')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Request Received | Initial Assessment,1,True
+Precedence,"('Request Received', 'Notification Sent')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Request Received | Notification Sent,1,True
+Precedence,"('Request Received', 'Review Completed')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Request Received | Review Completed,1,True
+Precedence,"('Request Received', 'Review Initiated')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Request Received | Review Initiated,1,True
+Precedence,"('Request Received', 'Urgent Review')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Request Received | Urgent Review,1,True
+Precedence,"('Review Initiated', 'Review Completed')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Review Initiated | Review Completed,1,True
+Precedence,"('Urgent Review', 'Case Closed')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Urgent Review | Case Closed,1,True
+Precedence,"('Urgent Review', 'Decision Made')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Urgent Review | Decision Made,1,True
+Precedence,"('Urgent Review', 'Notification Sent')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Urgent Review | Notification Sent,1,True
+Precedence,"('Documentation Collected', 'Case Closed')",declare,declare4py,0,escalated_handling,0,200,0.0,2,Documentation Collected | Case Closed,2,False
+Precedence,"('Documentation Collected', 'Decision Made')",declare,declare4py,0,escalated_handling,0,200,0.0,2,Documentation Collected | Decision Made,2,False
+Precedence,"('Documentation Collected', 'Notification Sent')",declare,declare4py,0,escalated_handling,0,200,0.0,2,Documentation Collected | Notification Sent,2,False
+Precedence,"('Review Completed', 'Case Closed')",declare,declare4py,0,escalated_handling,0,200,0.0,2,Review Completed | Case Closed,2,False
+Precedence,"('Review Completed', 'Decision Made')",declare,declare4py,0,escalated_handling,0,200,0.0,2,Review Completed | Decision Made,2,False
+Precedence,"('Review Completed', 'Notification Sent')",declare,declare4py,0,escalated_handling,0,200,0.0,2,Review Completed | Notification Sent,2,False
+Precedence,"('Review Initiated', 'Case Closed')",declare,declare4py,0,escalated_handling,0,200,0.0,2,Review Initiated | Case Closed,2,False
+Precedence,"('Review Initiated', 'Decision Made')",declare,declare4py,0,escalated_handling,0,200,0.0,2,Review Initiated | Decision Made,2,False
+Precedence,"('Review Initiated', 'Notification Sent')",declare,declare4py,0,escalated_handling,0,200,0.0,2,Review Initiated | Notification Sent,2,False
+Repeated Activity,"('Review Completed',)",structural,,0,escalated_handling,0,200,0.0,1,Review Completed,2,False
+Repeated Activity,"('Review Initiated',)",structural,,0,escalated_handling,0,200,0.0,1,Review Initiated,2,False
+Response,"('Decision Made', 'Case Closed')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Decision Made | Case Closed,1,True
+Response,"('Decision Made', 'Notification Sent')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Decision Made | Notification Sent,1,True
+Response,"('Documentation Collected', 'Case Closed')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Documentation Collected | Case Closed,1,True
+Response,"('Documentation Collected', 'Decision Made')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Documentation Collected | Decision Made,1,True
+Response,"('Documentation Collected', 'Notification Sent')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Documentation Collected | Notification Sent,1,True
+Response,"('Documentation Collected', 'Review Completed')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Documentation Collected | Review Completed,1,True
+Response,"('Documentation Collected', 'Review Initiated')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Documentation Collected | Review Initiated,1,True
+Response,"('Escalated', 'Case Closed')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Escalated | Case Closed,1,True
+Response,"('Escalated', 'Decision Made')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Escalated | Decision Made,1,True
+Response,"('Escalated', 'Notification Sent')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Escalated | Notification Sent,1,True
+Response,"('Escalated', 'Urgent Review')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Escalated | Urgent Review,1,True
+Response,"('Initial Assessment', 'Case Closed')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Initial Assessment | Case Closed,1,True
+Response,"('Initial Assessment', 'Decision Made')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Initial Assessment | Decision Made,1,True
+Response,"('Initial Assessment', 'Escalated')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Initial Assessment | Escalated,1,True
+Response,"('Initial Assessment', 'Notification Sent')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Initial Assessment | Notification Sent,1,True
+Response,"('Initial Assessment', 'Urgent Review')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Initial Assessment | Urgent Review,1,True
+Response,"('Notification Sent', 'Case Closed')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Notification Sent | Case Closed,1,True
+Response,"('Request Received', 'Case Closed')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Request Received | Case Closed,1,True
+Response,"('Request Received', 'Decision Made')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Request Received | Decision Made,1,True
+Response,"('Request Received', 'Escalated')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Request Received | Escalated,1,True
+Response,"('Request Received', 'Initial Assessment')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Request Received | Initial Assessment,1,True
+Response,"('Request Received', 'Notification Sent')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Request Received | Notification Sent,1,True
+Response,"('Request Received', 'Urgent Review')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Request Received | Urgent Review,1,True
+Response,"('Review Completed', 'Case Closed')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Review Completed | Case Closed,1,True
+Response,"('Review Completed', 'Decision Made')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Review Completed | Decision Made,1,True
+Response,"('Review Completed', 'Notification Sent')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Review Completed | Notification Sent,1,True
+Response,"('Review Initiated', 'Case Closed')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Review Initiated | Case Closed,1,True
+Response,"('Review Initiated', 'Decision Made')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Review Initiated | Decision Made,1,True
+Response,"('Review Initiated', 'Notification Sent')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Review Initiated | Notification Sent,1,True
+Response,"('Review Initiated', 'Review Completed')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Review Initiated | Review Completed,1,True
+Response,"('Urgent Review', 'Case Closed')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Urgent Review | Case Closed,1,True
+Response,"('Urgent Review', 'Decision Made')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Urgent Review | Decision Made,1,True
+Response,"('Urgent Review', 'Notification Sent')",declare,declare4py,0,escalated_handling,200,200,1.0,2,Urgent Review | Notification Sent,1,True
+Response,"('Initial Assessment', 'Documentation Collected')",declare,declare4py,0,escalated_handling,0,200,0.0,2,Initial Assessment | Documentation Collected,2,False
+Response,"('Initial Assessment', 'Review Completed')",declare,declare4py,0,escalated_handling,0,200,0.0,2,Initial Assessment | Review Completed,2,False
+Response,"('Initial Assessment', 'Review Initiated')",declare,declare4py,0,escalated_handling,0,200,0.0,2,Initial Assessment | Review Initiated,2,False
+Response,"('Request Received', 'Documentation Collected')",declare,declare4py,0,escalated_handling,0,200,0.0,2,Request Received | Documentation Collected,2,False
+Response,"('Request Received', 'Review Completed')",declare,declare4py,0,escalated_handling,0,200,0.0,2,Request Received | Review Completed,2,False
+Response,"('Request Received', 'Review Initiated')",declare,declare4py,0,escalated_handling,0,200,0.0,2,Request Received | Review Initiated,2,False
+Short Case Duration,"('case_duration_seconds',)",temporal,,0,escalated_handling,0,200,0.0,1,case_duration_seconds,2,False
+Short Directly-Follows Delay,"('Decision Made', 'Notification Sent')",temporal,,0,escalated_handling,0,200,0.0,2,Decision Made | Notification Sent,2,False
+Short Directly-Follows Delay,"('Initial Assessment', 'Documentation Collected')",temporal,,0,escalated_handling,0,200,0.0,2,Initial Assessment | Documentation Collected,2,False
+Short Directly-Follows Delay,"('Notification Sent', 'Case Closed')",temporal,,0,escalated_handling,0,200,0.0,2,Notification Sent | Case Closed,2,False
+Short Directly-Follows Delay,"('Request Received', 'Initial Assessment')",temporal,,0,escalated_handling,0,200,0.0,2,Request Received | Initial Assessment,2,False
+Short Mean Inter-Event Time,"('mean_inter_event_seconds',)",temporal,,0,escalated_handling,0,200,0.0,1,mean_inter_event_seconds,2,False
+Chain Response,"('Decision Made', 'Notification Sent')",declare,declare4py,1,fast_processing,200,200,1.0,2,Decision Made | Notification Sent,1,True
+Chain Response,"('Documentation Collected', 'Decision Made')",declare,declare4py,1,fast_processing,200,200,1.0,2,Documentation Collected | Decision Made,1,True
+Chain Response,"('Escalated', 'Urgent Review')",declare,declare4py,1,fast_processing,200,200,1.0,2,Escalated | Urgent Review,1,True
+Chain Response,"('Initial Assessment', 'Documentation Collected')",declare,declare4py,1,fast_processing,200,200,1.0,2,Initial Assessment | Documentation Collected,1,True
+Chain Response,"('Notification Sent', 'Case Closed')",declare,declare4py,1,fast_processing,200,200,1.0,2,Notification Sent | Case Closed,1,True
+Chain Response,"('Request Received', 'Initial Assessment')",declare,declare4py,1,fast_processing,200,200,1.0,2,Request Received | Initial Assessment,1,True
+Chain Response,"('Review Completed', 'Decision Made')",declare,declare4py,1,fast_processing,200,200,1.0,2,Review Completed | Decision Made,1,True
+Chain Response,"('Review Initiated', 'Review Completed')",declare,declare4py,1,fast_processing,200,200,1.0,2,Review Initiated | Review Completed,1,True
+Chain Response,"('Urgent Review', 'Decision Made')",declare,declare4py,1,fast_processing,200,200,1.0,2,Urgent Review | Decision Made,1,True
+Chain Response,"('Documentation Collected', 'Review Initiated')",declare,declare4py,1,fast_processing,0,200,0.0,2,Documentation Collected | Review Initiated,2,False
+Chain Response,"('Initial Assessment', 'Escalated')",declare,declare4py,1,fast_processing,0,200,0.0,2,Initial Assessment | Escalated,2,False
+Directly Follows,"('Decision Made', 'Notification Sent')",structural,,1,fast_processing,200,200,1.0,2,Decision Made | Notification Sent,1,True
+Directly Follows,"('Documentation Collected', 'Decision Made')",structural,,1,fast_processing,200,200,1.0,2,Documentation Collected | Decision Made,1,True
+Directly Follows,"('Initial Assessment', 'Documentation Collected')",structural,,1,fast_processing,200,200,1.0,2,Initial Assessment | Documentation Collected,1,True
+Directly Follows,"('Notification Sent', 'Case Closed')",structural,,1,fast_processing,200,200,1.0,2,Notification Sent | Case Closed,1,True
+Directly Follows,"('Request Received', 'Initial Assessment')",structural,,1,fast_processing,200,200,1.0,2,Request Received | Initial Assessment,1,True
+Directly Follows,"('Documentation Collected', 'Review Initiated')",structural,,1,fast_processing,0,200,0.0,2,Documentation Collected | Review Initiated,2,False
+Directly Follows,"('Escalated', 'Urgent Review')",structural,,1,fast_processing,0,200,0.0,2,Escalated | Urgent Review,2,False
+Directly Follows,"('Initial Assessment', 'Escalated')",structural,,1,fast_processing,0,200,0.0,2,Initial Assessment | Escalated,2,False
+Directly Follows,"('Review Completed', 'Decision Made')",structural,,1,fast_processing,0,200,0.0,2,Review Completed | Decision Made,2,False
+Directly Follows,"('Review Completed', 'Review Initiated')",structural,,1,fast_processing,0,200,0.0,2,Review Completed | Review Initiated,2,False
+Directly Follows,"('Review Initiated', 'Review Completed')",structural,,1,fast_processing,0,200,0.0,2,Review Initiated | Review Completed,2,False
+Directly Follows,"('Urgent Review', 'Decision Made')",structural,,1,fast_processing,0,200,0.0,2,Urgent Review | Decision Made,2,False
+End,"('Case Closed',)",declare,declare4py,1,fast_processing,200,200,1.0,1,Case Closed,1,True
+Existence,"('Case Closed',)",declare,declare4py,1,fast_processing,200,200,1.0,1,Case Closed,1,True
+Existence,"('Decision Made',)",declare,declare4py,1,fast_processing,200,200,1.0,1,Decision Made,1,True
+Existence,"('Documentation Collected',)",declare,declare4py,1,fast_processing,200,200,1.0,1,Documentation Collected,1,True
+Existence,"('Initial Assessment',)",declare,declare4py,1,fast_processing,200,200,1.0,1,Initial Assessment,1,True
+Existence,"('Notification Sent',)",declare,declare4py,1,fast_processing,200,200,1.0,1,Notification Sent,1,True
+Existence,"('Request Received',)",declare,declare4py,1,fast_processing,200,200,1.0,1,Request Received,1,True
+Existence,"('Escalated',)",declare,declare4py,1,fast_processing,0,200,0.0,1,Escalated,2,False
+Existence,"('Review Completed',)",declare,declare4py,1,fast_processing,0,200,0.0,1,Review Completed,2,False
+Existence,"('Review Initiated',)",declare,declare4py,1,fast_processing,0,200,0.0,1,Review Initiated,2,False
+Existence,"('Urgent Review',)",declare,declare4py,1,fast_processing,0,200,0.0,1,Urgent Review,2,False
+Init,"('Request Received',)",declare,declare4py,1,fast_processing,200,200,1.0,1,Request Received,1,True
+Long Case Duration,"('case_duration_seconds',)",temporal,,1,fast_processing,0,200,0.0,1,case_duration_seconds,3,False
+Long Directly-Follows Delay,"('Decision Made', 'Notification Sent')",temporal,,1,fast_processing,0,200,0.0,2,Decision Made | Notification Sent,3,False
+Long Directly-Follows Delay,"('Initial Assessment', 'Documentation Collected')",temporal,,1,fast_processing,0,200,0.0,2,Initial Assessment | Documentation Collected,3,False
+Long Directly-Follows Delay,"('Notification Sent', 'Case Closed')",temporal,,1,fast_processing,0,200,0.0,2,Notification Sent | Case Closed,3,False
+Long Directly-Follows Delay,"('Request Received', 'Initial Assessment')",temporal,,1,fast_processing,0,200,0.0,2,Request Received | Initial Assessment,3,False
+Long Mean Inter-Event Time,"('mean_inter_event_seconds',)",temporal,,1,fast_processing,0,200,0.0,1,mean_inter_event_seconds,3,False
+Precedence,"('Decision Made', 'Case Closed')",declare,declare4py,1,fast_processing,200,200,1.0,2,Decision Made | Case Closed,1,True
+Precedence,"('Decision Made', 'Notification Sent')",declare,declare4py,1,fast_processing,200,200,1.0,2,Decision Made | Notification Sent,1,True
+Precedence,"('Documentation Collected', 'Case Closed')",declare,declare4py,1,fast_processing,200,200,1.0,2,Documentation Collected | Case Closed,1,True
+Precedence,"('Documentation Collected', 'Decision Made')",declare,declare4py,1,fast_processing,200,200,1.0,2,Documentation Collected | Decision Made,1,True
+Precedence,"('Documentation Collected', 'Notification Sent')",declare,declare4py,1,fast_processing,200,200,1.0,2,Documentation Collected | Notification Sent,1,True
+Precedence,"('Documentation Collected', 'Review Completed')",declare,declare4py,1,fast_processing,200,200,1.0,2,Documentation Collected | Review Completed,1,True
+Precedence,"('Documentation Collected', 'Review Initiated')",declare,declare4py,1,fast_processing,200,200,1.0,2,Documentation Collected | Review Initiated,1,True
+Precedence,"('Escalated', 'Urgent Review')",declare,declare4py,1,fast_processing,200,200,1.0,2,Escalated | Urgent Review,1,True
+Precedence,"('Initial Assessment', 'Case Closed')",declare,declare4py,1,fast_processing,200,200,1.0,2,Initial Assessment | Case Closed,1,True
+Precedence,"('Initial Assessment', 'Decision Made')",declare,declare4py,1,fast_processing,200,200,1.0,2,Initial Assessment | Decision Made,1,True
+Precedence,"('Initial Assessment', 'Documentation Collected')",declare,declare4py,1,fast_processing,200,200,1.0,2,Initial Assessment | Documentation Collected,1,True
+Precedence,"('Initial Assessment', 'Escalated')",declare,declare4py,1,fast_processing,200,200,1.0,2,Initial Assessment | Escalated,1,True
+Precedence,"('Initial Assessment', 'Notification Sent')",declare,declare4py,1,fast_processing,200,200,1.0,2,Initial Assessment | Notification Sent,1,True
+Precedence,"('Initial Assessment', 'Review Completed')",declare,declare4py,1,fast_processing,200,200,1.0,2,Initial Assessment | Review Completed,1,True
+Precedence,"('Initial Assessment', 'Review Initiated')",declare,declare4py,1,fast_processing,200,200,1.0,2,Initial Assessment | Review Initiated,1,True
+Precedence,"('Initial Assessment', 'Urgent Review')",declare,declare4py,1,fast_processing,200,200,1.0,2,Initial Assessment | Urgent Review,1,True
+Precedence,"('Notification Sent', 'Case Closed')",declare,declare4py,1,fast_processing,200,200,1.0,2,Notification Sent | Case Closed,1,True
+Precedence,"('Request Received', 'Case Closed')",declare,declare4py,1,fast_processing,200,200,1.0,2,Request Received | Case Closed,1,True
+Precedence,"('Request Received', 'Decision Made')",declare,declare4py,1,fast_processing,200,200,1.0,2,Request Received | Decision Made,1,True
+Precedence,"('Request Received', 'Documentation Collected')",declare,declare4py,1,fast_processing,200,200,1.0,2,Request Received | Documentation Collected,1,True
+Precedence,"('Request Received', 'Escalated')",declare,declare4py,1,fast_processing,200,200,1.0,2,Request Received | Escalated,1,True
+Precedence,"('Request Received', 'Initial Assessment')",declare,declare4py,1,fast_processing,200,200,1.0,2,Request Received | Initial Assessment,1,True
+Precedence,"('Request Received', 'Notification Sent')",declare,declare4py,1,fast_processing,200,200,1.0,2,Request Received | Notification Sent,1,True
+Precedence,"('Request Received', 'Review Completed')",declare,declare4py,1,fast_processing,200,200,1.0,2,Request Received | Review Completed,1,True
+Precedence,"('Request Received', 'Review Initiated')",declare,declare4py,1,fast_processing,200,200,1.0,2,Request Received | Review Initiated,1,True
+Precedence,"('Request Received', 'Urgent Review')",declare,declare4py,1,fast_processing,200,200,1.0,2,Request Received | Urgent Review,1,True
+Precedence,"('Review Initiated', 'Review Completed')",declare,declare4py,1,fast_processing,200,200,1.0,2,Review Initiated | Review Completed,1,True
+Precedence,"('Escalated', 'Case Closed')",declare,declare4py,1,fast_processing,0,200,0.0,2,Escalated | Case Closed,2,False
+Precedence,"('Escalated', 'Decision Made')",declare,declare4py,1,fast_processing,0,200,0.0,2,Escalated | Decision Made,2,False
+Precedence,"('Escalated', 'Notification Sent')",declare,declare4py,1,fast_processing,0,200,0.0,2,Escalated | Notification Sent,2,False
+Precedence,"('Review Completed', 'Case Closed')",declare,declare4py,1,fast_processing,0,200,0.0,2,Review Completed | Case Closed,2,False
+Precedence,"('Review Completed', 'Decision Made')",declare,declare4py,1,fast_processing,0,200,0.0,2,Review Completed | Decision Made,2,False
+Precedence,"('Review Completed', 'Notification Sent')",declare,declare4py,1,fast_processing,0,200,0.0,2,Review Completed | Notification Sent,2,False
+Precedence,"('Review Initiated', 'Case Closed')",declare,declare4py,1,fast_processing,0,200,0.0,2,Review Initiated | Case Closed,2,False
+Precedence,"('Review Initiated', 'Decision Made')",declare,declare4py,1,fast_processing,0,200,0.0,2,Review Initiated | Decision Made,2,False
+Precedence,"('Review Initiated', 'Notification Sent')",declare,declare4py,1,fast_processing,0,200,0.0,2,Review Initiated | Notification Sent,2,False
+Precedence,"('Urgent Review', 'Case Closed')",declare,declare4py,1,fast_processing,0,200,0.0,2,Urgent Review | Case Closed,2,False
+Precedence,"('Urgent Review', 'Decision Made')",declare,declare4py,1,fast_processing,0,200,0.0,2,Urgent Review | Decision Made,2,False
+Precedence,"('Urgent Review', 'Notification Sent')",declare,declare4py,1,fast_processing,0,200,0.0,2,Urgent Review | Notification Sent,2,False
+Repeated Activity,"('Review Completed',)",structural,,1,fast_processing,0,200,0.0,1,Review Completed,2,False
+Repeated Activity,"('Review Initiated',)",structural,,1,fast_processing,0,200,0.0,1,Review Initiated,2,False
+Response,"('Decision Made', 'Case Closed')",declare,declare4py,1,fast_processing,200,200,1.0,2,Decision Made | Case Closed,1,True
+Response,"('Decision Made', 'Notification Sent')",declare,declare4py,1,fast_processing,200,200,1.0,2,Decision Made | Notification Sent,1,True
+Response,"('Documentation Collected', 'Case Closed')",declare,declare4py,1,fast_processing,200,200,1.0,2,Documentation Collected | Case Closed,1,True
+Response,"('Documentation Collected', 'Decision Made')",declare,declare4py,1,fast_processing,200,200,1.0,2,Documentation Collected | Decision Made,1,True
+Response,"('Documentation Collected', 'Notification Sent')",declare,declare4py,1,fast_processing,200,200,1.0,2,Documentation Collected | Notification Sent,1,True
+Response,"('Escalated', 'Case Closed')",declare,declare4py,1,fast_processing,200,200,1.0,2,Escalated | Case Closed,1,True
+Response,"('Escalated', 'Decision Made')",declare,declare4py,1,fast_processing,200,200,1.0,2,Escalated | Decision Made,1,True
+Response,"('Escalated', 'Notification Sent')",declare,declare4py,1,fast_processing,200,200,1.0,2,Escalated | Notification Sent,1,True
+Response,"('Escalated', 'Urgent Review')",declare,declare4py,1,fast_processing,200,200,1.0,2,Escalated | Urgent Review,1,True
+Response,"('Initial Assessment', 'Case Closed')",declare,declare4py,1,fast_processing,200,200,1.0,2,Initial Assessment | Case Closed,1,True
+Response,"('Initial Assessment', 'Decision Made')",declare,declare4py,1,fast_processing,200,200,1.0,2,Initial Assessment | Decision Made,1,True
+Response,"('Initial Assessment', 'Documentation Collected')",declare,declare4py,1,fast_processing,200,200,1.0,2,Initial Assessment | Documentation Collected,1,True
+Response,"('Initial Assessment', 'Notification Sent')",declare,declare4py,1,fast_processing,200,200,1.0,2,Initial Assessment | Notification Sent,1,True
+Response,"('Notification Sent', 'Case Closed')",declare,declare4py,1,fast_processing,200,200,1.0,2,Notification Sent | Case Closed,1,True
+Response,"('Request Received', 'Case Closed')",declare,declare4py,1,fast_processing,200,200,1.0,2,Request Received | Case Closed,1,True
+Response,"('Request Received', 'Decision Made')",declare,declare4py,1,fast_processing,200,200,1.0,2,Request Received | Decision Made,1,True
+Response,"('Request Received', 'Documentation Collected')",declare,declare4py,1,fast_processing,200,200,1.0,2,Request Received | Documentation Collected,1,True
+Response,"('Request Received', 'Initial Assessment')",declare,declare4py,1,fast_processing,200,200,1.0,2,Request Received | Initial Assessment,1,True
+Response,"('Request Received', 'Notification Sent')",declare,declare4py,1,fast_processing,200,200,1.0,2,Request Received | Notification Sent,1,True
+Response,"('Review Completed', 'Case Closed')",declare,declare4py,1,fast_processing,200,200,1.0,2,Review Completed | Case Closed,1,True
+Response,"('Review Completed', 'Decision Made')",declare,declare4py,1,fast_processing,200,200,1.0,2,Review Completed | Decision Made,1,True
+Response,"('Review Completed', 'Notification Sent')",declare,declare4py,1,fast_processing,200,200,1.0,2,Review Completed | Notification Sent,1,True
+Response,"('Review Initiated', 'Case Closed')",declare,declare4py,1,fast_processing,200,200,1.0,2,Review Initiated | Case Closed,1,True
+Response,"('Review Initiated', 'Decision Made')",declare,declare4py,1,fast_processing,200,200,1.0,2,Review Initiated | Decision Made,1,True
+Response,"('Review Initiated', 'Notification Sent')",declare,declare4py,1,fast_processing,200,200,1.0,2,Review Initiated | Notification Sent,1,True
+Response,"('Review Initiated', 'Review Completed')",declare,declare4py,1,fast_processing,200,200,1.0,2,Review Initiated | Review Completed,1,True
+Response,"('Urgent Review', 'Case Closed')",declare,declare4py,1,fast_processing,200,200,1.0,2,Urgent Review | Case Closed,1,True
+Response,"('Urgent Review', 'Decision Made')",declare,declare4py,1,fast_processing,200,200,1.0,2,Urgent Review | Decision Made,1,True
+Response,"('Urgent Review', 'Notification Sent')",declare,declare4py,1,fast_processing,200,200,1.0,2,Urgent Review | Notification Sent,1,True
+Response,"('Documentation Collected', 'Review Completed')",declare,declare4py,1,fast_processing,0,200,0.0,2,Documentation Collected | Review Completed,2,False
+Response,"('Documentation Collected', 'Review Initiated')",declare,declare4py,1,fast_processing,0,200,0.0,2,Documentation Collected | Review Initiated,2,False
+Response,"('Initial Assessment', 'Escalated')",declare,declare4py,1,fast_processing,0,200,0.0,2,Initial Assessment | Escalated,2,False
+Response,"('Initial Assessment', 'Review Completed')",declare,declare4py,1,fast_processing,0,200,0.0,2,Initial Assessment | Review Completed,2,False
+Response,"('Initial Assessment', 'Review Initiated')",declare,declare4py,1,fast_processing,0,200,0.0,2,Initial Assessment | Review Initiated,2,False
+Response,"('Initial Assessment', 'Urgent Review')",declare,declare4py,1,fast_processing,0,200,0.0,2,Initial Assessment | Urgent Review,2,False
+Response,"('Request Received', 'Escalated')",declare,declare4py,1,fast_processing,0,200,0.0,2,Request Received | Escalated,2,False
+Response,"('Request Received', 'Review Completed')",declare,declare4py,1,fast_processing,0,200,0.0,2,Request Received | Review Completed,2,False
+Response,"('Request Received', 'Review Initiated')",declare,declare4py,1,fast_processing,0,200,0.0,2,Request Received | Review Initiated,2,False
+Response,"('Request Received', 'Urgent Review')",declare,declare4py,1,fast_processing,0,200,0.0,2,Request Received | Urgent Review,2,False
+Short Case Duration,"('case_duration_seconds',)",temporal,,1,fast_processing,200,200,1.0,1,case_duration_seconds,1,True
+Short Directly-Follows Delay,"('Decision Made', 'Notification Sent')",temporal,,1,fast_processing,200,200,1.0,2,Decision Made | Notification Sent,1,True
+Short Directly-Follows Delay,"('Notification Sent', 'Case Closed')",temporal,,1,fast_processing,200,200,1.0,2,Notification Sent | Case Closed,1,True
+Short Directly-Follows Delay,"('Request Received', 'Initial Assessment')",temporal,,1,fast_processing,200,200,1.0,2,Request Received | Initial Assessment,1,True
+Short Directly-Follows Delay,"('Initial Assessment', 'Documentation Collected')",temporal,,1,fast_processing,154,200,0.77,2,Initial Assessment | Documentation Collected,2,True
+Short Mean Inter-Event Time,"('mean_inter_event_seconds',)",temporal,,1,fast_processing,200,200,1.0,1,mean_inter_event_seconds,1,True
+Chain Response,"('Decision Made', 'Notification Sent')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Decision Made | Notification Sent,1,True
+Chain Response,"('Documentation Collected', 'Review Initiated')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Documentation Collected | Review Initiated,1,True
+Chain Response,"('Escalated', 'Urgent Review')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Escalated | Urgent Review,1,True
+Chain Response,"('Initial Assessment', 'Documentation Collected')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Initial Assessment | Documentation Collected,1,True
+Chain Response,"('Notification Sent', 'Case Closed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Notification Sent | Case Closed,1,True
+Chain Response,"('Request Received', 'Initial Assessment')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Request Received | Initial Assessment,1,True
+Chain Response,"('Review Initiated', 'Review Completed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Review Initiated | Review Completed,1,True
+Chain Response,"('Urgent Review', 'Decision Made')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Urgent Review | Decision Made,1,True
+Chain Response,"('Documentation Collected', 'Decision Made')",declare,declare4py,2,slow_multi_review,0,200,0.0,2,Documentation Collected | Decision Made,2,False
+Chain Response,"('Initial Assessment', 'Escalated')",declare,declare4py,2,slow_multi_review,0,200,0.0,2,Initial Assessment | Escalated,2,False
+Chain Response,"('Review Completed', 'Decision Made')",declare,declare4py,2,slow_multi_review,0,200,0.0,2,Review Completed | Decision Made,2,False
+Directly Follows,"('Decision Made', 'Notification Sent')",structural,,2,slow_multi_review,200,200,1.0,2,Decision Made | Notification Sent,1,True
+Directly Follows,"('Documentation Collected', 'Review Initiated')",structural,,2,slow_multi_review,200,200,1.0,2,Documentation Collected | Review Initiated,1,True
+Directly Follows,"('Initial Assessment', 'Documentation Collected')",structural,,2,slow_multi_review,200,200,1.0,2,Initial Assessment | Documentation Collected,1,True
+Directly Follows,"('Notification Sent', 'Case Closed')",structural,,2,slow_multi_review,200,200,1.0,2,Notification Sent | Case Closed,1,True
+Directly Follows,"('Request Received', 'Initial Assessment')",structural,,2,slow_multi_review,200,200,1.0,2,Request Received | Initial Assessment,1,True
+Directly Follows,"('Review Completed', 'Decision Made')",structural,,2,slow_multi_review,200,200,1.0,2,Review Completed | Decision Made,1,True
+Directly Follows,"('Review Completed', 'Review Initiated')",structural,,2,slow_multi_review,200,200,1.0,2,Review Completed | Review Initiated,1,True
+Directly Follows,"('Review Initiated', 'Review Completed')",structural,,2,slow_multi_review,200,200,1.0,2,Review Initiated | Review Completed,1,True
+Directly Follows,"('Documentation Collected', 'Decision Made')",structural,,2,slow_multi_review,0,200,0.0,2,Documentation Collected | Decision Made,2,False
+Directly Follows,"('Escalated', 'Urgent Review')",structural,,2,slow_multi_review,0,200,0.0,2,Escalated | Urgent Review,2,False
+Directly Follows,"('Initial Assessment', 'Escalated')",structural,,2,slow_multi_review,0,200,0.0,2,Initial Assessment | Escalated,2,False
+Directly Follows,"('Urgent Review', 'Decision Made')",structural,,2,slow_multi_review,0,200,0.0,2,Urgent Review | Decision Made,2,False
+End,"('Case Closed',)",declare,declare4py,2,slow_multi_review,200,200,1.0,1,Case Closed,1,True
+Existence,"('Case Closed',)",declare,declare4py,2,slow_multi_review,200,200,1.0,1,Case Closed,1,True
+Existence,"('Decision Made',)",declare,declare4py,2,slow_multi_review,200,200,1.0,1,Decision Made,1,True
+Existence,"('Documentation Collected',)",declare,declare4py,2,slow_multi_review,200,200,1.0,1,Documentation Collected,1,True
+Existence,"('Initial Assessment',)",declare,declare4py,2,slow_multi_review,200,200,1.0,1,Initial Assessment,1,True
+Existence,"('Notification Sent',)",declare,declare4py,2,slow_multi_review,200,200,1.0,1,Notification Sent,1,True
+Existence,"('Request Received',)",declare,declare4py,2,slow_multi_review,200,200,1.0,1,Request Received,1,True
+Existence,"('Review Completed',)",declare,declare4py,2,slow_multi_review,200,200,1.0,1,Review Completed,1,True
+Existence,"('Review Initiated',)",declare,declare4py,2,slow_multi_review,200,200,1.0,1,Review Initiated,1,True
+Existence,"('Escalated',)",declare,declare4py,2,slow_multi_review,0,200,0.0,1,Escalated,2,False
+Existence,"('Urgent Review',)",declare,declare4py,2,slow_multi_review,0,200,0.0,1,Urgent Review,2,False
+Init,"('Request Received',)",declare,declare4py,2,slow_multi_review,200,200,1.0,1,Request Received,1,True
+Long Case Duration,"('case_duration_seconds',)",temporal,,2,slow_multi_review,200,200,1.0,1,case_duration_seconds,1,True
+Long Directly-Follows Delay,"('Decision Made', 'Notification Sent')",temporal,,2,slow_multi_review,200,200,1.0,2,Decision Made | Notification Sent,1,True
+Long Directly-Follows Delay,"('Notification Sent', 'Case Closed')",temporal,,2,slow_multi_review,200,200,1.0,2,Notification Sent | Case Closed,1,True
+Long Directly-Follows Delay,"('Initial Assessment', 'Documentation Collected')",temporal,,2,slow_multi_review,150,200,0.75,2,Initial Assessment | Documentation Collected,2,True
+Long Directly-Follows Delay,"('Request Received', 'Initial Assessment')",temporal,,2,slow_multi_review,0,200,0.0,2,Request Received | Initial Assessment,5,False
+Long Mean Inter-Event Time,"('mean_inter_event_seconds',)",temporal,,2,slow_multi_review,0,200,0.0,1,mean_inter_event_seconds,5,False
+Precedence,"('Decision Made', 'Case Closed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Decision Made | Case Closed,1,True
+Precedence,"('Decision Made', 'Notification Sent')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Decision Made | Notification Sent,1,True
+Precedence,"('Documentation Collected', 'Case Closed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Documentation Collected | Case Closed,1,True
+Precedence,"('Documentation Collected', 'Decision Made')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Documentation Collected | Decision Made,1,True
+Precedence,"('Documentation Collected', 'Notification Sent')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Documentation Collected | Notification Sent,1,True
+Precedence,"('Documentation Collected', 'Review Completed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Documentation Collected | Review Completed,1,True
+Precedence,"('Documentation Collected', 'Review Initiated')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Documentation Collected | Review Initiated,1,True
+Precedence,"('Escalated', 'Urgent Review')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Escalated | Urgent Review,1,True
+Precedence,"('Initial Assessment', 'Case Closed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Initial Assessment | Case Closed,1,True
+Precedence,"('Initial Assessment', 'Decision Made')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Initial Assessment | Decision Made,1,True
+Precedence,"('Initial Assessment', 'Documentation Collected')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Initial Assessment | Documentation Collected,1,True
+Precedence,"('Initial Assessment', 'Escalated')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Initial Assessment | Escalated,1,True
+Precedence,"('Initial Assessment', 'Notification Sent')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Initial Assessment | Notification Sent,1,True
+Precedence,"('Initial Assessment', 'Review Completed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Initial Assessment | Review Completed,1,True
+Precedence,"('Initial Assessment', 'Review Initiated')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Initial Assessment | Review Initiated,1,True
+Precedence,"('Initial Assessment', 'Urgent Review')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Initial Assessment | Urgent Review,1,True
+Precedence,"('Notification Sent', 'Case Closed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Notification Sent | Case Closed,1,True
+Precedence,"('Request Received', 'Case Closed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Request Received | Case Closed,1,True
+Precedence,"('Request Received', 'Decision Made')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Request Received | Decision Made,1,True
+Precedence,"('Request Received', 'Documentation Collected')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Request Received | Documentation Collected,1,True
+Precedence,"('Request Received', 'Escalated')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Request Received | Escalated,1,True
+Precedence,"('Request Received', 'Initial Assessment')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Request Received | Initial Assessment,1,True
+Precedence,"('Request Received', 'Notification Sent')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Request Received | Notification Sent,1,True
+Precedence,"('Request Received', 'Review Completed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Request Received | Review Completed,1,True
+Precedence,"('Request Received', 'Review Initiated')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Request Received | Review Initiated,1,True
+Precedence,"('Request Received', 'Urgent Review')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Request Received | Urgent Review,1,True
+Precedence,"('Review Completed', 'Case Closed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Review Completed | Case Closed,1,True
+Precedence,"('Review Completed', 'Decision Made')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Review Completed | Decision Made,1,True
+Precedence,"('Review Completed', 'Notification Sent')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Review Completed | Notification Sent,1,True
+Precedence,"('Review Initiated', 'Case Closed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Review Initiated | Case Closed,1,True
+Precedence,"('Review Initiated', 'Decision Made')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Review Initiated | Decision Made,1,True
+Precedence,"('Review Initiated', 'Notification Sent')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Review Initiated | Notification Sent,1,True
+Precedence,"('Review Initiated', 'Review Completed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Review Initiated | Review Completed,1,True
+Precedence,"('Escalated', 'Case Closed')",declare,declare4py,2,slow_multi_review,0,200,0.0,2,Escalated | Case Closed,2,False
+Precedence,"('Escalated', 'Decision Made')",declare,declare4py,2,slow_multi_review,0,200,0.0,2,Escalated | Decision Made,2,False
+Precedence,"('Escalated', 'Notification Sent')",declare,declare4py,2,slow_multi_review,0,200,0.0,2,Escalated | Notification Sent,2,False
+Precedence,"('Urgent Review', 'Case Closed')",declare,declare4py,2,slow_multi_review,0,200,0.0,2,Urgent Review | Case Closed,2,False
+Precedence,"('Urgent Review', 'Decision Made')",declare,declare4py,2,slow_multi_review,0,200,0.0,2,Urgent Review | Decision Made,2,False
+Precedence,"('Urgent Review', 'Notification Sent')",declare,declare4py,2,slow_multi_review,0,200,0.0,2,Urgent Review | Notification Sent,2,False
+Repeated Activity,"('Review Completed',)",structural,,2,slow_multi_review,200,200,1.0,1,Review Completed,1,True
+Repeated Activity,"('Review Initiated',)",structural,,2,slow_multi_review,200,200,1.0,1,Review Initiated,1,True
+Response,"('Decision Made', 'Case Closed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Decision Made | Case Closed,1,True
+Response,"('Decision Made', 'Notification Sent')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Decision Made | Notification Sent,1,True
+Response,"('Documentation Collected', 'Case Closed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Documentation Collected | Case Closed,1,True
+Response,"('Documentation Collected', 'Decision Made')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Documentation Collected | Decision Made,1,True
+Response,"('Documentation Collected', 'Notification Sent')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Documentation Collected | Notification Sent,1,True
+Response,"('Documentation Collected', 'Review Completed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Documentation Collected | Review Completed,1,True
+Response,"('Documentation Collected', 'Review Initiated')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Documentation Collected | Review Initiated,1,True
+Response,"('Escalated', 'Case Closed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Escalated | Case Closed,1,True
+Response,"('Escalated', 'Decision Made')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Escalated | Decision Made,1,True
+Response,"('Escalated', 'Notification Sent')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Escalated | Notification Sent,1,True
+Response,"('Escalated', 'Urgent Review')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Escalated | Urgent Review,1,True
+Response,"('Initial Assessment', 'Case Closed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Initial Assessment | Case Closed,1,True
+Response,"('Initial Assessment', 'Decision Made')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Initial Assessment | Decision Made,1,True
+Response,"('Initial Assessment', 'Documentation Collected')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Initial Assessment | Documentation Collected,1,True
+Response,"('Initial Assessment', 'Notification Sent')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Initial Assessment | Notification Sent,1,True
+Response,"('Initial Assessment', 'Review Completed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Initial Assessment | Review Completed,1,True
+Response,"('Initial Assessment', 'Review Initiated')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Initial Assessment | Review Initiated,1,True
+Response,"('Notification Sent', 'Case Closed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Notification Sent | Case Closed,1,True
+Response,"('Request Received', 'Case Closed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Request Received | Case Closed,1,True
+Response,"('Request Received', 'Decision Made')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Request Received | Decision Made,1,True
+Response,"('Request Received', 'Documentation Collected')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Request Received | Documentation Collected,1,True
+Response,"('Request Received', 'Initial Assessment')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Request Received | Initial Assessment,1,True
+Response,"('Request Received', 'Notification Sent')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Request Received | Notification Sent,1,True
+Response,"('Request Received', 'Review Completed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Request Received | Review Completed,1,True
+Response,"('Request Received', 'Review Initiated')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Request Received | Review Initiated,1,True
+Response,"('Review Completed', 'Case Closed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Review Completed | Case Closed,1,True
+Response,"('Review Completed', 'Decision Made')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Review Completed | Decision Made,1,True
+Response,"('Review Completed', 'Notification Sent')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Review Completed | Notification Sent,1,True
+Response,"('Review Initiated', 'Case Closed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Review Initiated | Case Closed,1,True
+Response,"('Review Initiated', 'Decision Made')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Review Initiated | Decision Made,1,True
+Response,"('Review Initiated', 'Notification Sent')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Review Initiated | Notification Sent,1,True
+Response,"('Review Initiated', 'Review Completed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Review Initiated | Review Completed,1,True
+Response,"('Urgent Review', 'Case Closed')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Urgent Review | Case Closed,1,True
+Response,"('Urgent Review', 'Decision Made')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Urgent Review | Decision Made,1,True
+Response,"('Urgent Review', 'Notification Sent')",declare,declare4py,2,slow_multi_review,200,200,1.0,2,Urgent Review | Notification Sent,1,True
+Response,"('Initial Assessment', 'Escalated')",declare,declare4py,2,slow_multi_review,0,200,0.0,2,Initial Assessment | Escalated,2,False
+Response,"('Initial Assessment', 'Urgent Review')",declare,declare4py,2,slow_multi_review,0,200,0.0,2,Initial Assessment | Urgent Review,2,False
+Response,"('Request Received', 'Escalated')",declare,declare4py,2,slow_multi_review,0,200,0.0,2,Request Received | Escalated,2,False
+Response,"('Request Received', 'Urgent Review')",declare,declare4py,2,slow_multi_review,0,200,0.0,2,Request Received | Urgent Review,2,False
+Short Case Duration,"('case_duration_seconds',)",temporal,,2,slow_multi_review,0,200,0.0,1,case_duration_seconds,5,False
+Short Directly-Follows Delay,"('Decision Made', 'Notification Sent')",temporal,,2,slow_multi_review,0,200,0.0,2,Decision Made | Notification Sent,5,False
+Short Directly-Follows Delay,"('Initial Assessment', 'Documentation Collected')",temporal,,2,slow_multi_review,0,200,0.0,2,Initial Assessment | Documentation Collected,5,False
+Short Directly-Follows Delay,"('Notification Sent', 'Case Closed')",temporal,,2,slow_multi_review,0,200,0.0,2,Notification Sent | Case Closed,5,False
+Short Directly-Follows Delay,"('Request Received', 'Initial Assessment')",temporal,,2,slow_multi_review,0,200,0.0,2,Request Received | Initial Assessment,5,False
+Short Mean Inter-Event Time,"('mean_inter_event_seconds',)",temporal,,2,slow_multi_review,0,200,0.0,1,mean_inter_event_seconds,5,False
+Chain Response,"('Decision Made', 'Notification Sent')",declare,declare4py,3,standard_processing,200,200,1.0,2,Decision Made | Notification Sent,1,True
+Chain Response,"('Documentation Collected', 'Review Initiated')",declare,declare4py,3,standard_processing,200,200,1.0,2,Documentation Collected | Review Initiated,1,True
+Chain Response,"('Escalated', 'Urgent Review')",declare,declare4py,3,standard_processing,200,200,1.0,2,Escalated | Urgent Review,1,True
+Chain Response,"('Initial Assessment', 'Documentation Collected')",declare,declare4py,3,standard_processing,200,200,1.0,2,Initial Assessment | Documentation Collected,1,True
+Chain Response,"('Notification Sent', 'Case Closed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Notification Sent | Case Closed,1,True
+Chain Response,"('Request Received', 'Initial Assessment')",declare,declare4py,3,standard_processing,200,200,1.0,2,Request Received | Initial Assessment,1,True
+Chain Response,"('Review Completed', 'Decision Made')",declare,declare4py,3,standard_processing,200,200,1.0,2,Review Completed | Decision Made,1,True
+Chain Response,"('Review Initiated', 'Review Completed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Review Initiated | Review Completed,1,True
+Chain Response,"('Urgent Review', 'Decision Made')",declare,declare4py,3,standard_processing,200,200,1.0,2,Urgent Review | Decision Made,1,True
+Chain Response,"('Documentation Collected', 'Decision Made')",declare,declare4py,3,standard_processing,0,200,0.0,2,Documentation Collected | Decision Made,2,False
+Chain Response,"('Initial Assessment', 'Escalated')",declare,declare4py,3,standard_processing,0,200,0.0,2,Initial Assessment | Escalated,2,False
+Directly Follows,"('Decision Made', 'Notification Sent')",structural,,3,standard_processing,200,200,1.0,2,Decision Made | Notification Sent,1,True
+Directly Follows,"('Documentation Collected', 'Review Initiated')",structural,,3,standard_processing,200,200,1.0,2,Documentation Collected | Review Initiated,1,True
+Directly Follows,"('Initial Assessment', 'Documentation Collected')",structural,,3,standard_processing,200,200,1.0,2,Initial Assessment | Documentation Collected,1,True
+Directly Follows,"('Notification Sent', 'Case Closed')",structural,,3,standard_processing,200,200,1.0,2,Notification Sent | Case Closed,1,True
+Directly Follows,"('Request Received', 'Initial Assessment')",structural,,3,standard_processing,200,200,1.0,2,Request Received | Initial Assessment,1,True
+Directly Follows,"('Review Completed', 'Decision Made')",structural,,3,standard_processing,200,200,1.0,2,Review Completed | Decision Made,1,True
+Directly Follows,"('Review Initiated', 'Review Completed')",structural,,3,standard_processing,200,200,1.0,2,Review Initiated | Review Completed,1,True
+Directly Follows,"('Documentation Collected', 'Decision Made')",structural,,3,standard_processing,0,200,0.0,2,Documentation Collected | Decision Made,2,False
+Directly Follows,"('Escalated', 'Urgent Review')",structural,,3,standard_processing,0,200,0.0,2,Escalated | Urgent Review,2,False
+Directly Follows,"('Initial Assessment', 'Escalated')",structural,,3,standard_processing,0,200,0.0,2,Initial Assessment | Escalated,2,False
+Directly Follows,"('Review Completed', 'Review Initiated')",structural,,3,standard_processing,0,200,0.0,2,Review Completed | Review Initiated,2,False
+Directly Follows,"('Urgent Review', 'Decision Made')",structural,,3,standard_processing,0,200,0.0,2,Urgent Review | Decision Made,2,False
+End,"('Case Closed',)",declare,declare4py,3,standard_processing,200,200,1.0,1,Case Closed,1,True
+Existence,"('Case Closed',)",declare,declare4py,3,standard_processing,200,200,1.0,1,Case Closed,1,True
+Existence,"('Decision Made',)",declare,declare4py,3,standard_processing,200,200,1.0,1,Decision Made,1,True
+Existence,"('Documentation Collected',)",declare,declare4py,3,standard_processing,200,200,1.0,1,Documentation Collected,1,True
+Existence,"('Initial Assessment',)",declare,declare4py,3,standard_processing,200,200,1.0,1,Initial Assessment,1,True
+Existence,"('Notification Sent',)",declare,declare4py,3,standard_processing,200,200,1.0,1,Notification Sent,1,True
+Existence,"('Request Received',)",declare,declare4py,3,standard_processing,200,200,1.0,1,Request Received,1,True
+Existence,"('Review Completed',)",declare,declare4py,3,standard_processing,200,200,1.0,1,Review Completed,1,True
+Existence,"('Review Initiated',)",declare,declare4py,3,standard_processing,200,200,1.0,1,Review Initiated,1,True
+Existence,"('Escalated',)",declare,declare4py,3,standard_processing,0,200,0.0,1,Escalated,2,False
+Existence,"('Urgent Review',)",declare,declare4py,3,standard_processing,0,200,0.0,1,Urgent Review,2,False
+Init,"('Request Received',)",declare,declare4py,3,standard_processing,200,200,1.0,1,Request Received,1,True
+Long Case Duration,"('case_duration_seconds',)",temporal,,3,standard_processing,0,200,0.0,1,case_duration_seconds,3,False
+Long Directly-Follows Delay,"('Decision Made', 'Notification Sent')",temporal,,3,standard_processing,0,200,0.0,2,Decision Made | Notification Sent,3,False
+Long Directly-Follows Delay,"('Initial Assessment', 'Documentation Collected')",temporal,,3,standard_processing,0,200,0.0,2,Initial Assessment | Documentation Collected,3,False
+Long Directly-Follows Delay,"('Notification Sent', 'Case Closed')",temporal,,3,standard_processing,0,200,0.0,2,Notification Sent | Case Closed,3,False
+Long Directly-Follows Delay,"('Request Received', 'Initial Assessment')",temporal,,3,standard_processing,0,200,0.0,2,Request Received | Initial Assessment,3,False
+Long Mean Inter-Event Time,"('mean_inter_event_seconds',)",temporal,,3,standard_processing,0,200,0.0,1,mean_inter_event_seconds,3,False
+Precedence,"('Decision Made', 'Case Closed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Decision Made | Case Closed,1,True
+Precedence,"('Decision Made', 'Notification Sent')",declare,declare4py,3,standard_processing,200,200,1.0,2,Decision Made | Notification Sent,1,True
+Precedence,"('Documentation Collected', 'Case Closed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Documentation Collected | Case Closed,1,True
+Precedence,"('Documentation Collected', 'Decision Made')",declare,declare4py,3,standard_processing,200,200,1.0,2,Documentation Collected | Decision Made,1,True
+Precedence,"('Documentation Collected', 'Notification Sent')",declare,declare4py,3,standard_processing,200,200,1.0,2,Documentation Collected | Notification Sent,1,True
+Precedence,"('Documentation Collected', 'Review Completed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Documentation Collected | Review Completed,1,True
+Precedence,"('Documentation Collected', 'Review Initiated')",declare,declare4py,3,standard_processing,200,200,1.0,2,Documentation Collected | Review Initiated,1,True
+Precedence,"('Escalated', 'Urgent Review')",declare,declare4py,3,standard_processing,200,200,1.0,2,Escalated | Urgent Review,1,True
+Precedence,"('Initial Assessment', 'Case Closed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Initial Assessment | Case Closed,1,True
+Precedence,"('Initial Assessment', 'Decision Made')",declare,declare4py,3,standard_processing,200,200,1.0,2,Initial Assessment | Decision Made,1,True
+Precedence,"('Initial Assessment', 'Documentation Collected')",declare,declare4py,3,standard_processing,200,200,1.0,2,Initial Assessment | Documentation Collected,1,True
+Precedence,"('Initial Assessment', 'Escalated')",declare,declare4py,3,standard_processing,200,200,1.0,2,Initial Assessment | Escalated,1,True
+Precedence,"('Initial Assessment', 'Notification Sent')",declare,declare4py,3,standard_processing,200,200,1.0,2,Initial Assessment | Notification Sent,1,True
+Precedence,"('Initial Assessment', 'Review Completed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Initial Assessment | Review Completed,1,True
+Precedence,"('Initial Assessment', 'Review Initiated')",declare,declare4py,3,standard_processing,200,200,1.0,2,Initial Assessment | Review Initiated,1,True
+Precedence,"('Initial Assessment', 'Urgent Review')",declare,declare4py,3,standard_processing,200,200,1.0,2,Initial Assessment | Urgent Review,1,True
+Precedence,"('Notification Sent', 'Case Closed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Notification Sent | Case Closed,1,True
+Precedence,"('Request Received', 'Case Closed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Request Received | Case Closed,1,True
+Precedence,"('Request Received', 'Decision Made')",declare,declare4py,3,standard_processing,200,200,1.0,2,Request Received | Decision Made,1,True
+Precedence,"('Request Received', 'Documentation Collected')",declare,declare4py,3,standard_processing,200,200,1.0,2,Request Received | Documentation Collected,1,True
+Precedence,"('Request Received', 'Escalated')",declare,declare4py,3,standard_processing,200,200,1.0,2,Request Received | Escalated,1,True
+Precedence,"('Request Received', 'Initial Assessment')",declare,declare4py,3,standard_processing,200,200,1.0,2,Request Received | Initial Assessment,1,True
+Precedence,"('Request Received', 'Notification Sent')",declare,declare4py,3,standard_processing,200,200,1.0,2,Request Received | Notification Sent,1,True
+Precedence,"('Request Received', 'Review Completed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Request Received | Review Completed,1,True
+Precedence,"('Request Received', 'Review Initiated')",declare,declare4py,3,standard_processing,200,200,1.0,2,Request Received | Review Initiated,1,True
+Precedence,"('Request Received', 'Urgent Review')",declare,declare4py,3,standard_processing,200,200,1.0,2,Request Received | Urgent Review,1,True
+Precedence,"('Review Completed', 'Case Closed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Review Completed | Case Closed,1,True
+Precedence,"('Review Completed', 'Decision Made')",declare,declare4py,3,standard_processing,200,200,1.0,2,Review Completed | Decision Made,1,True
+Precedence,"('Review Completed', 'Notification Sent')",declare,declare4py,3,standard_processing,200,200,1.0,2,Review Completed | Notification Sent,1,True
+Precedence,"('Review Initiated', 'Case Closed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Review Initiated | Case Closed,1,True
+Precedence,"('Review Initiated', 'Decision Made')",declare,declare4py,3,standard_processing,200,200,1.0,2,Review Initiated | Decision Made,1,True
+Precedence,"('Review Initiated', 'Notification Sent')",declare,declare4py,3,standard_processing,200,200,1.0,2,Review Initiated | Notification Sent,1,True
+Precedence,"('Review Initiated', 'Review Completed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Review Initiated | Review Completed,1,True
+Precedence,"('Escalated', 'Case Closed')",declare,declare4py,3,standard_processing,0,200,0.0,2,Escalated | Case Closed,2,False
+Precedence,"('Escalated', 'Decision Made')",declare,declare4py,3,standard_processing,0,200,0.0,2,Escalated | Decision Made,2,False
+Precedence,"('Escalated', 'Notification Sent')",declare,declare4py,3,standard_processing,0,200,0.0,2,Escalated | Notification Sent,2,False
+Precedence,"('Urgent Review', 'Case Closed')",declare,declare4py,3,standard_processing,0,200,0.0,2,Urgent Review | Case Closed,2,False
+Precedence,"('Urgent Review', 'Decision Made')",declare,declare4py,3,standard_processing,0,200,0.0,2,Urgent Review | Decision Made,2,False
+Precedence,"('Urgent Review', 'Notification Sent')",declare,declare4py,3,standard_processing,0,200,0.0,2,Urgent Review | Notification Sent,2,False
+Repeated Activity,"('Review Completed',)",structural,,3,standard_processing,0,200,0.0,1,Review Completed,2,False
+Repeated Activity,"('Review Initiated',)",structural,,3,standard_processing,0,200,0.0,1,Review Initiated,2,False
+Response,"('Decision Made', 'Case Closed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Decision Made | Case Closed,1,True
+Response,"('Decision Made', 'Notification Sent')",declare,declare4py,3,standard_processing,200,200,1.0,2,Decision Made | Notification Sent,1,True
+Response,"('Documentation Collected', 'Case Closed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Documentation Collected | Case Closed,1,True
+Response,"('Documentation Collected', 'Decision Made')",declare,declare4py,3,standard_processing,200,200,1.0,2,Documentation Collected | Decision Made,1,True
+Response,"('Documentation Collected', 'Notification Sent')",declare,declare4py,3,standard_processing,200,200,1.0,2,Documentation Collected | Notification Sent,1,True
+Response,"('Documentation Collected', 'Review Completed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Documentation Collected | Review Completed,1,True
+Response,"('Documentation Collected', 'Review Initiated')",declare,declare4py,3,standard_processing,200,200,1.0,2,Documentation Collected | Review Initiated,1,True
+Response,"('Escalated', 'Case Closed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Escalated | Case Closed,1,True
+Response,"('Escalated', 'Decision Made')",declare,declare4py,3,standard_processing,200,200,1.0,2,Escalated | Decision Made,1,True
+Response,"('Escalated', 'Notification Sent')",declare,declare4py,3,standard_processing,200,200,1.0,2,Escalated | Notification Sent,1,True
+Response,"('Escalated', 'Urgent Review')",declare,declare4py,3,standard_processing,200,200,1.0,2,Escalated | Urgent Review,1,True
+Response,"('Initial Assessment', 'Case Closed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Initial Assessment | Case Closed,1,True
+Response,"('Initial Assessment', 'Decision Made')",declare,declare4py,3,standard_processing,200,200,1.0,2,Initial Assessment | Decision Made,1,True
+Response,"('Initial Assessment', 'Documentation Collected')",declare,declare4py,3,standard_processing,200,200,1.0,2,Initial Assessment | Documentation Collected,1,True
+Response,"('Initial Assessment', 'Notification Sent')",declare,declare4py,3,standard_processing,200,200,1.0,2,Initial Assessment | Notification Sent,1,True
+Response,"('Initial Assessment', 'Review Completed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Initial Assessment | Review Completed,1,True
+Response,"('Initial Assessment', 'Review Initiated')",declare,declare4py,3,standard_processing,200,200,1.0,2,Initial Assessment | Review Initiated,1,True
+Response,"('Notification Sent', 'Case Closed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Notification Sent | Case Closed,1,True
+Response,"('Request Received', 'Case Closed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Request Received | Case Closed,1,True
+Response,"('Request Received', 'Decision Made')",declare,declare4py,3,standard_processing,200,200,1.0,2,Request Received | Decision Made,1,True
+Response,"('Request Received', 'Documentation Collected')",declare,declare4py,3,standard_processing,200,200,1.0,2,Request Received | Documentation Collected,1,True
+Response,"('Request Received', 'Initial Assessment')",declare,declare4py,3,standard_processing,200,200,1.0,2,Request Received | Initial Assessment,1,True
+Response,"('Request Received', 'Notification Sent')",declare,declare4py,3,standard_processing,200,200,1.0,2,Request Received | Notification Sent,1,True
+Response,"('Request Received', 'Review Completed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Request Received | Review Completed,1,True
+Response,"('Request Received', 'Review Initiated')",declare,declare4py,3,standard_processing,200,200,1.0,2,Request Received | Review Initiated,1,True
+Response,"('Review Completed', 'Case Closed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Review Completed | Case Closed,1,True
+Response,"('Review Completed', 'Decision Made')",declare,declare4py,3,standard_processing,200,200,1.0,2,Review Completed | Decision Made,1,True
+Response,"('Review Completed', 'Notification Sent')",declare,declare4py,3,standard_processing,200,200,1.0,2,Review Completed | Notification Sent,1,True
+Response,"('Review Initiated', 'Case Closed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Review Initiated | Case Closed,1,True
+Response,"('Review Initiated', 'Decision Made')",declare,declare4py,3,standard_processing,200,200,1.0,2,Review Initiated | Decision Made,1,True
+Response,"('Review Initiated', 'Notification Sent')",declare,declare4py,3,standard_processing,200,200,1.0,2,Review Initiated | Notification Sent,1,True
+Response,"('Review Initiated', 'Review Completed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Review Initiated | Review Completed,1,True
+Response,"('Urgent Review', 'Case Closed')",declare,declare4py,3,standard_processing,200,200,1.0,2,Urgent Review | Case Closed,1,True
+Response,"('Urgent Review', 'Decision Made')",declare,declare4py,3,standard_processing,200,200,1.0,2,Urgent Review | Decision Made,1,True
+Response,"('Urgent Review', 'Notification Sent')",declare,declare4py,3,standard_processing,200,200,1.0,2,Urgent Review | Notification Sent,1,True
+Response,"('Initial Assessment', 'Escalated')",declare,declare4py,3,standard_processing,0,200,0.0,2,Initial Assessment | Escalated,2,False
+Response,"('Initial Assessment', 'Urgent Review')",declare,declare4py,3,standard_processing,0,200,0.0,2,Initial Assessment | Urgent Review,2,False
+Response,"('Request Received', 'Escalated')",declare,declare4py,3,standard_processing,0,200,0.0,2,Request Received | Escalated,2,False
+Response,"('Request Received', 'Urgent Review')",declare,declare4py,3,standard_processing,0,200,0.0,2,Request Received | Urgent Review,2,False
+Short Case Duration,"('case_duration_seconds',)",temporal,,3,standard_processing,0,200,0.0,1,case_duration_seconds,3,False
+Short Directly-Follows Delay,"('Decision Made', 'Notification Sent')",temporal,,3,standard_processing,0,200,0.0,2,Decision Made | Notification Sent,3,False
+Short Directly-Follows Delay,"('Initial Assessment', 'Documentation Collected')",temporal,,3,standard_processing,0,200,0.0,2,Initial Assessment | Documentation Collected,3,False
+Short Directly-Follows Delay,"('Notification Sent', 'Case Closed')",temporal,,3,standard_processing,0,200,0.0,2,Notification Sent | Case Closed,3,False
+Short Directly-Follows Delay,"('Request Received', 'Initial Assessment')",temporal,,3,standard_processing,0,200,0.0,2,Request Received | Initial Assessment,3,False
+Short Mean Inter-Event Time,"('mean_inter_event_seconds',)",temporal,,3,standard_processing,0,200,0.0,1,mean_inter_event_seconds,3,False

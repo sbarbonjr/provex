@@ -9,6 +9,8 @@ from pandas.api.types import is_bool_dtype, is_numeric_dtype
 
 from provex.partitioning import Partition
 
+from provex.candidates.support import complete_candidate_supports
+
 
 SUPPORTED_ATTRIBUTE_TEMPLATES = (
     "Attribute Equals",
@@ -210,4 +212,10 @@ def mine_attribute_candidates(
         ascending=[True, False, True, True],
         kind="stable",
     ).reset_index(drop=True)
-    return candidates
+    return complete_candidate_supports(
+        candidates,
+        traces,
+        partition,
+        case_id_col=case_id_col,
+        eligibility_threshold=min_support,
+    )

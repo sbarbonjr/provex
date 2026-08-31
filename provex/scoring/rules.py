@@ -6,6 +6,10 @@ from pathlib import Path
 
 import pandas as pd
 
+from provex.scoring.association import (
+    explain_variants_by_mutual_information,
+    explain_variants_by_odds_ratio,
+)
 from provex.scoring.contrastive import explain_variants_contrastively
 from provex.scoring.frequency import explain_variants_by_frequency
 from provex.scoring.tfidf import explain_variants_by_tfidf
@@ -27,6 +31,8 @@ def score_and_explain_variants(
         ),
         "tfidf": explain_variants_by_tfidf,
         "frequency": explain_variants_by_frequency,
+        "mutual_information": explain_variants_by_mutual_information,
+        "odds_ratio": explain_variants_by_odds_ratio,
     }
 
     try:

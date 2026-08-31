@@ -12,6 +12,7 @@ from provex.candidates.base import ensure_candidate_frame
 from provex.candidates.attributes.miner import mine_attribute_candidates
 from provex.candidates.declare.miner import mine_declare_candidates
 from provex.candidates.structural.miner import mine_structural_candidates
+from provex.candidates.support import complete_candidate_supports, has_complete_support_matrix
 from provex.candidates.temporal.miner import mine_temporal_candidates
 from provex.partitioning import Partition
 
@@ -43,6 +44,7 @@ def build_candidate_cache_key(
     declare_kwargs: dict[str, object] | None,
 ) -> str:
     payload = {
+        "candidate_cache_schema": 3,
         "trace_fingerprint": _frame_fingerprint(traces, columns=[case_id_col, activities_col]),
         "partition_fingerprint": _frame_fingerprint(
             partition.to_frame(),
@@ -112,7 +114,21 @@ def mine_candidates(
         )
         cache_path = cache_root / f"{effective_cache_key}.csv"
         if cache_path.exists():
-            return ensure_candidate_frame(cache_path)
+            cached = ensure_candidate_frame(cache_path)
+            if (
+                not has_complete_support_matrix(cached)
+                or "eligible_for_group" not in cached.columns
+            ):
+                cached = complete_candidate_supports(
+                    cached,
+                    traces,
+                    partition,
+                    activities_col=activities_col,
+                    case_id_col=case_id_col,
+                    eligibility_threshold=min_support,
+                )
+                cached.to_csv(cache_path, index=False)
+            return cached
     else:
         cache_path = None
 

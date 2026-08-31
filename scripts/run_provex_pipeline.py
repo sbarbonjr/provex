@@ -21,7 +21,14 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--top-k", type=int, default=2)
     parser.add_argument(
         "--scorer",
-        choices=["tfidf", "frequency", "contrastive", "contrastive_mean"],
+        choices=[
+            "tfidf",
+            "frequency",
+            "contrastive",
+            "contrastive_mean",
+            "mutual_information",
+            "odds_ratio",
+        ],
         default="tfidf",
     )
     parser.add_argument("--title", default="ProVEx")

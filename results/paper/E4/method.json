@@ -1,0 +1,15 @@
+{
+  "design": "DRVA-style one-group-versus-rest adaptation on the fixed k=3 Sepsis partition",
+  "measure": "trace-level constraint satisfaction proportion",
+  "permutations": 1000,
+  "alpha": 0.01,
+  "minimum_difference": 0.01,
+  "minimum_measure": 0.0,
+  "ranking": "none imposed on significance-filtered set",
+  "limitations": [
+    "Common ProVEx DECLARE vocabulary used",
+    "No DECLARE hierarchy simplification",
+    "One-versus-rest adaptation of the original pairwise procedure"
+  ],
+  "primary_method": "Cecconi, Augusto, and Di Ciccio (2021), DOI 10.1007/978-3-030-85440-9_5"
+}

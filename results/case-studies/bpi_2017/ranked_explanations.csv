@@ -1,0 +1,19 @@
+community_id,rule,count
+0,"Chain Precedence | ['A_Accepted', 'O_Create Offer']",1056
+0,"Chain Response | ['A_Concept', 'W_Complete application']",1056
+0,"Precedence | ['A_Submitted', 'A_Cancelled']",1056
+1,"Chain Response | ['A_Create Application', 'W_Complete application']",1021
+1,Long Mean Inter-Event Time | ['mean_inter_event_seconds'],913
+1,"Short Directly-Follows Delay | ['W_Complete application', 'W_Complete application']",769
+2,"Short Directly-Follows Delay | ['W_Call after offers', 'A_Complete']",465
+2,"Chain Precedence | ['W_Complete application', 'A_Accepted']",734
+2,"Chain Response | ['A_Create Application', 'A_Submitted']",734
+3,"Long Directly-Follows Delay | ['W_Complete application', 'W_Complete application']",363
+3,Short Mean Inter-Event Time | ['mean_inter_event_seconds'],340
+3,"Chain Precedence | ['A_Accepted', 'O_Create Offer']",451
+4,"Long Directly-Follows Delay | ['A_Concept', 'A_Accepted']",305
+4,"Chain Precedence | ['A_Cancelled', 'O_Cancelled']",332
+4,"Chain Response | ['A_Create Application', 'A_Submitted']",332
+5,Long Case Duration | ['case_duration_seconds'],181
+5,"Long Directly-Follows Delay | ['W_Complete application', 'A_Accepted']",195
+5,"Chain Precedence | ['A_Accepted', 'O_Create Offer']",298

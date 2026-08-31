@@ -1,0 +1,13 @@
+community_id,rule,count
+0,"Chain Response | ['Initial Assessment', 'Escalated']",200
+0,"Directly Follows | ['Urgent Review', 'Decision Made']",200
+0,Long Mean Inter-Event Time | ['mean_inter_event_seconds'],200
+1,"Directly Follows | ['Documentation Collected', 'Decision Made']",200
+1,Short Case Duration | ['case_duration_seconds'],200
+1,"Short Directly-Follows Delay | ['Notification Sent', 'Case Closed']",200
+2,"Directly Follows | ['Review Completed', 'Review Initiated']",200
+2,Long Case Duration | ['case_duration_seconds'],200
+2,"Long Directly-Follows Delay | ['Decision Made', 'Notification Sent']",200
+3,"Chain Response | ['Decision Made', 'Notification Sent']",200
+3,"Directly Follows | ['Documentation Collected', 'Review Initiated']",200
+3,End | ['Case Closed'],200

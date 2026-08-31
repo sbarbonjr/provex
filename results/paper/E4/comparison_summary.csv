@@ -1,0 +1,4 @@
+group_id,group_label,provex_output_size,significance_filtered_size,overlap_size,provex_unique_size,significance_unique_size,jaccard
+0,Cluster 1,3,0,0,3,0,0.0
+1,Cluster 2,3,0,0,3,0,0.0
+2,Cluster 3,3,1,0,3,1,0.0

@@ -1,93 +1,204 @@
 # ProVEx
 
-ProVEx is a Python research package for contrastive explanations of process
-variants. It turns rule occurrences or event-log-derived candidate constraints
-into ranked explanations and process-aware visual artifacts.
+[![Tests](https://github.com/sbarbonjr/provex/actions/workflows/tests.yml/badge.svg)](https://github.com/sbarbonjr/provex/actions/workflows/tests.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-The repository is organized as an installable package, with a public API under
-`provex`, a `provex` command-line interface, runnable examples, tests, and an
-EAAI reproducibility path.
+**Process Variant Explanations (ProVEx)** compares groups of process executions,
+mines declarative structural and temporal evidence, ranks that evidence under a
+fixed explanation budget, and aligns the selected constraints in one swimlane
+view.
 
-## Install
+This is the software and reproducibility repository for **“Group-Level Process
+Explanations with Declarative Constraints.”** It contains the installable Python
+package, command-line interface, tutorials, paper experiment code, final
+aggregate results, and every ProVEx case-study figure used by the study.
+
+![ProVEx on the Road Fines outcomes](results/case-studies/road_fines/provex.png)
+
+## What is here
+
+| Goal | Start here |
+| --- | --- |
+| Try ProVEx in two minutes | [Quick start](#quick-start) |
+| Explain a CSV or XES event log | [CLI tutorial](docs/tutorial.md) |
+| Understand the algorithm | [Technical method](docs/method.md) |
+| Inspect every study-case plot | [Case-study gallery](results/case-studies/README.md) |
+| Trace paper claims to files | [Paper/result crosswalk](docs/paper-crosswalk.md) |
+| Reproduce the experiments | [Reproducibility guide](docs/reproducibility.md) |
+| Download the public logs | [Data guide](data/README.md) |
+
+## Quick start
+
+ProVEx requires Python 3.10 or newer.
 
 ```bash
-python -m pip install -e ".[dev,experiments]"
+git clone https://github.com/sbarbonjr/provex.git
+cd provex
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e .
 ```
 
-For XES event-log loading and external DECLARE mining, install optional extras:
-
-```bash
-python -m pip install -e ".[xes,declare,experiments,dev]"
-```
-
-## Quick Start
-
-Run the toy rule pipeline:
+Run the self-contained rule-table example:
 
 ```bash
 provex run \
   --input data/toy_rules.csv \
-  --output-dir examples/output/toy_pipeline \
-  --top-k 2 \
-  --scorer tfidf \
+  --output-dir provex-output \
+  --top-k 3 \
+  --scorer contrastive \
   --view figure
 ```
 
-Use the Python API:
+The output directory contains:
+
+- `ranked_explanations.csv`: exact rules, supports, scores, and ranks;
+- `summary.md`: compact human-readable report;
+- `provex.svg` and `provex.png`: static swimlane figures (with legacy
+  `vexg.*` aliases retained for compatibility).
+
+To explain an event CSV grouped by an existing trace attribute:
+
+```bash
+provex event-log \
+  --input my_events.csv \
+  --partition attribute \
+  --group-column outcome \
+  --candidate-family declare \
+  --candidate-family structural \
+  --candidate-family temporal \
+  --min-support 0.60 \
+  --top-k 3 \
+  --output-dir provex-output
+```
+
+CSV inputs need case, activity, and optional timestamp columns. ProVEx recognizes
+the usual names (`case_id` or `case:concept:name`, `activity` or `concept:name`,
+and `timestamp` or `time:timestamp`); custom names can be passed explicitly.
+XES loading is available through the `xes` extra.
+
+## Python API
 
 ```python
 from provex import build_provex_run, write_provex_artifacts
 
-run = build_provex_run("data/toy_rules.csv", top_k=2, scorer="tfidf")
-write_provex_artifacts(run, "examples/output/toy_pipeline", plot_view="figure")
+run = build_provex_run(
+    "data/toy_rules.csv",
+    scorer="contrastive",
+    top_k=3,
+)
+write_provex_artifacts(
+    run,
+    "provex-output",
+    plot_view="figure",
+)
 ```
 
-## Research Reproducibility
+For event logs, the API separates trace construction, partitioning, candidate
+mining, scoring, selection, and rendering. This makes the group definition and
+all analytical choices explicit. See the [complete API tutorial](docs/tutorial.md).
 
-The notebook path for paper reproduction starts at:
-
-```text
-experiments/EAAI_experiments.ipynb
-```
-
-It runs a self-contained toy experiment by default, then points to the larger
-benchmark scripts for Road Fines, Sepsis, BPI 2017, BPI 2020, and synthetic
-logs. External event-log datasets are intentionally downloaded/prepared by
-script rather than committed to Git.
-
-Key commands:
+## Installation options
 
 ```bash
-python scripts/generate_synthetic_log.py
-python scripts/generate_temporal_synthetic_log.py
-python scripts/run_benchmark.py --dataset toy_pipeline
-python scripts/run_full_evaluation.py --dataset road_fines --stage all
+# Core library, CLI, CSV workflows, internal candidate miner
+python -m pip install -e .
+
+# XES loading with pm4py
+python -m pip install -e ".[xes]"
+
+# External DECLARE discovery with Declare4Py
+python -m pip install -e ".[declare]"
+
+# Full paper reproduction and development environment
+python -m pip install -e ".[all]"
 ```
 
-## GitHub Project Proposal
+The CLI defaults to the deterministic internal DECLARE implementation. Use
+`--declare-backend declare4py` when the `declare` extra is installed and exact
+alignment with the paper configuration is required.
 
-Recommended public repository layout:
+## Paper results at a glance
+
+The final run uses 30 independently generated realizations for each synthetic
+benchmark and 200 stratified case-level bootstrap samples for each real log.
+Values below are means from
+[`results/paper/E1/aggregate_metrics.csv`](results/paper/E1/aggregate_metrics.csv).
+
+| Dataset | ProVEx-Contrastive macro-F1 | ProVEx-MI macro-F1 | Contrastive top-3 stability |
+| --- | ---: | ---: | ---: |
+| BPI 2017 | 0.834 | 0.821 | 0.746 |
+| Road Fines | 0.993 | 0.993 | 0.871 |
+| Sepsis (clustered) | 0.848 | 0.854 | 0.591 |
+| Synthetic (structural) | 1.000 | 1.000 | 1.000 |
+| Synthetic (mixed temporal) | 1.000 | 1.000 | 1.000 |
+
+Macro-F1 measures the discriminative information retained by the selected
+constraints; it is not a direct measure of human interpretability or causal
+importance. The moderate Sepsis stability means its displayed rules should be
+treated as sample-sensitive representatives. See the
+[result interpretation guide](docs/paper-crosswalk.md) for the full caveats.
+
+## Repository map
 
 ```text
-provex/
-  candidates/       # candidate mining
-  data/             # log/rule loading helpers
-  evaluation/       # metrics and benchmark runner API
-  explanation/      # end-to-end workflow objects
-  graph/            # graph construction
-  partitioning/     # cohorts, variants, clustering
-  reporting/        # CSV and Markdown outputs
-  scoring/          # frequency, TF-IDF, contrastive ranking
-  visualization/    # Plotly and Matplotlib renderers
-experiments/
-  EAAI_experiments.ipynb
-examples/
-scripts/
-tests/
-ProVEx_EAAI/
+provex/                 Installable library and CLI
+docs/                   Method, tutorial, and paper/result crosswalk
+examples/               Small runnable workflows
+scripts/                Data, experiment, statistics, and figure pipelines
+experiments/            Notebook and locked resampling protocol
+data/synthetic/         Reproducible generated logs and ground truth
+results/case-studies/   Figures, candidates, ranked rules, and summaries
+results/paper/          Final repeated, aggregate, and paired-test tables
+tests/                  Unit, integration, CLI, and rendering tests
 ```
 
-Before making the repository public, replace the placeholder GitHub URLs in
-`pyproject.toml`, choose a license, and decide whether generated artifacts under
-`examples/output/` should stay in the repository or be attached as release
-assets.
+Large third-party event logs and derived event-level CSV files are deliberately
+not committed. The repository records their public source URLs and preparation
+steps in [`data/README.md`](data/README.md).
+
+## Reproducing the paper
+
+The fastest integrity check is:
+
+```bash
+python -m pip install -e ".[dev]"
+python -m pytest -q
+python scripts/check_paper_results.py
+provex run --input data/toy_rules.csv --output-dir /tmp/provex-smoke --skip-plot
+```
+
+Full experiments are computationally substantial. Follow
+[`docs/reproducibility.md`](docs/reproducibility.md), which distinguishes:
+
+- `E1`: five scorer policies;
+- `E2`: structural-only versus structural-plus-temporal candidates;
+- `E3`: resampling and selection stability;
+- `E4`: DRVA-style significance-filter comparison;
+- `E5`: support and explanation-budget sensitivity.
+
+The committed results are the final **complete-support, redundancy-aware
+selection** run. Earlier development runs are intentionally excluded.
+
+## Scope and limitations
+
+ProVEx explains differences among observed groups. It does not establish that a
+displayed rule is causal, operationally actionable, or clinically meaningful.
+The candidate vocabulary does not encode every possible loop, concurrency,
+gateway, resource-calendar, or causal mechanism. The mixed temporal synthetic
+benchmark changes activity sequences as well as timing, so it is not a pure
+temporal causal isolation.
+
+## Citation
+
+If you use ProVEx, cite the paper and software metadata in
+[`CITATION.cff`](CITATION.cff). GitHub exposes this metadata through its
+“Cite this repository” control.
+
+## License
+
+The code and repository-authored documentation are released under the
+[MIT License](LICENSE). External datasets remain subject to their source terms;
+they are not redistributed here.

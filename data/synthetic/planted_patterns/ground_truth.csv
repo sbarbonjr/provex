@@ -1,0 +1,5 @@
+group_id,group_label,pattern_family,template,activities,benchmark_template,benchmark_activities,exclusive,notes
+A,standard,structural,Sequence,"['Control Check', 'Approve Request']",Chain Response,"['Control Check', 'Approve Request']",false,Baseline path shared with group D.
+B,escalation_loop,structural,Loop,"['Escalate Review', 'Escalation Follow-up']",Chain Response,"['Escalate Review', 'Escalation Follow-up']",true,Exclusive escalation loop planted for group B.
+C,missing_control_step,declare,Absence,['Control Check'],Absence,['Control Check'],true,Control step intentionally omitted only in group C.
+D,temporal_deviation,temporal,Long Delay,"['Approve Request', 'Process Payment']",Long Directly-Follows Delay,"['Approve Request', 'Process Payment']",true,Payment delayed by roughly one day only in group D.

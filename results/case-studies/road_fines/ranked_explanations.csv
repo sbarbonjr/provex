@@ -1,0 +1,13 @@
+community_id,rule,count
+0,Existence | ['Insert Date Appeal to Prefecture'],3906
+0,"Response | ['Create Fine', 'Send Appeal to Prefecture']",3859
+0,"Response | ['Create Fine', 'Insert Date Appeal to Prefecture']",3906
+1,End | ['Send Fine'],20385
+1,"Chain Response | ['Insert Fine Notification', 'Insert Date Appeal to Prefecture']",20385
+1,"Precedence | ['Insert Date Appeal to Prefecture', 'Add penalty']",20385
+2,Existence | ['Payment'],66820
+2,"Response | ['Create Fine', 'Payment']",66820
+2,End | ['Payment'],66457
+3,Existence | ['Send for Credit Collection'],59013
+3,"Response | ['Create Fine', 'Send for Credit Collection']",59013
+3,End | ['Send for Credit Collection'],58997

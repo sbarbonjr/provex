@@ -14,9 +14,10 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FormatStrFormatter
 import pandas as pd
 
-from provex.candidates import candidates_to_rule_occurrences
+from provex.candidates import candidates_to_rule_occurrences, filter_candidate_universe
 from provex.evaluation.benchmark import (
     BenchmarkContext,
     _full_scored_for_scorer,
@@ -119,7 +120,11 @@ def _plot_macro_f1_heatmap(
                 fontsize=9,
             )
 
-    fig.colorbar(image, ax=ax, fraction=0.046, pad=0.04, label="Macro-F1")
+    colorbar = fig.colorbar(image, ax=ax, fraction=0.046, pad=0.04, label="Macro-F1")
+    colorbar.formatter = FormatStrFormatter(
+        "%.5f" if pivot.max().max() - pivot.min().min() < 0.001 else "%.2f"
+    )
+    colorbar.update_ticks()
     fig.tight_layout()
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output_path, dpi=200, bbox_inches="tight")
@@ -174,10 +179,9 @@ def main() -> int:
         )
 
         for min_support in theta_values:
-            filtered_candidates = (
-                base_context.candidates[base_context.candidates["support"] >= min_support]
-                .copy()
-                .reset_index(drop=True)
+            filtered_candidates = filter_candidate_universe(
+                base_context.candidates,
+                min_support,
             )
             context_spec = replace(
                 base_context_spec,

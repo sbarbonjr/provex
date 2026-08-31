@@ -10,6 +10,8 @@ import pandas as pd
 
 from provex.partitioning import Partition
 
+from provex.candidates.support import complete_candidate_supports
+
 from .schema import SUPPORTED_DECLARE_TEMPLATES
 
 
@@ -337,4 +339,11 @@ def mine_declare4py_candidates(
         ascending=[True, False, True, True],
         kind="stable",
     ).reset_index(drop=True)
-    return candidates
+    return complete_candidate_supports(
+        candidates,
+        traces,
+        partition,
+        activities_col=activities_col,
+        case_id_col=case_id_col,
+        eligibility_threshold=min_support,
+    )

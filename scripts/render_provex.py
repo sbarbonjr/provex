@@ -42,7 +42,14 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--scorer",
-        choices=["tfidf", "frequency", "contrastive", "contrastive_mean"],
+        choices=[
+            "tfidf",
+            "frequency",
+            "contrastive",
+            "contrastive_mean",
+            "mutual_information",
+            "odds_ratio",
+        ],
         default="tfidf",
         help="Scoring baseline used to rank rules.",
     )
@@ -111,7 +118,7 @@ def main() -> int:
         plain_title = args.title
         variant_count = int(run.explanations["community_id"].nunique())
         if args.process_details:
-            plain_title = f"{args.title} — {variant_count} variants | {args.process_details}"
+            plain_title = f"{args.title} — {variant_count} variants ({args.process_details})"
         else:
             plain_title = f"{args.title} — {variant_count} variants"
         figure = plot_provex_swimlane(

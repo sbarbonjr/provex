@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-PYTHON_BIN = sys.executable
+PYTHON_BIN = Path(sys.executable)
 
 
 class PipelineScriptTests(unittest.TestCase):

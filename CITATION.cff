@@ -1,9 +1,35 @@
 cff-version: 1.2.0
-title: "ProVEx: Contrastive Process-Variant Explanations"
-message: "If you use ProVEx in academic work, please cite the associated paper and this software artifact."
+title: "ProVEx: Group-Level Process Explanations with Declarative Constraints"
+message: "If you use ProVEx, please cite the associated paper and this software artifact."
 type: software
 repository-code: "https://github.com/sbarbonjr/provex"
+url: "https://github.com/sbarbonjr/provex"
+license: MIT
+version: 0.2.0
+date-released: 2026-08-31
 authors:
-  - name: "ProVEx contributors"
-date-released: "2026-05-01"
-version: "0.1.0"
+  - given-names: Iuliana Malina
+    family-names: Grigore
+  - given-names: Azin
+    family-names: Moradbeikie
+  - given-names: Gabriel Marques
+    family-names: Tavares
+  - given-names: Paolo
+    family-names: Ceravolo
+  - given-names: Sylvio
+    family-names: Barbon Junior
+preferred-citation:
+  type: article
+  title: "Group-Level Process Explanations with Declarative Constraints"
+  year: 2026
+  authors:
+    - given-names: Iuliana Malina
+      family-names: Grigore
+    - given-names: Azin
+      family-names: Moradbeikie
+    - given-names: Gabriel Marques
+      family-names: Tavares
+    - given-names: Paolo
+      family-names: Ceravolo
+    - given-names: Sylvio
+      family-names: Barbon Junior

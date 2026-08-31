@@ -1,0 +1,13 @@
+community_id,rule,count
+0,"Directly Follows | ['Control Check', 'Escalate Review']",175
+0,"Precedence | ['Escalation Follow-up', 'Approve Request']",175
+0,"Response | ['Assess Request', 'Escalate Review']",175
+1,"Chain Response | ['Assess Request', 'Approve Request']",175
+1,"Directly Follows | ['Assess Request', 'Approve Request']",175
+1,End | ['Case Closed'],175
+2,"Chain Response | ['Approve Request', 'Process Payment']",175
+2,"Directly Follows | ['Assess Request', 'Control Check']",175
+2,End | ['Case Closed'],175
+3,"Long Directly-Follows Delay | ['Approve Request', 'Process Payment']",175
+3,"Long Directly-Follows Delay | ['Process Payment', 'Case Closed']",175
+3,"Chain Response | ['Case Opened', 'Assess Request']",175

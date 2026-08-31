@@ -1,0 +1,313 @@
+template,activities,candidate_family,mining_backend,group_id,group_label,satisfied_cases,total_cases,support,activity_arity,activity_signature,support_rank,eligible_for_group
+Directly Follows,"('Leucocytes', 'CRP')",structural,,0,Cluster 1,262,262,1.0,2,Leucocytes | CRP,1,True
+Directly Follows,"('CRP', 'Leucocytes')",structural,,0,Cluster 1,253,262,0.9656488549618321,2,CRP | Leucocytes,3,True
+Directly Follows,"('ER Registration', 'ER Triage')",structural,,0,Cluster 1,244,262,0.9312977099236641,2,ER Registration | ER Triage,4,True
+Directly Follows,"('ER Triage', 'ER Sepsis Triage')",structural,,0,Cluster 1,223,262,0.851145038167939,2,ER Triage | ER Sepsis Triage,5,True
+Directly Follows,"('Leucocytes', 'Leucocytes')",structural,,0,Cluster 1,170,262,0.648854961832061,2,Leucocytes | Leucocytes,6,True
+Directly Follows,"('IV Antibiotics', 'Admission NC')",structural,,0,Cluster 1,139,262,0.5305343511450382,2,IV Antibiotics | Admission NC,9,False
+Existence,"('CRP',)",declare,declare4py,0,Cluster 1,262,262,1.0,1,CRP,1,True
+Existence,"('ER Registration',)",declare,declare4py,0,Cluster 1,262,262,1.0,1,ER Registration,1,True
+Existence,"('ER Triage',)",declare,declare4py,0,Cluster 1,262,262,1.0,1,ER Triage,1,True
+Existence,"('Leucocytes',)",declare,declare4py,0,Cluster 1,262,262,1.0,1,Leucocytes,1,True
+Existence,"('ER Sepsis Triage',)",declare,declare4py,0,Cluster 1,261,262,0.9961832061068703,1,ER Sepsis Triage,2,True
+Existence,"('Admission NC',)",declare,declare4py,0,Cluster 1,254,262,0.9694656488549618,1,Admission NC,8,True
+Existence,"('LacticAcid',)",declare,declare4py,0,Cluster 1,229,262,0.8740458015267175,1,LacticAcid,19,True
+Existence,"('IV Antibiotics',)",declare,declare4py,0,Cluster 1,218,262,0.8320610687022901,1,IV Antibiotics,25,True
+Existence,"('Release A',)",declare,declare4py,0,Cluster 1,198,262,0.7557251908396947,1,Release A,31,True
+Existence,"('IV Liquid',)",declare,declare4py,0,Cluster 1,197,262,0.7519083969465649,1,IV Liquid,32,True
+Init,"('ER Registration',)",declare,declare4py,0,Cluster 1,241,262,0.9198473282442748,1,ER Registration,14,True
+Precedence,"('CRP', 'Release A')",declare,declare4py,0,Cluster 1,262,262,1.0,2,CRP | Release A,1,True
+Precedence,"('ER Registration', 'Admission NC')",declare,declare4py,0,Cluster 1,262,262,1.0,2,ER Registration | Admission NC,1,True
+Precedence,"('ER Registration', 'IV Antibiotics')",declare,declare4py,0,Cluster 1,262,262,1.0,2,ER Registration | IV Antibiotics,1,True
+Precedence,"('ER Registration', 'Release A')",declare,declare4py,0,Cluster 1,262,262,1.0,2,ER Registration | Release A,1,True
+Precedence,"('ER Sepsis Triage', 'IV Antibiotics')",declare,declare4py,0,Cluster 1,262,262,1.0,2,ER Sepsis Triage | IV Antibiotics,1,True
+Precedence,"('ER Triage', 'Admission NC')",declare,declare4py,0,Cluster 1,262,262,1.0,2,ER Triage | Admission NC,1,True
+Precedence,"('ER Triage', 'IV Antibiotics')",declare,declare4py,0,Cluster 1,262,262,1.0,2,ER Triage | IV Antibiotics,1,True
+Precedence,"('ER Triage', 'Release A')",declare,declare4py,0,Cluster 1,262,262,1.0,2,ER Triage | Release A,1,True
+Precedence,"('Leucocytes', 'Release A')",declare,declare4py,0,Cluster 1,262,262,1.0,2,Leucocytes | Release A,1,True
+Precedence,"('Admission NC', 'Release A')",declare,declare4py,0,Cluster 1,261,262,0.9961832061068703,2,Admission NC | Release A,2,True
+Precedence,"('ER Registration', 'ER Triage')",declare,declare4py,0,Cluster 1,261,262,0.9961832061068703,2,ER Registration | ER Triage,2,True
+Precedence,"('ER Sepsis Triage', 'Release A')",declare,declare4py,0,Cluster 1,261,262,0.9961832061068703,2,ER Sepsis Triage | Release A,2,True
+Precedence,"('Leucocytes', 'Admission NC')",declare,declare4py,0,Cluster 1,261,262,0.9961832061068703,2,Leucocytes | Admission NC,2,True
+Precedence,"('ER Registration', 'ER Sepsis Triage')",declare,declare4py,0,Cluster 1,260,262,0.9923664122137404,2,ER Registration | ER Sepsis Triage,3,True
+Precedence,"('ER Registration', 'LacticAcid')",declare,declare4py,0,Cluster 1,260,262,0.9923664122137404,2,ER Registration | LacticAcid,3,True
+Precedence,"('CRP', 'Admission NC')",declare,declare4py,0,Cluster 1,259,262,0.9885496183206107,2,CRP | Admission NC,4,True
+Precedence,"('ER Sepsis Triage', 'Admission NC')",declare,declare4py,0,Cluster 1,259,262,0.9885496183206107,2,ER Sepsis Triage | Admission NC,4,True
+Precedence,"('ER Registration', 'IV Liquid')",declare,declare4py,0,Cluster 1,257,262,0.9809160305343512,2,ER Registration | IV Liquid,5,True
+Precedence,"('ER Triage', 'ER Sepsis Triage')",declare,declare4py,0,Cluster 1,256,262,0.9770992366412213,2,ER Triage | ER Sepsis Triage,6,True
+Precedence,"('ER Triage', 'IV Liquid')",declare,declare4py,0,Cluster 1,254,262,0.9694656488549618,2,ER Triage | IV Liquid,8,True
+Precedence,"('ER Triage', 'LacticAcid')",declare,declare4py,0,Cluster 1,254,262,0.9694656488549618,2,ER Triage | LacticAcid,8,True
+Precedence,"('ER Sepsis Triage', 'IV Liquid')",declare,declare4py,0,Cluster 1,253,262,0.9656488549618321,2,ER Sepsis Triage | IV Liquid,9,True
+Precedence,"('ER Registration', 'Leucocytes')",declare,declare4py,0,Cluster 1,249,262,0.950381679389313,2,ER Registration | Leucocytes,10,True
+Precedence,"('ER Registration', 'CRP')",declare,declare4py,0,Cluster 1,248,262,0.9465648854961832,2,ER Registration | CRP,11,True
+Precedence,"('ER Triage', 'Leucocytes')",declare,declare4py,0,Cluster 1,241,262,0.9198473282442748,2,ER Triage | Leucocytes,14,True
+Precedence,"('ER Triage', 'CRP')",declare,declare4py,0,Cluster 1,240,262,0.916030534351145,2,ER Triage | CRP,15,True
+Precedence,"('CRP', 'IV Antibiotics')",declare,declare4py,0,Cluster 1,237,262,0.9045801526717557,2,CRP | IV Antibiotics,17,True
+Precedence,"('Leucocytes', 'IV Antibiotics')",declare,declare4py,0,Cluster 1,237,262,0.9045801526717557,2,Leucocytes | IV Antibiotics,17,True
+Precedence,"('LacticAcid', 'Admission NC')",declare,declare4py,0,Cluster 1,225,262,0.8587786259541985,2,LacticAcid | Admission NC,21,True
+Precedence,"('ER Sepsis Triage', 'LacticAcid')",declare,declare4py,0,Cluster 1,224,262,0.8549618320610687,2,ER Sepsis Triage | LacticAcid,22,True
+Precedence,"('IV Liquid', 'IV Antibiotics')",declare,declare4py,0,Cluster 1,224,262,0.8549618320610687,2,IV Liquid | IV Antibiotics,22,True
+Precedence,"('LacticAcid', 'IV Antibiotics')",declare,declare4py,0,Cluster 1,221,262,0.8435114503816794,2,LacticAcid | IV Antibiotics,23,True
+Precedence,"('IV Antibiotics', 'Admission NC')",declare,declare4py,0,Cluster 1,218,262,0.8320610687022901,2,IV Antibiotics | Admission NC,25,True
+Precedence,"('ER Sepsis Triage', 'Leucocytes')",declare,declare4py,0,Cluster 1,208,262,0.7938931297709924,2,ER Sepsis Triage | Leucocytes,26,True
+Precedence,"('ER Sepsis Triage', 'CRP')",declare,declare4py,0,Cluster 1,207,262,0.7900763358778626,2,ER Sepsis Triage | CRP,27,True
+Precedence,"('CRP', 'IV Liquid')",declare,declare4py,0,Cluster 1,206,262,0.7862595419847328,2,CRP | IV Liquid,28,True
+Precedence,"('Leucocytes', 'IV Liquid')",declare,declare4py,0,Cluster 1,205,262,0.7824427480916031,2,Leucocytes | IV Liquid,29,True
+Precedence,"('LacticAcid', 'IV Liquid')",declare,declare4py,0,Cluster 1,192,262,0.732824427480916,2,LacticAcid | IV Liquid,35,True
+Precedence,"('CRP', 'LacticAcid')",declare,declare4py,0,Cluster 1,166,262,0.6335877862595419,2,CRP | LacticAcid,38,True
+Precedence,"('Leucocytes', 'LacticAcid')",declare,declare4py,0,Cluster 1,162,262,0.6183206106870229,2,Leucocytes | LacticAcid,39,True
+Precedence,"('Leucocytes', 'CRP')",declare,declare4py,0,Cluster 1,147,262,0.5610687022900763,2,Leucocytes | CRP,41,False
+Repeated Activity,"('Leucocytes',)",structural,,0,Cluster 1,262,262,1.0,1,Leucocytes,1,True
+Repeated Activity,"('CRP',)",structural,,0,Cluster 1,260,262,0.9923664122137404,1,CRP,2,True
+Response,"('ER Registration', 'CRP')",declare,declare4py,0,Cluster 1,262,262,1.0,2,ER Registration | CRP,1,True
+Response,"('ER Registration', 'Leucocytes')",declare,declare4py,0,Cluster 1,262,262,1.0,2,ER Registration | Leucocytes,1,True
+Response,"('IV Antibiotics', 'Leucocytes')",declare,declare4py,0,Cluster 1,262,262,1.0,2,IV Antibiotics | Leucocytes,1,True
+Response,"('IV Liquid', 'Leucocytes')",declare,declare4py,0,Cluster 1,262,262,1.0,2,IV Liquid | Leucocytes,1,True
+Response,"('ER Registration', 'ER Triage')",declare,declare4py,0,Cluster 1,261,262,0.9961832061068703,2,ER Registration | ER Triage,2,True
+Response,"('ER Sepsis Triage', 'CRP')",declare,declare4py,0,Cluster 1,261,262,0.9961832061068703,2,ER Sepsis Triage | CRP,2,True
+Response,"('ER Sepsis Triage', 'Leucocytes')",declare,declare4py,0,Cluster 1,261,262,0.9961832061068703,2,ER Sepsis Triage | Leucocytes,2,True
+Response,"('ER Triage', 'CRP')",declare,declare4py,0,Cluster 1,261,262,0.9961832061068703,2,ER Triage | CRP,2,True
+Response,"('ER Triage', 'Leucocytes')",declare,declare4py,0,Cluster 1,261,262,0.9961832061068703,2,ER Triage | Leucocytes,2,True
+Response,"('IV Antibiotics', 'CRP')",declare,declare4py,0,Cluster 1,261,262,0.9961832061068703,2,IV Antibiotics | CRP,2,True
+Response,"('IV Liquid', 'CRP')",declare,declare4py,0,Cluster 1,261,262,0.9961832061068703,2,IV Liquid | CRP,2,True
+Response,"('ER Registration', 'ER Sepsis Triage')",declare,declare4py,0,Cluster 1,259,262,0.9885496183206107,2,ER Registration | ER Sepsis Triage,4,True
+Response,"('IV Antibiotics', 'Admission NC')",declare,declare4py,0,Cluster 1,257,262,0.9809160305343512,2,IV Antibiotics | Admission NC,5,True
+Response,"('ER Triage', 'ER Sepsis Triage')",declare,declare4py,0,Cluster 1,255,262,0.9732824427480916,2,ER Triage | ER Sepsis Triage,7,True
+Response,"('ER Registration', 'Admission NC')",declare,declare4py,0,Cluster 1,254,262,0.9694656488549618,2,ER Registration | Admission NC,8,True
+Response,"('ER Sepsis Triage', 'Admission NC')",declare,declare4py,0,Cluster 1,254,262,0.9694656488549618,2,ER Sepsis Triage | Admission NC,8,True
+Response,"('ER Triage', 'Admission NC')",declare,declare4py,0,Cluster 1,254,262,0.9694656488549618,2,ER Triage | Admission NC,8,True
+Response,"('LacticAcid', 'Leucocytes')",declare,declare4py,0,Cluster 1,249,262,0.950381679389313,2,LacticAcid | Leucocytes,10,True
+Response,"('LacticAcid', 'CRP')",declare,declare4py,0,Cluster 1,247,262,0.9427480916030534,2,LacticAcid | CRP,12,True
+Response,"('IV Liquid', 'IV Antibiotics')",declare,declare4py,0,Cluster 1,245,262,0.9351145038167938,2,IV Liquid | IV Antibiotics,13,True
+Response,"('Admission NC', 'Leucocytes')",declare,declare4py,0,Cluster 1,240,262,0.916030534351145,2,Admission NC | Leucocytes,15,True
+Response,"('Admission NC', 'CRP')",declare,declare4py,0,Cluster 1,238,262,0.9083969465648855,2,Admission NC | CRP,16,True
+Response,"('LacticAcid', 'Admission NC')",declare,declare4py,0,Cluster 1,231,262,0.8816793893129771,2,LacticAcid | Admission NC,18,True
+Response,"('ER Registration', 'LacticAcid')",declare,declare4py,0,Cluster 1,228,262,0.8702290076335878,2,ER Registration | LacticAcid,20,True
+Response,"('ER Triage', 'LacticAcid')",declare,declare4py,0,Cluster 1,224,262,0.8549618320610687,2,ER Triage | LacticAcid,22,True
+Response,"('ER Sepsis Triage', 'IV Antibiotics')",declare,declare4py,0,Cluster 1,219,262,0.8358778625954199,2,ER Sepsis Triage | IV Antibiotics,24,True
+Response,"('ER Registration', 'IV Antibiotics')",declare,declare4py,0,Cluster 1,218,262,0.8320610687022901,2,ER Registration | IV Antibiotics,25,True
+Response,"('ER Triage', 'IV Antibiotics')",declare,declare4py,0,Cluster 1,218,262,0.8320610687022901,2,ER Triage | IV Antibiotics,25,True
+Response,"('Admission NC', 'Release A')",declare,declare4py,0,Cluster 1,205,262,0.7824427480916031,2,Admission NC | Release A,29,True
+Response,"('ER Sepsis Triage', 'LacticAcid')",declare,declare4py,0,Cluster 1,202,262,0.7709923664122137,2,ER Sepsis Triage | LacticAcid,30,True
+Response,"('ER Registration', 'Release A')",declare,declare4py,0,Cluster 1,198,262,0.7557251908396947,2,ER Registration | Release A,31,True
+Response,"('ER Sepsis Triage', 'Release A')",declare,declare4py,0,Cluster 1,198,262,0.7557251908396947,2,ER Sepsis Triage | Release A,31,True
+Response,"('ER Triage', 'Release A')",declare,declare4py,0,Cluster 1,198,262,0.7557251908396947,2,ER Triage | Release A,31,True
+Response,"('CRP', 'Release A')",declare,declare4py,0,Cluster 1,194,262,0.7404580152671756,2,CRP | Release A,33,True
+Response,"('Leucocytes', 'Release A')",declare,declare4py,0,Cluster 1,193,262,0.7366412213740458,2,Leucocytes | Release A,34,True
+Response,"('ER Registration', 'IV Liquid')",declare,declare4py,0,Cluster 1,192,262,0.732824427480916,2,ER Registration | IV Liquid,35,True
+Response,"('ER Sepsis Triage', 'IV Liquid')",declare,declare4py,0,Cluster 1,189,262,0.7213740458015268,2,ER Sepsis Triage | IV Liquid,36,True
+Response,"('ER Triage', 'IV Liquid')",declare,declare4py,0,Cluster 1,189,262,0.7213740458015268,2,ER Triage | IV Liquid,36,True
+Response,"('IV Liquid', 'LacticAcid')",declare,declare4py,0,Cluster 1,180,262,0.6870229007633588,2,IV Liquid | LacticAcid,37,True
+Response,"('Leucocytes', 'CRP')",declare,declare4py,0,Cluster 1,153,262,0.583969465648855,2,Leucocytes | CRP,40,False
+Response,"('LacticAcid', 'IV Antibiotics')",declare,declare4py,0,Cluster 1,129,262,0.49236641221374045,2,LacticAcid | IV Antibiotics,42,False
+Response,"('LacticAcid', 'IV Liquid')",declare,declare4py,0,Cluster 1,107,262,0.4083969465648855,2,LacticAcid | IV Liquid,45,False
+Short Case Duration,"('case_duration_seconds',)",temporal,,0,Cluster 1,2,262,0.007633587786259542,1,case_duration_seconds,3,False
+Short Mean Inter-Event Time,"('mean_inter_event_seconds',)",temporal,,0,Cluster 1,4,262,0.015267175572519083,1,mean_inter_event_seconds,2,False
+Directly Follows,"('ER Registration', 'ER Triage')",structural,,1,Cluster 2,509,559,0.9105545617173524,2,ER Registration | ER Triage,1,True
+Directly Follows,"('ER Triage', 'ER Sepsis Triage')",structural,,1,Cluster 2,479,559,0.8568872987477638,2,ER Triage | ER Sepsis Triage,2,True
+Directly Follows,"('Leucocytes', 'CRP')",structural,,1,Cluster 2,412,559,0.7370304114490162,2,Leucocytes | CRP,4,True
+Directly Follows,"('IV Antibiotics', 'Admission NC')",structural,,1,Cluster 2,350,559,0.6261180679785331,2,IV Antibiotics | Admission NC,6,True
+Directly Follows,"('CRP', 'Leucocytes')",structural,,1,Cluster 2,333,559,0.5957066189624329,2,CRP | Leucocytes,7,False
+Directly Follows,"('Leucocytes', 'Leucocytes')",structural,,1,Cluster 2,45,559,0.08050089445438283,2,Leucocytes | Leucocytes,12,False
+Existence,"('ER Registration',)",declare,declare4py,1,Cluster 2,559,559,1.0,1,ER Registration,1,True
+Existence,"('ER Sepsis Triage',)",declare,declare4py,1,Cluster 2,559,559,1.0,1,ER Sepsis Triage,1,True
+Existence,"('ER Triage',)",declare,declare4py,1,Cluster 2,559,559,1.0,1,ER Triage,1,True
+Existence,"('Leucocytes',)",declare,declare4py,1,Cluster 2,558,559,0.998211091234347,1,Leucocytes,2,True
+Existence,"('CRP',)",declare,declare4py,1,Cluster 2,555,559,0.9928443649373881,1,CRP,5,True
+Existence,"('Admission NC',)",declare,declare4py,1,Cluster 2,543,559,0.9713774597495528,1,Admission NC,13,True
+Existence,"('LacticAcid',)",declare,declare4py,1,Cluster 2,511,559,0.9141323792486583,1,LacticAcid,23,True
+Existence,"('IV Antibiotics',)",declare,declare4py,1,Cluster 2,501,559,0.8962432915921288,1,IV Antibiotics,24,True
+Existence,"('Release A',)",declare,declare4py,1,Cluster 2,471,559,0.8425760286225402,1,Release A,36,True
+Existence,"('IV Liquid',)",declare,declare4py,1,Cluster 2,462,559,0.8264758497316637,1,IV Liquid,38,True
+Init,"('ER Registration',)",declare,declare4py,1,Cluster 2,531,559,0.9499105545617174,1,ER Registration,17,True
+Precedence,"('Admission NC', 'Release A')",declare,declare4py,1,Cluster 2,559,559,1.0,2,Admission NC | Release A,1,True
+Precedence,"('ER Registration', 'Admission NC')",declare,declare4py,1,Cluster 2,559,559,1.0,2,ER Registration | Admission NC,1,True
+Precedence,"('ER Registration', 'LacticAcid')",declare,declare4py,1,Cluster 2,559,559,1.0,2,ER Registration | LacticAcid,1,True
+Precedence,"('ER Registration', 'Release A')",declare,declare4py,1,Cluster 2,559,559,1.0,2,ER Registration | Release A,1,True
+Precedence,"('ER Sepsis Triage', 'IV Antibiotics')",declare,declare4py,1,Cluster 2,559,559,1.0,2,ER Sepsis Triage | IV Antibiotics,1,True
+Precedence,"('ER Sepsis Triage', 'Release A')",declare,declare4py,1,Cluster 2,559,559,1.0,2,ER Sepsis Triage | Release A,1,True
+Precedence,"('ER Triage', 'Admission NC')",declare,declare4py,1,Cluster 2,559,559,1.0,2,ER Triage | Admission NC,1,True
+Precedence,"('ER Triage', 'Release A')",declare,declare4py,1,Cluster 2,559,559,1.0,2,ER Triage | Release A,1,True
+Precedence,"('Leucocytes', 'Admission NC')",declare,declare4py,1,Cluster 2,558,559,0.998211091234347,2,Leucocytes | Admission NC,2,True
+Precedence,"('Leucocytes', 'Release A')",declare,declare4py,1,Cluster 2,558,559,0.998211091234347,2,Leucocytes | Release A,2,True
+Precedence,"('ER Registration', 'IV Antibiotics')",declare,declare4py,1,Cluster 2,557,559,0.9964221824686941,2,ER Registration | IV Antibiotics,3,True
+Precedence,"('ER Sepsis Triage', 'Admission NC')",declare,declare4py,1,Cluster 2,556,559,0.9946332737030411,2,ER Sepsis Triage | Admission NC,4,True
+Precedence,"('CRP', 'Admission NC')",declare,declare4py,1,Cluster 2,555,559,0.9928443649373881,2,CRP | Admission NC,5,True
+Precedence,"('CRP', 'Release A')",declare,declare4py,1,Cluster 2,555,559,0.9928443649373881,2,CRP | Release A,5,True
+Precedence,"('ER Registration', 'ER Sepsis Triage')",declare,declare4py,1,Cluster 2,555,559,0.9928443649373881,2,ER Registration | ER Sepsis Triage,5,True
+Precedence,"('ER Registration', 'ER Triage')",declare,declare4py,1,Cluster 2,555,559,0.9928443649373881,2,ER Registration | ER Triage,5,True
+Precedence,"('ER Triage', 'IV Antibiotics')",declare,declare4py,1,Cluster 2,552,559,0.9874776386404294,2,ER Triage | IV Antibiotics,7,True
+Precedence,"('ER Registration', 'CRP')",declare,declare4py,1,Cluster 2,551,559,0.9856887298747764,2,ER Registration | CRP,8,True
+Precedence,"('ER Registration', 'IV Liquid')",declare,declare4py,1,Cluster 2,549,559,0.9821109123434705,2,ER Registration | IV Liquid,9,True
+Precedence,"('ER Triage', 'ER Sepsis Triage')",declare,declare4py,1,Cluster 2,549,559,0.9821109123434705,2,ER Triage | ER Sepsis Triage,9,True
+Precedence,"('ER Registration', 'Leucocytes')",declare,declare4py,1,Cluster 2,547,559,0.9785330948121646,2,ER Registration | Leucocytes,11,True
+Precedence,"('ER Triage', 'LacticAcid')",declare,declare4py,1,Cluster 2,536,559,0.9588550983899821,2,ER Triage | LacticAcid,16,True
+Precedence,"('ER Triage', 'IV Liquid')",declare,declare4py,1,Cluster 2,529,559,0.9463327370304114,2,ER Triage | IV Liquid,18,True
+Precedence,"('ER Triage', 'CRP')",declare,declare4py,1,Cluster 2,527,559,0.9427549194991055,2,ER Triage | CRP,20,True
+Precedence,"('ER Triage', 'Leucocytes')",declare,declare4py,1,Cluster 2,523,559,0.9355992844364938,2,ER Triage | Leucocytes,21,True
+Precedence,"('ER Sepsis Triage', 'IV Liquid')",declare,declare4py,1,Cluster 2,522,559,0.9338103756708408,2,ER Sepsis Triage | IV Liquid,22,True
+Precedence,"('LacticAcid', 'Admission NC')",declare,declare4py,1,Cluster 2,511,559,0.9141323792486583,2,LacticAcid | Admission NC,23,True
+Precedence,"('IV Antibiotics', 'Admission NC')",declare,declare4py,1,Cluster 2,493,559,0.8819320214669052,2,IV Antibiotics | Admission NC,28,True
+Precedence,"('ER Sepsis Triage', 'LacticAcid')",declare,declare4py,1,Cluster 2,479,559,0.8568872987477638,2,ER Sepsis Triage | LacticAcid,32,True
+Precedence,"('CRP', 'IV Antibiotics')",declare,declare4py,1,Cluster 2,477,559,0.853309481216458,2,CRP | IV Antibiotics,33,True
+Precedence,"('Leucocytes', 'IV Antibiotics')",declare,declare4py,1,Cluster 2,477,559,0.853309481216458,2,Leucocytes | IV Antibiotics,33,True
+Precedence,"('ER Sepsis Triage', 'CRP')",declare,declare4py,1,Cluster 2,464,559,0.8300536672629696,2,ER Sepsis Triage | CRP,37,True
+Precedence,"('ER Sepsis Triage', 'Leucocytes')",declare,declare4py,1,Cluster 2,460,559,0.8228980322003577,2,ER Sepsis Triage | Leucocytes,39,True
+Precedence,"('LacticAcid', 'IV Antibiotics')",declare,declare4py,1,Cluster 2,459,559,0.8211091234347049,2,LacticAcid | IV Antibiotics,40,True
+Precedence,"('IV Liquid', 'IV Antibiotics')",declare,declare4py,1,Cluster 2,455,559,0.813953488372093,2,IV Liquid | IV Antibiotics,42,True
+Precedence,"('Leucocytes', 'IV Liquid')",declare,declare4py,1,Cluster 2,405,559,0.7245080500894454,2,Leucocytes | IV Liquid,48,True
+Precedence,"('CRP', 'IV Liquid')",declare,declare4py,1,Cluster 2,403,559,0.7209302325581395,2,CRP | IV Liquid,49,True
+Precedence,"('LacticAcid', 'IV Liquid')",declare,declare4py,1,Cluster 2,390,559,0.6976744186046512,2,LacticAcid | IV Liquid,50,True
+Precedence,"('CRP', 'LacticAcid')",declare,declare4py,1,Cluster 2,345,559,0.6171735241502684,2,CRP | LacticAcid,52,True
+Precedence,"('Leucocytes', 'LacticAcid')",declare,declare4py,1,Cluster 2,338,559,0.6046511627906976,2,Leucocytes | LacticAcid,53,True
+Precedence,"('Leucocytes', 'CRP')",declare,declare4py,1,Cluster 2,331,559,0.592128801431127,2,Leucocytes | CRP,54,False
+Repeated Activity,"('CRP',)",structural,,1,Cluster 2,432,559,0.7728085867620751,1,CRP,3,True
+Repeated Activity,"('Leucocytes',)",structural,,1,Cluster 2,411,559,0.7352415026833632,1,Leucocytes,5,True
+Response,"('ER Registration', 'Leucocytes')",declare,declare4py,1,Cluster 2,556,559,0.9946332737030411,2,ER Registration | Leucocytes,4,True
+Response,"('ER Registration', 'ER Sepsis Triage')",declare,declare4py,1,Cluster 2,555,559,0.9928443649373881,2,ER Registration | ER Sepsis Triage,5,True
+Response,"('ER Registration', 'ER Triage')",declare,declare4py,1,Cluster 2,555,559,0.9928443649373881,2,ER Registration | ER Triage,5,True
+Response,"('ER Registration', 'CRP')",declare,declare4py,1,Cluster 2,554,559,0.9910554561717353,2,ER Registration | CRP,6,True
+Response,"('ER Triage', 'Leucocytes')",declare,declare4py,1,Cluster 2,549,559,0.9821109123434705,2,ER Triage | Leucocytes,9,True
+Response,"('ER Triage', 'ER Sepsis Triage')",declare,declare4py,1,Cluster 2,548,559,0.9803220035778175,2,ER Triage | ER Sepsis Triage,10,True
+Response,"('ER Triage', 'CRP')",declare,declare4py,1,Cluster 2,545,559,0.9749552772808586,2,ER Triage | CRP,12,True
+Response,"('ER Registration', 'Admission NC')",declare,declare4py,1,Cluster 2,543,559,0.9713774597495528,2,ER Registration | Admission NC,13,True
+Response,"('ER Triage', 'Admission NC')",declare,declare4py,1,Cluster 2,542,559,0.9695885509838998,2,ER Triage | Admission NC,14,True
+Response,"('ER Sepsis Triage', 'Admission NC')",declare,declare4py,1,Cluster 2,541,559,0.9677996422182469,2,ER Sepsis Triage | Admission NC,15,True
+Response,"('IV Antibiotics', 'Admission NC')",declare,declare4py,1,Cluster 2,536,559,0.9588550983899821,2,IV Antibiotics | Admission NC,16,True
+Response,"('ER Sepsis Triage', 'CRP')",declare,declare4py,1,Cluster 2,529,559,0.9463327370304114,2,ER Sepsis Triage | CRP,18,True
+Response,"('ER Sepsis Triage', 'Leucocytes')",declare,declare4py,1,Cluster 2,529,559,0.9463327370304114,2,ER Sepsis Triage | Leucocytes,18,True
+Response,"('LacticAcid', 'Admission NC')",declare,declare4py,1,Cluster 2,528,559,0.9445438282647585,2,LacticAcid | Admission NC,19,True
+Response,"('ER Registration', 'LacticAcid')",declare,declare4py,1,Cluster 2,511,559,0.9141323792486583,2,ER Registration | LacticAcid,23,True
+Response,"('ER Sepsis Triage', 'IV Antibiotics')",declare,declare4py,1,Cluster 2,501,559,0.8962432915921288,2,ER Sepsis Triage | IV Antibiotics,24,True
+Response,"('ER Registration', 'IV Antibiotics')",declare,declare4py,1,Cluster 2,499,559,0.8926654740608229,2,ER Registration | IV Antibiotics,25,True
+Response,"('IV Liquid', 'CRP')",declare,declare4py,1,Cluster 2,497,559,0.889087656529517,2,IV Liquid | CRP,26,True
+Response,"('IV Liquid', 'IV Antibiotics')",declare,declare4py,1,Cluster 2,494,559,0.8837209302325582,2,IV Liquid | IV Antibiotics,27,True
+Response,"('ER Triage', 'IV Antibiotics')",declare,declare4py,1,Cluster 2,493,559,0.8819320214669052,2,ER Triage | IV Antibiotics,28,True
+Response,"('ER Triage', 'LacticAcid')",declare,declare4py,1,Cluster 2,488,559,0.8729874776386404,2,ER Triage | LacticAcid,29,True
+Response,"('Admission NC', 'Release A')",declare,declare4py,1,Cluster 2,487,559,0.8711985688729875,2,Admission NC | Release A,30,True
+Response,"('IV Liquid', 'Leucocytes')",declare,declare4py,1,Cluster 2,486,559,0.8694096601073346,2,IV Liquid | Leucocytes,31,True
+Response,"('LacticAcid', 'CRP')",declare,declare4py,1,Cluster 2,486,559,0.8694096601073346,2,LacticAcid | CRP,31,True
+Response,"('IV Antibiotics', 'CRP')",declare,declare4py,1,Cluster 2,475,559,0.8497316636851521,2,IV Antibiotics | CRP,34,True
+Response,"('LacticAcid', 'Leucocytes')",declare,declare4py,1,Cluster 2,472,559,0.8443649373881932,2,LacticAcid | Leucocytes,35,True
+Response,"('CRP', 'Release A')",declare,declare4py,1,Cluster 2,471,559,0.8425760286225402,2,CRP | Release A,36,True
+Response,"('ER Registration', 'Release A')",declare,declare4py,1,Cluster 2,471,559,0.8425760286225402,2,ER Registration | Release A,36,True
+Response,"('ER Sepsis Triage', 'Release A')",declare,declare4py,1,Cluster 2,471,559,0.8425760286225402,2,ER Sepsis Triage | Release A,36,True
+Response,"('ER Triage', 'Release A')",declare,declare4py,1,Cluster 2,471,559,0.8425760286225402,2,ER Triage | Release A,36,True
+Response,"('Leucocytes', 'Release A')",declare,declare4py,1,Cluster 2,471,559,0.8425760286225402,2,Leucocytes | Release A,36,True
+Response,"('IV Antibiotics', 'Leucocytes')",declare,declare4py,1,Cluster 2,457,559,0.817531305903399,2,IV Antibiotics | Leucocytes,41,True
+Response,"('ER Registration', 'IV Liquid')",declare,declare4py,1,Cluster 2,452,559,0.8085867620751341,2,ER Registration | IV Liquid,43,True
+Response,"('ER Sepsis Triage', 'LacticAcid')",declare,declare4py,1,Cluster 2,440,559,0.7871198568872988,2,ER Sepsis Triage | LacticAcid,44,True
+Response,"('ER Triage', 'IV Liquid')",declare,declare4py,1,Cluster 2,431,559,0.7710196779964222,2,ER Triage | IV Liquid,45,True
+Response,"('ER Sepsis Triage', 'IV Liquid')",declare,declare4py,1,Cluster 2,425,559,0.7602862254025045,2,ER Sepsis Triage | IV Liquid,46,True
+Response,"('LacticAcid', 'IV Antibiotics')",declare,declare4py,1,Cluster 2,407,559,0.7280858676207513,2,LacticAcid | IV Antibiotics,47,True
+Response,"('Admission NC', 'CRP')",declare,declare4py,1,Cluster 2,405,559,0.7245080500894454,2,Admission NC | CRP,48,True
+Response,"('Admission NC', 'Leucocytes')",declare,declare4py,1,Cluster 2,374,559,0.669051878354204,2,Admission NC | Leucocytes,51,True
+Response,"('Leucocytes', 'CRP')",declare,declare4py,1,Cluster 2,319,559,0.5706618962432916,2,Leucocytes | CRP,55,False
+Response,"('LacticAcid', 'IV Liquid')",declare,declare4py,1,Cluster 2,313,559,0.5599284436493739,2,LacticAcid | IV Liquid,56,False
+Response,"('IV Liquid', 'LacticAcid')",declare,declare4py,1,Cluster 2,281,559,0.5026833631484794,2,IV Liquid | LacticAcid,57,False
+Short Case Duration,"('case_duration_seconds',)",temporal,,1,Cluster 2,38,559,0.06797853309481217,1,case_duration_seconds,3,False
+Short Mean Inter-Event Time,"('mean_inter_event_seconds',)",temporal,,1,Cluster 2,39,559,0.06976744186046512,1,mean_inter_event_seconds,2,False
+Directly Follows,"('ER Registration', 'ER Triage')",structural,,2,Cluster 3,218,229,0.9519650655021834,2,ER Registration | ER Triage,1,True
+Directly Follows,"('ER Triage', 'ER Sepsis Triage')",structural,,2,Cluster 3,203,229,0.8864628820960698,2,ER Triage | ER Sepsis Triage,2,True
+Directly Follows,"('Leucocytes', 'CRP')",structural,,2,Cluster 3,84,229,0.36681222707423583,2,Leucocytes | CRP,3,False
+Directly Follows,"('CRP', 'Leucocytes')",structural,,2,Cluster 3,61,229,0.2663755458515284,2,CRP | Leucocytes,5,False
+Directly Follows,"('Leucocytes', 'Leucocytes')",structural,,2,Cluster 3,2,229,0.008733624454148471,2,Leucocytes | Leucocytes,8,False
+Directly Follows,"('IV Antibiotics', 'Admission NC')",structural,,2,Cluster 3,0,229,0.0,2,IV Antibiotics | Admission NC,9,False
+Existence,"('ER Registration',)",declare,declare4py,2,Cluster 3,229,229,1.0,1,ER Registration,1,True
+Existence,"('ER Sepsis Triage',)",declare,declare4py,2,Cluster 3,229,229,1.0,1,ER Sepsis Triage,1,True
+Existence,"('ER Triage',)",declare,declare4py,2,Cluster 3,229,229,1.0,1,ER Triage,1,True
+Existence,"('Leucocytes',)",declare,declare4py,2,Cluster 3,192,229,0.8384279475982532,1,Leucocytes,18,True
+Existence,"('CRP',)",declare,declare4py,2,Cluster 3,190,229,0.8296943231441049,1,CRP,20,True
+Existence,"('LacticAcid',)",declare,declare4py,2,Cluster 3,120,229,0.5240174672489083,1,LacticAcid,38,False
+Existence,"('IV Antibiotics',)",declare,declare4py,2,Cluster 3,104,229,0.45414847161572053,1,IV Antibiotics,42,False
+Existence,"('IV Liquid',)",declare,declare4py,2,Cluster 3,94,229,0.4104803493449782,1,IV Liquid,45,False
+Existence,"('Admission NC',)",declare,declare4py,2,Cluster 3,3,229,0.013100436681222707,1,Admission NC,50,False
+Existence,"('Release A',)",declare,declare4py,2,Cluster 3,2,229,0.008733624454148471,1,Release A,51,False
+Init,"('ER Registration',)",declare,declare4py,2,Cluster 3,223,229,0.9737991266375546,1,ER Registration,7,True
+Precedence,"('Admission NC', 'Release A')",declare,declare4py,2,Cluster 3,229,229,1.0,2,Admission NC | Release A,1,True
+Precedence,"('ER Registration', 'Admission NC')",declare,declare4py,2,Cluster 3,229,229,1.0,2,ER Registration | Admission NC,1,True
+Precedence,"('ER Registration', 'IV Antibiotics')",declare,declare4py,2,Cluster 3,229,229,1.0,2,ER Registration | IV Antibiotics,1,True
+Precedence,"('ER Registration', 'Release A')",declare,declare4py,2,Cluster 3,229,229,1.0,2,ER Registration | Release A,1,True
+Precedence,"('ER Sepsis Triage', 'Admission NC')",declare,declare4py,2,Cluster 3,229,229,1.0,2,ER Sepsis Triage | Admission NC,1,True
+Precedence,"('ER Sepsis Triage', 'IV Antibiotics')",declare,declare4py,2,Cluster 3,229,229,1.0,2,ER Sepsis Triage | IV Antibiotics,1,True
+Precedence,"('ER Sepsis Triage', 'Release A')",declare,declare4py,2,Cluster 3,229,229,1.0,2,ER Sepsis Triage | Release A,1,True
+Precedence,"('ER Triage', 'Admission NC')",declare,declare4py,2,Cluster 3,229,229,1.0,2,ER Triage | Admission NC,1,True
+Precedence,"('ER Triage', 'IV Antibiotics')",declare,declare4py,2,Cluster 3,229,229,1.0,2,ER Triage | IV Antibiotics,1,True
+Precedence,"('ER Triage', 'Release A')",declare,declare4py,2,Cluster 3,229,229,1.0,2,ER Triage | Release A,1,True
+Precedence,"('ER Registration', 'ER Sepsis Triage')",declare,declare4py,2,Cluster 3,228,229,0.9956331877729258,2,ER Registration | ER Sepsis Triage,2,True
+Precedence,"('ER Registration', 'ER Triage')",declare,declare4py,2,Cluster 3,228,229,0.9956331877729258,2,ER Registration | ER Triage,2,True
+Precedence,"('ER Registration', 'IV Liquid')",declare,declare4py,2,Cluster 3,228,229,0.9956331877729258,2,ER Registration | IV Liquid,2,True
+Precedence,"('ER Registration', 'LacticAcid')",declare,declare4py,2,Cluster 3,228,229,0.9956331877729258,2,ER Registration | LacticAcid,2,True
+Precedence,"('ER Triage', 'ER Sepsis Triage')",declare,declare4py,2,Cluster 3,228,229,0.9956331877729258,2,ER Triage | ER Sepsis Triage,2,True
+Precedence,"('CRP', 'Admission NC')",declare,declare4py,2,Cluster 3,227,229,0.9912663755458515,2,CRP | Admission NC,3,True
+Precedence,"('CRP', 'Release A')",declare,declare4py,2,Cluster 3,227,229,0.9912663755458515,2,CRP | Release A,3,True
+Precedence,"('ER Registration', 'CRP')",declare,declare4py,2,Cluster 3,227,229,0.9912663755458515,2,ER Registration | CRP,3,True
+Precedence,"('Leucocytes', 'Admission NC')",declare,declare4py,2,Cluster 3,227,229,0.9912663755458515,2,Leucocytes | Admission NC,3,True
+Precedence,"('Leucocytes', 'Release A')",declare,declare4py,2,Cluster 3,227,229,0.9912663755458515,2,Leucocytes | Release A,3,True
+Precedence,"('ER Registration', 'Leucocytes')",declare,declare4py,2,Cluster 3,226,229,0.9868995633187773,2,ER Registration | Leucocytes,4,True
+Precedence,"('IV Antibiotics', 'Admission NC')",declare,declare4py,2,Cluster 3,226,229,0.9868995633187773,2,IV Antibiotics | Admission NC,4,True
+Precedence,"('LacticAcid', 'Admission NC')",declare,declare4py,2,Cluster 3,226,229,0.9868995633187773,2,LacticAcid | Admission NC,4,True
+Precedence,"('ER Triage', 'IV Liquid')",declare,declare4py,2,Cluster 3,225,229,0.982532751091703,2,ER Triage | IV Liquid,5,True
+Precedence,"('ER Sepsis Triage', 'IV Liquid')",declare,declare4py,2,Cluster 3,224,229,0.9781659388646288,2,ER Sepsis Triage | IV Liquid,6,True
+Precedence,"('ER Triage', 'LacticAcid')",declare,declare4py,2,Cluster 3,222,229,0.9694323144104804,2,ER Triage | LacticAcid,8,True
+Precedence,"('ER Triage', 'CRP')",declare,declare4py,2,Cluster 3,218,229,0.9519650655021834,2,ER Triage | CRP,10,True
+Precedence,"('CRP', 'IV Antibiotics')",declare,declare4py,2,Cluster 3,217,229,0.9475982532751092,2,CRP | IV Antibiotics,11,True
+Precedence,"('ER Triage', 'Leucocytes')",declare,declare4py,2,Cluster 3,217,229,0.9475982532751092,2,ER Triage | Leucocytes,11,True
+Precedence,"('Leucocytes', 'IV Antibiotics')",declare,declare4py,2,Cluster 3,217,229,0.9475982532751092,2,Leucocytes | IV Antibiotics,11,True
+Precedence,"('IV Liquid', 'IV Antibiotics')",declare,declare4py,2,Cluster 3,210,229,0.9170305676855895,2,IV Liquid | IV Antibiotics,12,True
+Precedence,"('LacticAcid', 'IV Antibiotics')",declare,declare4py,2,Cluster 3,209,229,0.9126637554585153,2,LacticAcid | IV Antibiotics,13,True
+Precedence,"('ER Sepsis Triage', 'LacticAcid')",declare,declare4py,2,Cluster 3,207,229,0.9039301310043668,2,ER Sepsis Triage | LacticAcid,14,True
+Precedence,"('CRP', 'IV Liquid')",declare,declare4py,2,Cluster 3,205,229,0.8951965065502183,2,CRP | IV Liquid,15,True
+Precedence,"('Leucocytes', 'IV Liquid')",declare,declare4py,2,Cluster 3,205,229,0.8951965065502183,2,Leucocytes | IV Liquid,15,True
+Precedence,"('LacticAcid', 'IV Liquid')",declare,declare4py,2,Cluster 3,198,229,0.8646288209606987,2,LacticAcid | IV Liquid,16,True
+Precedence,"('ER Sepsis Triage', 'CRP')",declare,declare4py,2,Cluster 3,193,229,0.8427947598253275,2,ER Sepsis Triage | CRP,17,True
+Precedence,"('ER Sepsis Triage', 'Leucocytes')",declare,declare4py,2,Cluster 3,192,229,0.8384279475982532,2,ER Sepsis Triage | Leucocytes,18,True
+Precedence,"('CRP', 'LacticAcid')",declare,declare4py,2,Cluster 3,186,229,0.8122270742358079,2,CRP | LacticAcid,22,True
+Precedence,"('Leucocytes', 'LacticAcid')",declare,declare4py,2,Cluster 3,178,229,0.777292576419214,2,Leucocytes | LacticAcid,24,True
+Precedence,"('Leucocytes', 'CRP')",declare,declare4py,2,Cluster 3,142,229,0.6200873362445415,2,Leucocytes | CRP,32,True
+Repeated Activity,"('Leucocytes',)",structural,,2,Cluster 3,4,229,0.017467248908296942,1,Leucocytes,7,False
+Repeated Activity,"('CRP',)",structural,,2,Cluster 3,0,229,0.0,1,CRP,9,False
+Response,"('Admission NC', 'Release A')",declare,declare4py,2,Cluster 3,228,229,0.9956331877729258,2,Admission NC | Release A,2,True
+Response,"('ER Registration', 'ER Sepsis Triage')",declare,declare4py,2,Cluster 3,228,229,0.9956331877729258,2,ER Registration | ER Sepsis Triage,2,True
+Response,"('ER Registration', 'ER Triage')",declare,declare4py,2,Cluster 3,228,229,0.9956331877729258,2,ER Registration | ER Triage,2,True
+Response,"('Admission NC', 'CRP')",declare,declare4py,2,Cluster 3,226,229,0.9868995633187773,2,Admission NC | CRP,4,True
+Response,"('Admission NC', 'Leucocytes')",declare,declare4py,2,Cluster 3,226,229,0.9868995633187773,2,Admission NC | Leucocytes,4,True
+Response,"('ER Triage', 'ER Sepsis Triage')",declare,declare4py,2,Cluster 3,226,229,0.9868995633187773,2,ER Triage | ER Sepsis Triage,4,True
+Response,"('IV Liquid', 'IV Antibiotics')",declare,declare4py,2,Cluster 3,220,229,0.9606986899563319,2,IV Liquid | IV Antibiotics,9,True
+Response,"('LacticAcid', 'IV Antibiotics')",declare,declare4py,2,Cluster 3,191,229,0.834061135371179,2,LacticAcid | IV Antibiotics,19,True
+Response,"('ER Registration', 'Leucocytes')",declare,declare4py,2,Cluster 3,190,229,0.8296943231441049,2,ER Registration | Leucocytes,20,True
+Response,"('ER Registration', 'CRP')",declare,declare4py,2,Cluster 3,188,229,0.8209606986899564,2,ER Registration | CRP,21,True
+Response,"('ER Triage', 'Leucocytes')",declare,declare4py,2,Cluster 3,179,229,0.7816593886462883,2,ER Triage | Leucocytes,23,True
+Response,"('ER Triage', 'CRP')",declare,declare4py,2,Cluster 3,177,229,0.7729257641921398,2,ER Triage | CRP,25,True
+Response,"('LacticAcid', 'IV Liquid')",declare,declare4py,2,Cluster 3,171,229,0.7467248908296943,2,LacticAcid | IV Liquid,26,True
+Response,"('IV Liquid', 'LacticAcid')",declare,declare4py,2,Cluster 3,162,229,0.7074235807860262,2,IV Liquid | LacticAcid,27,True
+Response,"('IV Liquid', 'CRP')",declare,declare4py,2,Cluster 3,159,229,0.6943231441048034,2,IV Liquid | CRP,28,True
+Response,"('IV Liquid', 'Leucocytes')",declare,declare4py,2,Cluster 3,159,229,0.6943231441048034,2,IV Liquid | Leucocytes,28,True
+Response,"('LacticAcid', 'Leucocytes')",declare,declare4py,2,Cluster 3,159,229,0.6943231441048034,2,LacticAcid | Leucocytes,28,True
+Response,"('ER Sepsis Triage', 'Leucocytes')",declare,declare4py,2,Cluster 3,156,229,0.6812227074235808,2,ER Sepsis Triage | Leucocytes,29,True
+Response,"('ER Sepsis Triage', 'CRP')",declare,declare4py,2,Cluster 3,154,229,0.6724890829694323,2,ER Sepsis Triage | CRP,30,True
+Response,"('LacticAcid', 'CRP')",declare,declare4py,2,Cluster 3,152,229,0.6637554585152838,2,LacticAcid | CRP,31,True
+Response,"('Leucocytes', 'CRP')",declare,declare4py,2,Cluster 3,139,229,0.6069868995633187,2,Leucocytes | CRP,33,True
+Response,"('IV Antibiotics', 'CRP')",declare,declare4py,2,Cluster 3,137,229,0.5982532751091703,2,IV Antibiotics | CRP,34,False
+Response,"('IV Antibiotics', 'Leucocytes')",declare,declare4py,2,Cluster 3,137,229,0.5982532751091703,2,IV Antibiotics | Leucocytes,34,False
+Response,"('IV Antibiotics', 'Admission NC')",declare,declare4py,2,Cluster 3,125,229,0.5458515283842795,2,IV Antibiotics | Admission NC,36,False
+Response,"('ER Registration', 'LacticAcid')",declare,declare4py,2,Cluster 3,119,229,0.519650655021834,2,ER Registration | LacticAcid,39,False
+Response,"('ER Triage', 'LacticAcid')",declare,declare4py,2,Cluster 3,112,229,0.4890829694323144,2,ER Triage | LacticAcid,40,False
+Response,"('LacticAcid', 'Admission NC')",declare,declare4py,2,Cluster 3,109,229,0.4759825327510917,2,LacticAcid | Admission NC,41,False
+Response,"('ER Registration', 'IV Antibiotics')",declare,declare4py,2,Cluster 3,104,229,0.45414847161572053,2,ER Registration | IV Antibiotics,42,False
+Response,"('ER Sepsis Triage', 'IV Antibiotics')",declare,declare4py,2,Cluster 3,104,229,0.45414847161572053,2,ER Sepsis Triage | IV Antibiotics,42,False
+Response,"('ER Triage', 'IV Antibiotics')",declare,declare4py,2,Cluster 3,103,229,0.4497816593886463,2,ER Triage | IV Antibiotics,43,False
+Response,"('ER Sepsis Triage', 'LacticAcid')",declare,declare4py,2,Cluster 3,98,229,0.4279475982532751,2,ER Sepsis Triage | LacticAcid,44,False
+Response,"('ER Registration', 'IV Liquid')",declare,declare4py,2,Cluster 3,93,229,0.40611353711790393,2,ER Registration | IV Liquid,46,False
+Response,"('ER Sepsis Triage', 'IV Liquid')",declare,declare4py,2,Cluster 3,89,229,0.388646288209607,2,ER Sepsis Triage | IV Liquid,47,False
+Response,"('ER Triage', 'IV Liquid')",declare,declare4py,2,Cluster 3,89,229,0.388646288209607,2,ER Triage | IV Liquid,47,False
+Response,"('CRP', 'Release A')",declare,declare4py,2,Cluster 3,39,229,0.1703056768558952,2,CRP | Release A,48,False
+Response,"('Leucocytes', 'Release A')",declare,declare4py,2,Cluster 3,37,229,0.1615720524017467,2,Leucocytes | Release A,49,False
+Response,"('ER Registration', 'Admission NC')",declare,declare4py,2,Cluster 3,3,229,0.013100436681222707,2,ER Registration | Admission NC,50,False
+Response,"('ER Sepsis Triage', 'Admission NC')",declare,declare4py,2,Cluster 3,3,229,0.013100436681222707,2,ER Sepsis Triage | Admission NC,50,False
+Response,"('ER Triage', 'Admission NC')",declare,declare4py,2,Cluster 3,3,229,0.013100436681222707,2,ER Triage | Admission NC,50,False
+Response,"('ER Registration', 'Release A')",declare,declare4py,2,Cluster 3,2,229,0.008733624454148471,2,ER Registration | Release A,51,False
+Response,"('ER Sepsis Triage', 'Release A')",declare,declare4py,2,Cluster 3,2,229,0.008733624454148471,2,ER Sepsis Triage | Release A,51,False
+Response,"('ER Triage', 'Release A')",declare,declare4py,2,Cluster 3,2,229,0.008733624454148471,2,ER Triage | Release A,51,False
+Short Case Duration,"('case_duration_seconds',)",temporal,,2,Cluster 3,223,229,0.9737991266375546,1,case_duration_seconds,1,True
+Short Mean Inter-Event Time,"('mean_inter_event_seconds',)",temporal,,2,Cluster 3,220,229,0.9606986899563319,1,mean_inter_event_seconds,2,True

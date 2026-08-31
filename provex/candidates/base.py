@@ -63,6 +63,15 @@ def ensure_candidate_frame(candidate_data: str | Path | pd.DataFrame) -> pd.Data
 
         df["activities"] = df["activities"].apply(_normalize_activities)
 
+    if "eligible_for_group" in df.columns:
+        if df["eligible_for_group"].dtype == object:
+            df["eligible_for_group"] = (
+                df["eligible_for_group"].astype(str).str.lower().map(
+                    {"true": True, "false": False}
+                )
+            )
+        df["eligible_for_group"] = df["eligible_for_group"].fillna(False).astype(bool)
+
     return df
 
 
@@ -74,6 +83,8 @@ def candidates_to_rule_occurrences(
     """Convert aggregated candidate supports to the current rule-occurrence schema."""
 
     df = ensure_candidate_frame(candidate_data)
+    if "eligible_for_group" in df.columns:
+        df = df[df["eligible_for_group"]].copy()
     if repeats_column not in df.columns:
         raise ValueError(f"Missing repeats column '{repeats_column}' in candidate dataframe.")
 

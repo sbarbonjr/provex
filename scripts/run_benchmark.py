@@ -248,10 +248,9 @@ def main() -> int:
     combined = combined.sort_values(["dataset", "scorer"], kind="stable").reset_index(drop=True)
     combined.to_csv(summary_path, index=False)
 
-    pivot = combined.pivot_table(
-        index="dataset",
-        columns="scorer",
-        values=[
+    pivot_metrics = [
+        metric
+        for metric in [
             "m1_exclusivity",
             "m2_contrast_strength",
             "m3_macro_f1",
@@ -267,7 +266,13 @@ def main() -> int:
             "m10_precision_recovered_patterns",
             "m11_recall_recovered_patterns",
             "m12_mean_rank_planted_patterns",
-        ],
+        ]
+        if metric in combined.columns
+    ]
+    pivot = combined.pivot_table(
+        index="dataset",
+        columns="scorer",
+        values=pivot_metrics,
         aggfunc="first",
     )
     pivot.to_csv(args.output_dir / "benchmark_pivot.csv")
