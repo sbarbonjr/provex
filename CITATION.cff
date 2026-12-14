@@ -5,6 +5,19 @@ type: software
 repository-code: "https://github.com/sbarbonjr/provex"
 url: "https://github.com/sbarbonjr/provex"
 license: MIT
+abstract: >-
+  ProVEx (Process Variant Explanations) is a scorer-configurable explainable
+  artificial intelligence framework for event data that compares groups of
+  process executions. It mines structural and temporal declarative
+  constraints, ranks them under a fixed explanation budget, and aligns the
+  retained evidence in a unified swimlane representation.
+keywords:
+  - process mining
+  - process variant analysis
+  - contrastive explanation
+  - declarative process constraints
+  - explainable artificial intelligence
+  - group-level process explanation
 version: 0.2.0
 date-released: 2026-08-31
 authors:
@@ -20,8 +33,15 @@ authors:
     family-names: Barbon Junior
 preferred-citation:
   type: article
-  title: "Group-Level Process Explanations with Declarative Constraints"
-  year: 2026
+  title: "Group-level process explanations with declarative constraints"
+  journal: "Engineering Applications of Artificial Intelligence"
+  volume: 189
+  issue: "Part 2"
+  start: 116919
+  year: 2027
+  issn: "0952-1976"
+  doi: "10.1016/j.engappai.2026.116919"
+  url: "https://www.sciencedirect.com/science/article/pii/S0952197626032033"
   authors:
     - given-names: Iuliana Malina
       family-names: Grigore

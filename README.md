@@ -3,14 +3,18 @@
 [![Tests](https://github.com/sbarbonjr/provex/actions/workflows/tests.yml/badge.svg)](https://github.com/sbarbonjr/provex/actions/workflows/tests.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.engappai.2026.116919-blue.svg)](https://doi.org/10.1016/j.engappai.2026.116919)
 
 **Process Variant Explanations (ProVEx)** compares groups of process executions,
 mines declarative structural and temporal evidence, ranks that evidence under a
 fixed explanation budget, and aligns the selected constraints in one swimlane
 view.
 
-This is the software and reproducibility repository for **“Group-Level Process
-Explanations with Declarative Constraints.”** It contains the installable Python
+This is the software and reproducibility repository for the paper
+[**“Group-level process explanations with declarative
+constraints,”**](https://doi.org/10.1016/j.engappai.2026.116919) published in
+*Engineering Applications of Artificial Intelligence* (vol. 189, part 2,
+article 116919, 2027). It contains the installable Python
 package, command-line interface, tutorials, paper experiment code, final
 aggregate results, and every ProVEx case-study figure used by the study.
 
@@ -193,9 +197,33 @@ temporal causal isolation.
 
 ## Citation
 
-If you use ProVEx, cite the paper and software metadata in
-[`CITATION.cff`](CITATION.cff). GitHub exposes this metadata through its
-“Cite this repository” control.
+The paper is published in *Engineering Applications of Artificial
+Intelligence*:
+
+> Iuliana Malina Grigore, Azin Moradbeikie, Gabriel Marques Tavares, Paolo
+> Ceravolo, Sylvio Barbon Junior. **Group-level process explanations with
+> declarative constraints.** *Engineering Applications of Artificial
+> Intelligence*, 189(Part 2):116919, 2027.
+> [doi:10.1016/j.engappai.2026.116919](https://doi.org/10.1016/j.engappai.2026.116919)
+
+If you use ProVEx, please cite:
+
+```bibtex
+@article{grigore2027provex,
+  title   = {Group-level process explanations with declarative constraints},
+  author  = {Grigore, Iuliana Malina and Moradbeikie, Azin and Tavares, Gabriel Marques and Ceravolo, Paolo and Barbon Junior, Sylvio},
+  journal = {Engineering Applications of Artificial Intelligence},
+  volume  = {189},
+  pages   = {116919},
+  year    = {2027},
+  issn    = {0952-1976},
+  doi     = {10.1016/j.engappai.2026.116919},
+  url     = {https://www.sciencedirect.com/science/article/pii/S0952197626032033}
+}
+```
+
+The same paper and software metadata are in [`CITATION.cff`](CITATION.cff);
+GitHub exposes them through its “Cite this repository” control.
 
 ## License
 
