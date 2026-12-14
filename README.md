@@ -4,6 +4,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.engappai.2026.116919-blue.svg)](https://doi.org/10.1016/j.engappai.2026.116919)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sbarbonjr/provex/blob/main/notebooks/provex_quickstart.ipynb)
 
 **Process Variant Explanations (ProVEx)** compares groups of process executions,
 mines declarative structural and temporal evidence, ranks that evidence under a
@@ -26,6 +27,7 @@ aggregate results, and every ProVEx case-study figure used by the study.
 
 | Goal | Start here |
 | --- | --- |
+| Try ProVEx in the browser | [Colab quick-start notebook](https://colab.research.google.com/github/sbarbonjr/provex/blob/main/notebooks/provex_quickstart.ipynb) |
 | Try ProVEx in two minutes | [Quick start](#quick-start) |
 | Explain a CSV or XES event log | [CLI tutorial](docs/tutorial.md) |
 | Understand the algorithm | [Technical method](docs/method.md) |
@@ -152,6 +154,7 @@ treated as sample-sensitive representatives. See the
 provex/                 Installable library and CLI
 docs/                   Method, tutorial, and paper/result crosswalk
 examples/               Small runnable workflows
+notebooks/              Colab quick-start notebook
 scripts/                Data, experiment, statistics, and figure pipelines
 experiments/            Notebook and locked resampling protocol
 data/synthetic/         Reproducible generated logs and ground truth
