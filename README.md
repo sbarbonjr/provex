@@ -4,6 +4,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.engappai.2026.116919-blue.svg)](https://doi.org/10.1016/j.engappai.2026.116919)
+[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25187707.svg)](https://doi.org/10.5281/zenodo.25187707)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sbarbonjr/provex/blob/main/notebooks/provex_quickstart.ipynb)
 
 **Process Variant Explanations (ProVEx)** compares groups of process executions,
@@ -225,6 +226,11 @@ If you use ProVEx, please cite:
   url     = {https://www.sciencedirect.com/science/article/pii/S0952197626032033}
 }
 ```
+
+The software is archived on Zenodo:
+[doi:10.5281/zenodo.25187707](https://doi.org/10.5281/zenodo.25187707) (all
+versions; v1.0.0 is
+[doi:10.5281/zenodo.25187708](https://doi.org/10.5281/zenodo.25187708)).
 
 The same paper and software metadata are in [`CITATION.cff`](CITATION.cff);
 GitHub exposes them through its “Cite this repository” control.

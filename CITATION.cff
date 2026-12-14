@@ -20,17 +20,30 @@ keywords:
   - group-level process explanation
 version: 1.0.0
 date-released: 2026-12-14
+doi: "10.5281/zenodo.25187708"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25187707"
+    description: "Concept DOI for all versions of the ProVEx software (Zenodo)"
+  - type: doi
+    value: "10.5281/zenodo.25187708"
+    description: "ProVEx 1.0.0 software archive (Zenodo)"
 authors:
   - given-names: Iuliana Malina
     family-names: Grigore
+    orcid: "https://orcid.org/0009-0007-4602-2714"
   - given-names: Azin
     family-names: Moradbeikie
+    orcid: "https://orcid.org/0000-0002-6374-7780"
   - given-names: Gabriel Marques
     family-names: Tavares
+    orcid: "https://orcid.org/0000-0002-2601-8108"
   - given-names: Paolo
     family-names: Ceravolo
+    orcid: "https://orcid.org/0000-0002-4519-0173"
   - given-names: Sylvio
     family-names: Barbon Junior
+    orcid: "https://orcid.org/0000-0002-4988-0702"
 preferred-citation:
   type: article
   title: "Group-level process explanations with declarative constraints"
