@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/62495803-7d7b-47aa-882e-675ce1a85285
+
 # ProVEx
 
 [![Tests](https://github.com/sbarbonjr/provex/actions/workflows/tests.yml/badge.svg)](https://github.com/sbarbonjr/provex/actions/workflows/tests.yml)
@@ -22,7 +26,7 @@ aggregate results, and every ProVEx case-study figure used by the study.
 
 ![ProVEx on the Road Fines outcomes](results/case-studies/road_fines/provex.png)
 
-🎬 **Video overview:** [watch the ProVEx presentation (MP4)](ProVEx.mp4)
+https://github.com/user-attachments/assets/ada2bb56-f4a7-450c-ae4c-d7021e4aaa6c
 
 ## What is here
 
