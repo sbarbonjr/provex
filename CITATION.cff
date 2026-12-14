@@ -18,8 +18,8 @@ keywords:
   - declarative process constraints
   - explainable artificial intelligence
   - group-level process explanation
-version: 0.2.0
-date-released: 2026-08-31
+version: 1.0.0
+date-released: 2026-12-14
 authors:
   - given-names: Iuliana Malina
     family-names: Grigore

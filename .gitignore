@@ -16,3 +16,6 @@ data/**
 !data/synthetic/
 !data/synthetic/**
 examples/output/
+
+# Zenodo upload material (local only)
+zenodo/

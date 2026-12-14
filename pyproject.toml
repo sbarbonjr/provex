@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "provex"
-version = "0.2.0"
+version = "1.0.0"
 description = "Group-level process explanations with declarative constraints."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -21,16 +21,22 @@ keywords = [
   "explainable AI",
   "event logs",
   "DECLARE",
-  "reproducibility"
+  "reproducibility",
+  "process variant analysis",
+  "contrastive explanation",
+  "declarative process constraints"
 ]
 classifiers = [
-  "Development Status :: 3 - Alpha",
+  "Development Status :: 4 - Beta",
   "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Information Analysis",
 ]
 dependencies = [
   "matplotlib>=3.7",
@@ -68,6 +74,9 @@ all = [
 Homepage = "https://github.com/sbarbonjr/provex"
 Repository = "https://github.com/sbarbonjr/provex"
 Issues = "https://github.com/sbarbonjr/provex/issues"
+Documentation = "https://github.com/sbarbonjr/provex/tree/main/docs"
+Changelog = "https://github.com/sbarbonjr/provex/blob/main/CHANGELOG.md"
+Paper = "https://doi.org/10.1016/j.engappai.2026.116919"
 
 [project.scripts]
 provex = "provex.cli:main"
