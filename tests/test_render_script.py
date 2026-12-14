@@ -123,36 +123,5 @@ class RenderScriptTests(unittest.TestCase):
             self.assertIn("<svg", output_path.read_text(encoding="utf-8"))
             self.assertIn("View: figure", result.stdout)
 
-    def test_render_vexg_wrapper_supports_figure_view(self) -> None:
-        with tempfile.TemporaryDirectory() as tmpdir:
-            output_path = Path(tmpdir) / "toy_vexg.svg"
-            result = subprocess.run(
-                [
-                    str(PYTHON_BIN),
-                    "scripts/render_vexg.py",
-                    "--input",
-                    "data/toy_rules.csv",
-                    "--output",
-                    str(output_path),
-                    "--top-k",
-                    "2",
-                    "--scorer",
-                    "tfidf",
-                    "--view",
-                    "figure",
-                    "--title",
-                    "VExG",
-                ],
-                cwd=REPO_ROOT,
-                check=True,
-                capture_output=True,
-                text=True,
-            )
-
-            self.assertTrue(output_path.exists())
-            self.assertIn("<svg", output_path.read_text(encoding="utf-8"))
-            self.assertIn("View: figure", result.stdout)
-
-
 if __name__ == "__main__":
     unittest.main()

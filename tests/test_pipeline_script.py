@@ -128,36 +128,5 @@ class PipelineScriptTests(unittest.TestCase):
             self.assertTrue((output_dir / "provex.png").exists())
             self.assertIn("View: figure", result.stdout)
 
-    def test_run_vexg_pipeline_wrapper_writes_vexg_named_figure_outputs(self) -> None:
-        with tempfile.TemporaryDirectory() as tmpdir:
-            output_dir = Path(tmpdir) / "artifacts"
-            result = subprocess.run(
-                [
-                    str(PYTHON_BIN),
-                    "scripts/run_vexg_pipeline.py",
-                    "--input",
-                    "data/toy_rules.csv",
-                    "--output-dir",
-                    str(output_dir),
-                    "--top-k",
-                    "2",
-                    "--scorer",
-                    "tfidf",
-                    "--view",
-                    "figure",
-                    "--title",
-                    "VExG",
-                ],
-                cwd=REPO_ROOT,
-                check=True,
-                capture_output=True,
-                text=True,
-            )
-
-            self.assertTrue((output_dir / "vexg.svg").exists())
-            self.assertTrue((output_dir / "vexg.png").exists())
-            self.assertIn("View: figure", result.stdout)
-
-
 if __name__ == "__main__":
     unittest.main()

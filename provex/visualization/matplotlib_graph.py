@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import math
 import textwrap
+import warnings
 from collections import defaultdict
 from typing import Collection, Dict, List, Mapping, Optional, Tuple
 
@@ -729,12 +730,32 @@ def save_provex_figure(
 
 
 def plot_vexg_swimlane(*args, **kwargs) -> Figure:
-    """Compatibility alias for the intended VExG public API."""
+    """Deprecated alias of :func:`plot_provex_swimlane`.
 
+    .. deprecated:: 1.0.0
+       Use :func:`plot_provex_swimlane`. This alias will be removed in 2.0.
+    """
+
+    warnings.warn(
+        "plot_vexg_swimlane is deprecated and will be removed in ProVEx 2.0; "
+        "use plot_provex_swimlane instead.",
+        DeprecationWarning,
+        stacklevel=2,
+    )
     return plot_provex_swimlane(*args, **kwargs)
 
 
 def save_vexg_figure(*args, **kwargs) -> None:
-    """Compatibility alias for the intended VExG public API."""
+    """Deprecated alias of :func:`save_provex_figure`.
 
+    .. deprecated:: 1.0.0
+       Use :func:`save_provex_figure`. This alias will be removed in 2.0.
+    """
+
+    warnings.warn(
+        "save_vexg_figure is deprecated and will be removed in ProVEx 2.0; "
+        "use save_provex_figure instead.",
+        DeprecationWarning,
+        stacklevel=2,
+    )
     save_provex_figure(*args, **kwargs)

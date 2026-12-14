@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import warnings
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
@@ -27,9 +28,7 @@ from provex.scoring.association import (
 from provex.scoring.rules import score_and_explain_variants
 from provex.visualization.matplotlib_graph import (
     plot_provex_swimlane,
-    plot_vexg_swimlane,
     save_provex_figure,
-    save_vexg_figure,
 )
 from provex.visualization.plotly_graph import (
     aggregate_activity_frequency,
@@ -354,42 +353,43 @@ def write_provex_artifacts(
                 else run.source_path.stem.replace("_", " ").title()
             )
             plain_title = f"{title} - {variant_count} variants ({event_log_name})"
-            mpl_fig = plot_vexg_swimlane(
+            mpl_fig = plot_provex_swimlane(
                 run.graph,
                 activity_freq=run.activity_frequency_by_variant,
                 start_activities=start_activities,
                 end_activities=end_activities,
                 title=plain_title,
             )
-            svg_path = output_root / "vexg.svg"
-            save_vexg_figure(mpl_fig, svg_path, fmt="svg")
-            png_path = output_root / "vexg.png"
-            save_vexg_figure(mpl_fig, png_path, dpi=150, fmt="png")
             svg_path = output_root / "provex.svg"
             save_provex_figure(mpl_fig, svg_path, fmt="svg")
             png_path = output_root / "provex.png"
             save_provex_figure(mpl_fig, png_path, dpi=150, fmt="png")
-            outputs["svg"] = output_root / "vexg.svg"
-            outputs["png"] = output_root / "vexg.png"
-            outputs["svg_legacy"] = output_root / "provex.svg"
-            outputs["png_legacy"] = output_root / "provex.png"
+            outputs["svg"] = svg_path
+            outputs["png"] = png_path
             return outputs
         else:
             raise ValueError(
                 "Unknown plot view "
                 f"'{plot_view}'. Available views: ['compact', 'compact-axes', 'figure', 'quantitative']"
             )
-        html_path = output_root / "vexg.html"
+        html_path = output_root / "provex.html"
         figure.write_html(html_path)
         outputs["html"] = html_path
-        legacy_html_path = output_root / "provex.html"
-        figure.write_html(legacy_html_path)
-        outputs["html_legacy"] = legacy_html_path
 
     return outputs
 
 
 def write_vexg_artifacts(*args, **kwargs) -> dict[str, Path]:
-    """Compatibility alias for the intended VExG public API."""
+    """Deprecated alias of :func:`write_provex_artifacts`.
 
+    .. deprecated:: 1.0.0
+       Use :func:`write_provex_artifacts`. This alias will be removed in 2.0.
+    """
+
+    warnings.warn(
+        "write_vexg_artifacts is deprecated and will be removed in ProVEx 2.0; "
+        "use write_provex_artifacts instead.",
+        DeprecationWarning,
+        stacklevel=2,
+    )
     return write_provex_artifacts(*args, **kwargs)

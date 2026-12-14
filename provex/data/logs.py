@@ -88,10 +88,10 @@ def build_trace_table(
 
     if timestamp_col is not None:
         if is_numeric_dtype(normalized[timestamp_col]):
-            normalized["_vexg_timestamp_value"] = pd.to_numeric(normalized[timestamp_col], errors="coerce")
+            normalized["_provex_timestamp_value"] = pd.to_numeric(normalized[timestamp_col], errors="coerce")
             timestamp_mode = "numeric"
         else:
-            normalized["_vexg_timestamp_value"] = pd.to_datetime(
+            normalized["_provex_timestamp_value"] = pd.to_datetime(
                 normalized[timestamp_col],
                 errors="coerce",
                 utc=True,
@@ -109,7 +109,7 @@ def build_trace_table(
     trace_table = trace_table.reset_index()
 
     if timestamp_col is not None:
-        timestamp_lists = grouped["_vexg_timestamp_value"].agg(list).reset_index(name="event_timestamps")
+        timestamp_lists = grouped["_provex_timestamp_value"].agg(list).reset_index(name="event_timestamps")
         timestamp_lists["event_timestamps"] = timestamp_lists["event_timestamps"].apply(tuple)
 
         def _duration(values: tuple[object, ...]) -> float | None:

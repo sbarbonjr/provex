@@ -62,8 +62,7 @@ The output directory contains:
 
 - `ranked_explanations.csv`: exact rules, supports, scores, and ranks;
 - `summary.md`: compact human-readable report;
-- `provex.svg` and `provex.png`: static swimlane figures (with legacy
-  `vexg.*` aliases retained for compatibility).
+- `provex.svg` and `provex.png`: static swimlane figures.
 
 To explain an event CSV grouped by an existing trace attribute:
 

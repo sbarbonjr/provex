@@ -67,20 +67,31 @@ class ExplanationWorkflowTests(unittest.TestCase):
             self.assertTrue(Path(outputs["png"]).exists())
             self.assertNotIn("html", outputs)
 
-    def test_write_vexg_artifacts_alias_writes_vexg_named_figure_outputs(self) -> None:
+    def test_figure_view_writes_only_provex_named_outputs(self) -> None:
         run = build_provex_run(
             REPO_ROOT / "data" / "toy_rules.csv",
             top_k=2,
             scorer="tfidf",
         )
         with tempfile.TemporaryDirectory() as tmpdir:
-            outputs = write_vexg_artifacts(run, tmpdir, plot_view="figure")
+            outputs = write_provex_artifacts(run, tmpdir, plot_view="figure")
 
-            self.assertTrue(Path(outputs["svg"]).exists())
+            self.assertEqual(Path(outputs["svg"]).name, "provex.svg")
+            self.assertEqual(Path(outputs["png"]).name, "provex.png")
+            self.assertFalse(any(Path(tmpdir).glob("vexg.*")))
+
+    def test_write_vexg_artifacts_alias_is_deprecated(self) -> None:
+        run = build_provex_run(
+            REPO_ROOT / "data" / "toy_rules.csv",
+            top_k=2,
+            scorer="tfidf",
+        )
+        with tempfile.TemporaryDirectory() as tmpdir:
+            with self.assertWarns(DeprecationWarning):
+                outputs = write_vexg_artifacts(run, tmpdir, plot_view="figure")
+
+            self.assertEqual(Path(outputs["svg"]).name, "provex.svg")
             self.assertTrue(Path(outputs["png"]).exists())
-            self.assertEqual(Path(outputs["svg"]).name, "vexg.svg")
-            self.assertEqual(Path(outputs["png"]).name, "vexg.png")
-
 
 if __name__ == "__main__":
     unittest.main()

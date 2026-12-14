@@ -97,16 +97,18 @@ class VisualizationTests(unittest.TestCase):
             self.assertTrue(svg_path.exists())
             self.assertIn("<svg", svg_path.read_text(encoding="utf-8"))
 
-    def test_vexg_aliases_save_same_matplotlib_figure(self) -> None:
-        figure = plot_vexg_swimlane(
-            self.graph,
-            activity_freq={0: {"A": 2, "B": 1}, 1: {"D": 2, "E": 2}, 2: {"F": 2}},
-            title="VExG",
-        )
+    def test_vexg_aliases_are_deprecated_but_still_work(self) -> None:
+        with self.assertWarns(DeprecationWarning):
+            figure = plot_vexg_swimlane(
+                self.graph,
+                activity_freq={0: {"A": 2, "B": 1}, 1: {"D": 2, "E": 2}, 2: {"F": 2}},
+                title="ProVEx",
+            )
 
         with tempfile.TemporaryDirectory() as tmpdir:
-            svg_path = Path(tmpdir) / "vexg.svg"
-            save_vexg_figure(figure, svg_path, fmt="svg")
+            svg_path = Path(tmpdir) / "provex.svg"
+            with self.assertWarns(DeprecationWarning):
+                save_vexg_figure(figure, svg_path, fmt="svg")
             self.assertTrue(svg_path.exists())
             self.assertIn("<svg", svg_path.read_text(encoding="utf-8"))
 

@@ -144,7 +144,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def _print_outputs(outputs: dict[str, Path]) -> None:
-    preferred_keys = ("csv", "markdown", "html", "svg", "png", "html_legacy", "svg_legacy", "png_legacy")
+    preferred_keys = ("csv", "markdown", "html", "svg", "png")
     for key in preferred_keys:
         if key in outputs:
             print(f"[OK] Wrote {outputs[key]}")

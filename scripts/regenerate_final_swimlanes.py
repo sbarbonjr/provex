@@ -25,19 +25,19 @@ from scripts.run_revision_experiments import _uniform_full_spec
 
 FIGURES = {
     "temporal_synthetic_log": (
-        "temporal_synthetic_log_vexg.png",
+        "temporal_synthetic_log_provex.png",
         "ProVEx — 4 groups (mixed structural–temporal synthetic log)",
     ),
     "road_fines": (
-        "road_fines_vexg.png",
+        "road_fines_provex.png",
         "ProVEx — 4 groups (Road Fines outcomes)",
     ),
     "sepsis_clustered": (
-        "sepsis_clustered_vexg.png",
+        "sepsis_clustered_provex.png",
         "ProVEx — 3 groups (clustered Sepsis)",
     ),
     "bpi_2017": (
-        "bpi_2017_vexg.png",
+        "bpi_2017_provex.png",
         "ProVEx — 6 groups (BPI 2017 trace variants)",
     ),
 }
