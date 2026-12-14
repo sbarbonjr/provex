@@ -20,6 +20,8 @@ aggregate results, and every ProVEx case-study figure used by the study.
 
 ![ProVEx on the Road Fines outcomes](results/case-studies/road_fines/provex.png)
 
+🎬 **Video overview:** [watch the ProVEx presentation (MP4)](ProVEx.mp4)
+
 ## What is here
 
 | Goal | Start here |
