@@ -1,4 +1,5 @@
 import csv
+import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,6 +9,9 @@ import pandas as pd
 import scripts.generate_synthetic_log as synthetic_log
 import scripts.prepare_benchmark_data as prepare_benchmark_data
 from provex.data.logs import load_xes_event_log
+
+
+PM4PY_AVAILABLE = importlib.util.find_spec("pm4py") is not None
 
 
 class BenchmarkScriptTests(unittest.TestCase):
@@ -39,6 +43,7 @@ class BenchmarkScriptTests(unittest.TestCase):
             "er_only",
         )
 
+    @unittest.skipUnless(PM4PY_AVAILABLE, "pm4py (xes extra) is not installed")
     def test_generate_synthetic_log_writes_xes_and_ground_truth(self) -> None:
         cases = synthetic_log.generate_synthetic_cases(
             seed=7,

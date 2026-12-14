@@ -1,3 +1,4 @@
+import importlib.util
 import tempfile
 import textwrap
 import unittest
@@ -12,6 +13,9 @@ from provex.explanation.workflow import (
     write_provex_artifacts,
 )
 from provex.partitioning import partition_from_column
+
+
+PM4PY_AVAILABLE = importlib.util.find_spec("pm4py") is not None
 
 
 class EndToEndPartitionedWorkflowTests(unittest.TestCase):
@@ -68,6 +72,7 @@ class EndToEndPartitionedWorkflowTests(unittest.TestCase):
         self.assertIn("contrastive_score", run.explanations.columns)
         self.assertTrue((run.explanations["comparison_aggregation"] == "mean").all())
 
+    @unittest.skipUnless(PM4PY_AVAILABLE, "pm4py (xes extra) is not installed")
     def test_build_provex_run_from_xes_supports_partition_builder(self) -> None:
         xes_content = textwrap.dedent(
             """\

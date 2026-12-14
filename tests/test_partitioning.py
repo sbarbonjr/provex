@@ -1,3 +1,4 @@
+import importlib.util
 import tempfile
 import textwrap
 import unittest
@@ -17,6 +18,9 @@ from provex.partitioning import (
     partition_by_outcome,
     partition_from_column,
 )
+
+
+PM4PY_AVAILABLE = importlib.util.find_spec("pm4py") is not None
 
 
 class PartitioningTests(unittest.TestCase):
@@ -215,6 +219,7 @@ class PartitioningTests(unittest.TestCase):
             partition.to_frame().to_dict(orient="records"),
         )
 
+    @unittest.skipUnless(PM4PY_AVAILABLE, "pm4py (xes extra) is not installed")
     def test_load_xes_event_log_reads_minimal_xes_file(self) -> None:
         xes_content = textwrap.dedent(
             """\
