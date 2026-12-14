@@ -1,7 +1,3 @@
-
-
-https://github.com/user-attachments/assets/62495803-7d7b-47aa-882e-675ce1a85285
-
 # ProVEx
 
 [![Tests](https://github.com/sbarbonjr/provex/actions/workflows/tests.yml/badge.svg)](https://github.com/sbarbonjr/provex/actions/workflows/tests.yml)
